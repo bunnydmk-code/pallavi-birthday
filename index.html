@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5ef">
+<title>For Pallavi, My Pumpkin ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream:#fff8f1;
+  --blush:#f8e3df;
+  --rose:#d99a9a;
+  --wine:#75434d;
+  --dark:#49343a;
+  --muted:#947b7c;
+  --gold:#c69b61;
+  --paper:#fffdf9;
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button {font:inherit;cursor:pointer}
+
+h1,h2,h3,p {margin-top:0}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+}
+
+.script {
+  font-family:'Great Vibes',cursive;
+  color:var(--wine);
+  font-weight:400;
+}
+
+#opening {
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:28px 20px;
+  background:
+    radial-gradient(circle at 20% 15%,#fff 0,transparent 30%),
+    radial-gradient(circle at 85% 85%,#f1d5d0 0,transparent 35%),
+    linear-gradient(145deg,#fff9f3,#f7e4df);
+  position:relative;
+  overflow:hidden;
+}
+
+.opening-card {max-width:540px;width:100%;position:relative;z-index:1}
+
+.opening-gif {
+  width:min(260px,72vw);
+  height:260px;
+  object-fit:cover;
+  border-radius:48% 48% 42% 42%;
+  border:8px solid rgba(255,255,255,.8);
+  box-shadow:0 18px 55px #9d64632b;
+  margin-bottom:25px;
+}
+
+.eyebrow {
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+}
+
+.opening-title {
+  font-family:'Great Vibes',cursive;
+  color:var(--wine);
+  font-size:clamp(55px,13vw,88px);
+  margin:8px 0 0;
+}
+
+.opening-subtitle {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  margin:0 0 25px;
+}
+
+.primary-btn {
+  border:0;
+  border-radius:40px;
+  padding:15px 27px;
+  background:var(--wine);
+  color:white;
+  box-shadow:0 8px 22px #75434d35;
+  transition:.25s;
+}
+
+.primary-btn:active {transform:scale(.96)}
+
+.tiny-note {font-size:12px;color:var(--muted);margin-top:17px}
+
+#site {display:none}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#fff8f1eF;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #eadbd4;
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  padding:13px 10px;
+}
+
+nav a {
+  color:var(--wine);
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+section {padding:78px 20px}
+
+.container {max-width:940px;margin:auto}
+
+.section-kicker {
+  text-transform:uppercase;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
+  text-align:center;
+  margin-bottom:12px;
+}
+
+.section-title {
+  font-size:clamp(32px,7vw,48px);
+  text-align:center;
+  color:var(--wine);
+  margin-bottom:14px;
+}
+
+.section-intro {
+  max-width:620px;
+  margin:0 auto 35px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.hero {
+  text-align:center;
+  padding-top:95px;
+  padding-bottom:90px;
+  background:linear-gradient(180deg,#fff4ee,#fff9f3);
+}
+
+.hero h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(65px,14vw,105px);
+  color:var(--wine);
+  margin:5px 0;
+}
+
+.hero p {line-height:1.9;color:var(--muted);max-width:570px;margin:15px auto}
+
+.heart-divider {color:var(--rose);letter-spacing:9px;margin:25px 0}
+
+.story {
+  background:var(--paper);
+}
+
+.timeline {
+  max-width:680px;
+  margin:40px auto 0;
+  position:relative;
+}
+
+.timeline:before {
+  content:"";
+  position:absolute;
+  left:17px;
+  top:8px;
+  bottom:8px;
+  width:1px;
+  background:#e7c9c3;
+}
+
+.story-item {
+  position:relative;
+  padding:0 0 32px 52px;
+}
+
+.story-item:before {
+  content:"♡";
+  position:absolute;
+  left:6px;
+  top:0;
+  width:23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  color:var(--wine);
+  background:var(--blush);
+  border-radius:50%;
+}
+
+.story-card {
+  background:#fff9f4;
+  border:1px solid #f0e2db;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 8px 25px #70464a0b;
+}
+
+.story-card h3 {color:var(--wine);font-size:20px;margin-bottom:9px}
+.story-card p {font-size:14px;line-height:1.8;color:#806e70;margin-bottom:0}
+
+.book-section {
+  background:linear-gradient(160deg,#f8e8e3,#fff8f1);
+}
+
+.book {
+  max-width:640px;
+  margin:35px auto 20px;
+  background:#fffdf9;
+  border:1px solid #e8d4ca;
+  border-radius:22px;
+  padding:15px;
+  box-shadow:0 18px 45px #6b3d4118;
+}
+
+.book-page {
+  display:none;
+  animation:pageIn .45s ease;
+}
+
+.book-page.active {display:block}
+
+@keyframes pageIn {
+  from {opacity:0;transform:translateX(12px)}
+  to {opacity:1;transform:translateX(0)}
+}
+
+.book-page img {
+  display:block;
+  width:100%;
+  height:360px;
+  object-fit:cover;
+  border-radius:13px;
+  background:#f1e4df;
+}
+
+.page-caption {text-align:center;padding:20px 10px 12px}
+.page-caption h3 {color:var(--wine);font-size:22px;margin-bottom:8px}
+.page-caption p {font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+
+.book-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:20px;
+}
+
+.soft-btn {
+  border:1px solid #d9b9b4;
+  background:#fffaf6;
+  color:var(--wine);
+  padding:11px 19px;
+  border-radius:30px;
+}
+
+.page-count {font-size:12px;color:var(--muted)}
+
+.gallery {background:#fffdf9}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:35px;
+}
+
+.gallery-item {
+  padding:0;
+  border:0;
+  background:none;
+  border-radius:13px;
+  overflow:hidden;
+  aspect-ratio:1;
+  box-shadow:0 6px 18px #70464a12;
+}
+
+.gallery-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .4s;
+}
+
+.gallery-item:active img {transform:scale(1.06)}
+
+.gallery-note {
+  text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:32px;
+  color:var(--wine);
+  margin-top:28px;
+}
+
+.peace {
+  background:linear-gradient(145deg,#fff3ee,#f7e5e1);
+  text-align:center;
+}
+
+.peace-message {
+  max-width:680px;
+  margin:25px auto;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(19px,4vw,26px);
+  line-height:1.8;
+  color:var(--wine);
+}
+
+.gifts {background:var(--paper)}
+
+.gift-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:35px;
+}
+
+.gift {
+  border:1px solid #ead7cf;
+  background:#fff8f2;
+  border-radius:18px;
+  padding:22px 12px;
+  min-height:145px;
+  color:var(--wine);
+  transition:.25s;
+}
+
+.gift .gift-icon {font-size:30px;display:block;margin-bottom:12px}
+.gift strong {font-family:'Playfair Display',serif;font-size:15px}
+.gift-message {display:none;font-size:12px;line-height:1.6;margin-top:12px;color:#806e70}
+.gift.opened .gift-message {display:block}
+.gift.opened {background:#f8e8e3;transform:translateY(-3px)}
+
+.letter-section {
+  background:linear-gradient(160deg,#f7e5e0,#fff8f1);
+}
+
+.letter {
+  max-width:690px;
+  margin:30px auto 0;
+  background:#fffdf9;
+  padding:clamp(24px,6vw,48px);
+  border:1px solid #ead8cf;
+  border-radius:5px;
+  box-shadow:0 16px 40px #6b3d4114;
+  line-height:2;
+  color:#776366;
+  font-family:'Playfair Display',serif;
+  font-size:15px;
+}
+
+.letter .script {font-size:38px}
+.letter p {margin-bottom:18px}
+
+.final-section {
+  text-align:center;
+  background:#fffaf5;
+  padding-bottom:95px;
+}
+
+.final-photo {
+  width:min(100%,460px);
+  max-height:530px;
+  object-fit:cover;
+  border-radius:20px;
+  box-shadow:0 16px 45px #70464a20;
+  margin:25px auto;
+  display:block;
+}
+
+.final-message {
+  max-width:650px;
+  margin:20px auto;
+  color:var(--muted);
+  line-height:2;
+  font-size:15px;
+}
+
+footer {
+  background:#75434d;
+  color:#fff1ed;
+  text-align:center;
+  padding:35px 20px;
+  font-size:12px;
+  line-height:1.8;
+}
+
+footer .script {color:#ffe1d8;font-size:37px}
+
+.music-button {
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:30;
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  background:var(--wine);
+  color:white;
+  font-size:21px;
+  box-shadow:0 6px 22px #75434d45;
+}
+
+.music-button.playing {background:#b17b78}
+
+#photoViewer {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#24191deF;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+#photoViewer.show {display:flex}
+
+#viewerImage {
+  max-width:100%;
+  max-height:82svh;
+  object-fit:contain;
+  border-radius:12px;
+}
+
+.close-viewer {
+  position:absolute;
+  right:18px;
+  top:18px;
+  border:0;
+  background:#ffffff25;
+  color:white;
+  font-size:27px;
+  width:43px;
+  height:43px;
+  border-radius:50%;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {opacity:1;transform:translateY(0)}
+
+@media(max-width:600px) {
+  section {padding:65px 17px}
+  nav {gap:12px}
+  nav a {font-size:11px}
+  .gallery-grid {grid-template-columns:repeat(2,1fr);gap:9px}
+  .book-page img {height:300px}
+  .gift-grid {grid-template-columns:1fr}
+  .gift {min-height:unset}
+  .opening-gif {height:230px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="opening">
+  <div class="opening-card">
+    <img class="opening-gif" src="photos/hugging-couple.GIF" alt="A warm hug" onerror="this.style.display='none'">
+    <div class="eyebrow">A little something made with love</div>
+    <h1 class="opening-title">Pallavi</h1>
+    <p class="opening-subtitle">My Pumpkin ♡</p>
+    <button class="primary-btn" id="enterButton">Come, let's turn the pages ♡</button>
+    <p class="tiny-note">A little world made just for you.</p>
+  </div>
+</div>
+
+<div id="site">
+
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#story">OUR STORY</a>
+  <a href="#book">MEMORIES</a>
+  <a href="#gallery">GALLERY</a>
+  <a href="#letter">MY LETTER</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container reveal">
+    <div class="section-kicker">To my favourite person</div>
+    <h1>Pallavi, my Pumpkin</h1>
+    <p>Some people become a part of your story. And then there are people who become the reason you love the story itself.</p>
+    <div class="heart-divider">♡ ♡ ♡</div>
+    <p>Nine years of us. A thousand memories. And still, my favourite place is wherever you are.</p>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="container">
+    <div class="section-kicker">The chapters of us</div>
+    <h2 class="section-title">Once upon our time</h2>
+    <p class="section-intro">Before we knew what forever meant, life had already started writing our story.</p>
+
+    <div class="timeline">
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>Where it all began</h3>
+          <p>We were classmates since kindergarten. Back then, we had no idea that one day, the little story of two school friends would become something so precious.</p>
+        </div>
+      </div>
+
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>Different roads</h3>
+          <p>Class 8 took us to different schools and life moved us in different directions. But some connections have a way of finding their way back.</p>
+        </div>
+      </div>
+
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>A familiar face, a new chapter</h3>
+          <p>We met again at Xavier's during our senior secondary days. Then came engineering for you, Pune for me, and the little connection that stayed alive through Facebook.</p>
+        </div>
+      </div>
+
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>2017 — the beginning of us</h3>
+          <p>We reconnected and started talking on the phone. Somewhere between those conversations, I realised that you were the one. And then, over a phone call, I proposed. You said yes. I still carry that moment in my heart.</p>
+        </div>
+      </div>
+
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>Nine years of choosing each other</h3>
+          <p>We've had our ups and downs, our arguments, our silly fights and our moments of making up. We've learned that love isn't about never having difficult days. It's about remembering that we are on the same side.</p>
+        </div>
+      </div>
+
+      <div class="story-item reveal">
+        <div class="story-card">
+          <h3>My peace place</h3>
+          <p>You've seen me break, and you've helped me rebuild. You listen even when I lose control. You have been my strength, my motivation and the place my heart comes home to.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="book-section" id="book">
+  <div class="container">
+    <div class="section-kicker">Five little moments</div>
+    <h2 class="section-title">Our memory book</h2>
+    <p class="section-intro">Turn each page slowly. Every picture holds a little piece of us.</p>
+
+    <div class="book">
+      <div class="book-page active">
+        <img src="photos/photo-1.JPG" alt="Our memory one">
+        <div class="page-caption">
+          <h3>The beginning</h3>
+          <p>Every beautiful story has a first page. This one is ours.</p>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <img src="photos/photo-2.JPG" alt="Our memory two">
+        <div class="page-caption">
+          <h3>Little moments</h3>
+          <p>Some memories never need words. They just need to be remembered.</p>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <img src="photos/photo-3.JPG" alt="Our memory three">
+        <div class="page-caption">
+          <h3>My favourite person</h3>
+          <p>In a world full of people, my heart keeps finding you.</p>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <img src="photos/photo-4.JPG" alt="Our memory four">
+        <div class="page-caption">
+          <h3>Us, always</h3>
+          <p>Through every season, every change, every little adventure.</p>
+        </div>
+      </div>
+
+      <div class="book-page">
+        <img src="photos/photo-5.JPG" alt="Our memory five">
+        <div class="page-caption">
+          <h3>Still my favourite chapter</h3>
+          <p>And if I could choose all over again, I'd still choose you.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-controls">
+      <button class="soft-btn" id="previousPage">← Previous</button>
+      <span class="page-count" id="pageCount">Page 1 of 5</span>
+      <button class="soft-btn" id="nextPage">Next →</button>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-kicker">A thousand little reasons</div>
+    <h2 class="section-title">Our little gallery</h2>
+    <p class="section-intro">Tap a picture to see it a little closer. These are not just photographs. They're pieces of our life.</p>
+
+    <div class="gallery-grid">
+      <button class="gallery-item"><img src="photos/photo-6.JPG" alt="Memory 6" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-7.JPG" alt="Memory 7" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-8.JPG" alt="Memory 8" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-9.JPG" alt="Memory 9" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-10.JPG" alt="Memory 10" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-11.JPG" alt="Memory 11" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-12.JPG" alt="Memory 12" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-13.JPG" alt="Memory 13" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-14.JPG" alt="Memory 14" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-15.JPG" alt="Memory 15" loading="lazy"></button>
+      <button class="gallery-item"><img src="photos/photo-16.JPG" alt="Memory 16" loading="lazy"></button>
+    </div>
+
+    <div class="gallery-note">Every picture, another reason to smile ♡</div>
+  </div>
+</section>
+
+<section class="peace" id="peace">
+  <div class="container reveal">
+    <div class="section-kicker">A little truth from my heart</div>
+    <h2 class="section-title">You are my peace</h2>
+    <p class="peace-message">You have been there through versions of me that even I struggled to understand. You listen, you stay, you remind me that I can rebuild. I hope I can always be a safe place for you, just as you have been for me.</p>
+    <p class="script" style="font-size:43px">Thank you for being you.</p>
+  </div>
+</section>
+
+<section class="gifts" id="gifts">
+  <div class="container">
+    <div class="section-kicker">Little surprises</div>
+    <h2 class="section-title">Three things for my Pumpkin</h2>
+    <p class="section-intro">Tap each little gift. I tucked a message inside.</p>
+
+    <div class="gift-grid">
+      <button class="gift">
+        <span class="gift-icon">🌷</span>
+        <strong>A little reminder</strong>
+        <span class="gift-message">You are loved more deeply than words can ever explain. Never forget that.</span>
+      </button>
+
+      <button class="gift">
+        <span class="gift-icon">💌</span>
+        <strong>A little promise</strong>
+        <span class="gift-message">I promise to keep choosing us, to keep listening, learning and growing beside you.</span>
+      </button>
+
+      <button class="gift">
+        <span class="gift-icon">✨</span>
+        <strong>A little wish</strong>
+        <span class="gift-message">May life give you every happiness your heart has quietly wished for. I'll always be cheering for you.</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="letter-section" id="letter">
+  <div class="container">
+    <div class="section-kicker">From my heart to yours</div>
+    <h2 class="section-title">A letter for you</h2>
+
+    <div class="letter reveal">
+      <p class="script">My dearest Pumpkin,</p>
+
+      <p>Sometimes I wonder how two little classmates from kindergarten ended up with a story like ours. Life took us in different directions, changed our schools, our cities and our routines, but somehow it brought us back to each other.</p>
+
+      <p>From those phone conversations in 2017 to the moment I gathered the courage to ask you to be mine, every chapter has meant something to me. And you saying yes remains one of my favourite memories.</p>
+
+      <p>We've not been perfect. We've argued, misunderstood each other and had difficult days. But we've also learned to pause, to listen, to make things right and to put our relationship first.</p>
+
+      <p>You've seen me at my lowest. You've listened when I couldn't find the right words. You've been my strength when I needed it and my peace when everything felt too loud.</p>
+
+      <p>I want to cherish not just our love, but our friendship. I want more late-night calls, more silly conversations, more laughter, more adventures and even the ordinary days that become special simply because we're together.</p>
+
+      <p>Thank you for being my motivation, my pillar and my favourite person. I hope I get to spend a lifetime reminding you how much you mean to me.</p>
+
+      <p class="script">Always yours,</p>
+      <p style="color:var(--wine);font-weight:600">Your person ♡</p>
+    </div>
+  </div>
+</section>
+
+<section class="final-section" id="final">
+  <div class="container reveal">
+    <div class="section-kicker">One last thing</div>
+    <h2 class="section-title">And my favourite view is still you</h2>
+    <img class="final-photo" src="photos/photo-17.JPG" alt="My favourite person">
+    <p class="final-message">Nine years, countless memories, and a lifetime still waiting for us. Whatever comes next, I hope we keep finding our way back to each other. Happy birthday, my Pumpkin. I love you. ♡</p>
+    <div class="heart-divider">♡ ♡ ♡</div>
+    <p class="script" style="font-size:48px">To us, and all the pages yet to come.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="script">Made with all my love</p>
+  <p>For Pallavi, my Pumpkin ♡</p>
+  <p>Our story. Our memories. Our forever.</p>
+</footer>
+
+</div>
+
+<button class="music-button" id="musicButton" aria-label="Play music" title="Play or pause music" style="display:none">♫</button>
+
+<audio id="music" loop preload="none">
+  <source src="audio/soft-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<div id="photoViewer" role="dialog" aria-modal="true" aria-label="Photo preview">
+  <button class="close-viewer" id="closeViewer" aria-label="Close photo">×</button>
+  <img id="viewerImage" src="" alt="Expanded memory">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const opening = document.getElementById("opening");
+  const site = document.getElementById("site");
+  const music = document.getElementById("music");
+  const musicButton = document.getElementById("musicButton");
+
+  // Opening experience and music start
+  document.getElementById("enterButton").addEventListener("click", function () {
+    opening.style.display = "none";
+    site.style.display = "block";
+    musicButton.style.display = "block";
+
+    music.play().then(function () {
+      musicButton.classList.add("playing");
+      musicButton.textContent = "♫";
+      musicButton.setAttribute("aria-label", "Pause music");
+    }).catch(function () {
+      musicButton.textContent = "▶";
+      musicButton.setAttribute("aria-label", "Play music");
+    });
+
+    window.scrollTo(0, 0);
+    revealVisible();
+  });
+
+  // Music play and pause
+  musicButton.addEventListener("click", function () {
+    if (music.paused) {
+      music.play().then(function () {
+        musicButton.classList.add("playing");
+        musicButton.textContent = "♫";
+        musicButton.setAttribute("aria-label", "Pause music");
+      }).catch(function () {
+        musicButton.textContent = "▶";
+      });
+    } else {
+      music.pause();
+      musicButton.classList.remove("playing");
+      musicButton.textContent = "▶";
+      musicButton.setAttribute("aria-label", "Play music");
+    }
+  });
+
+  // Five-page memory book
+  const pages = Array.from(document.querySelectorAll(".book-page"));
+  const pageCount = document.getElementById("pageCount");
+  let currentPage = 0;
+
+  function showPage(index) {
+    currentPage = (index + pages.length) % pages.length;
+    pages.forEach(function (page, i) {
+      page.classList.toggle("active", i === currentPage);
+    });
+    pageCount.textContent = "Page " + (currentPage + 1) + " of " + pages.length;
+  }
+
+  document.getElementById("nextPage").addEventListener("click", function () {
+    showPage(currentPage + 1);
+  });
+
+  document.getElementById("previousPage").addEventListener("click", function () {
+    showPage(currentPage - 1);
+  });
+
+  // Tap gallery images to enlarge
+  const viewer = document.getElementById("photoViewer");
+  const viewerImage = document.getElementById("viewerImage");
+
+  document.querySelectorAll(".gallery-item img").forEach(function (img) {
+    img.parentElement.addEventListener("click", function () {
+      viewerImage.src = img.src;
+      viewer.classList.add("show");
+    });
+  });
+
+  function closeViewer() {
+    viewer.classList.remove("show");
+    viewerImage.src = "";
+  }
+
+  document.getElementById("closeViewer").addEventListener("click", closeViewer);
+
+  viewer.addEventListener("click", function (event) {
+    if (event.target === viewer) closeViewer();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeViewer();
+  });
+
+  // Interactive gifts
+  document.querySelectorAll(".gift").forEach(function (gift) {
+    gift.addEventListener("click", function () {
+      gift.classList.toggle("opened");
+    });
+  });
+
+  // Reveal animations
+  let observer;
+
+  function revealVisible() {
+    const items = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+      if (!observer) {
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+      }
+
+      items.forEach(function (item) {
+        if (!item.classList.contains("visible")) observer.observe(item);
+      });
+    } else {
+      items.forEach(function (item) {
+        item.classList.add("visible");
+      });
+    }
+  }
+
+  // Navigation links
+  document.querySelectorAll("nav a").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
+
+  showPage(0);
+});
+</script>
+
+</body>
+</html>
