@@ -145,6 +145,38 @@ body::before {
   pointer-events: none;
 }
 
+/* Elegant first-page shortcut to the final page. */
+.last-page-shortcut {
+  position: absolute;
+  top: 25px;
+  right: 27px;
+  z-index: 5;
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(174,133,91,.55);
+  border-radius: 50%;
+  background: rgba(255,250,242,.78);
+  color: #934d4d;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 7px rgba(92,55,35,.09);
+  transition: background .2s ease, transform .2s ease;
+}
+
+.last-page-shortcut:hover {
+  background: #fffaf2;
+  transform: translateX(2px);
+}
+
+.last-page-shortcut:active {
+  transform: scale(.94);
+}
+
 .eyebrow {
   font-family: 'Playfair Display', serif;
   font-size: 12px;
@@ -235,7 +267,7 @@ body::before {
   margin: 13px 0;
 }
 
-/* Full-page photographs: original image paths retained. */
+/* Full-page photographs. */
 .photo-page {
   position: relative;
   padding: 0;
@@ -421,7 +453,7 @@ body::before {
   margin: 3px 0 0;
 }
 
-/* Page 23: photograph and message stay inside the page. */
+/* Page 23: photograph and message. */
 .final-memory-page .page-content { padding: 22px 28px; }
 .final-memory-page .eyebrow { margin-bottom: 8px; }
 
@@ -541,31 +573,6 @@ body::before {
   text-transform: uppercase;
 }
 
-.song-play-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 11px;
-  border: 0;
-  border-radius: 25px;
-  padding: 9px 14px;
-  background: #fffaf2;
-  color: #263d32;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  cursor: pointer;
-  font-weight: 500;
-}
-
-.song-play-button:active { transform: scale(.98); }
-
-.song-play-button:disabled {
-  opacity: .75;
-  cursor: default;
-}
-
 .song-message {
   text-align: center;
   color: #e8d8c6;
@@ -573,15 +580,13 @@ body::before {
   font-style: italic;
   font-size: 14px;
   line-height: 1.25;
-  margin: 8px 0 0;
+  margin: 10px 0;
 }
 
 .suno-player-wrap {
   margin-top: 10px;
   width: 100%;
 }
-
-.suno-player-wrap[hidden] { display: none; }
 
 .suno-player-wrap iframe {
   display: block;
@@ -676,6 +681,14 @@ body::before {
   }
 
   .page-content { padding: 20px 18px; }
+
+  .last-page-shortcut {
+    top: 22px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
 
   .eyebrow {
     font-size: 10px;
@@ -862,12 +875,6 @@ body::before {
     margin-top: 3px;
   }
 
-  .song-play-button {
-    margin-top: 8px;
-    padding: 7px 10px;
-    font-size: 12px;
-  }
-
   .song-message {
     font-size: 12px;
     margin-top: 6px;
@@ -920,6 +927,15 @@ body::before {
   <!-- 1. FRONT COVER -->
   <div class="page cover" data-density="hard">
     <div class="page-content">
+
+      <button
+        class="last-page-shortcut"
+        id="last-page-shortcut"
+        type="button"
+        aria-label="Skip to the last page"
+        title="Go to our song"
+      >»</button>
+
       <div class="eyebrow">A birthday keepsake</div>
       <div class="cover-flower">❀</div>
       <h1 class="cover-title">Happy Birthday,<br>Pumpkin ♡</h1>
@@ -1323,18 +1339,13 @@ body::before {
           </div>
         </div>
 
-        <button class="song-play-button" id="our-song-button" type="button">
-          <span aria-hidden="true">▶</span>
-          <span>Play our song</span>
-        </button>
-
         <p class="song-message">I made this little song for you, Pumpkin. Every word comes from my heart. ♡</p>
 
-        <div class="suno-player-wrap" id="suno-player-wrap" hidden>
+        <div class="suno-player-wrap" id="suno-player-wrap">
           <iframe
             id="suno-player"
             title="Our Song - Tu Mera Kal Bhi"
-            data-src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
+            src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
             allow="autoplay; encrypted-media; picture-in-picture"
             loading="lazy">
           </iframe>
@@ -1365,20 +1376,37 @@ body::before {
   const pageCount = document.getElementById('page-count');
   const music = document.getElementById('background-music');
   const musicButton = document.getElementById('music-toggle');
-
-  const ourSongButton = document.getElementById('our-song-button');
-  const sunoPlayerWrap = document.getElementById('suno-player-wrap');
-  const sunoPlayer = document.getElementById('suno-player');
+  const lastPageButton = document.getElementById('last-page-shortcut');
 
   let pageFlip = null;
   let bookInitialised = false;
 
+  function pauseBackgroundMusic() {
+    music.pause();
+    music.currentTime = 0;
+    musicButton.textContent = '♫ Play Music';
+  }
+
   function updateCounter() {
     if (!pageFlip) return;
 
+    const currentPage = pageFlip.getCurrentPageIndex();
+
     pageCount.textContent =
-      (pageFlip.getCurrentPageIndex() + 1) + ' / ' +
+      (currentPage + 1) + ' / ' +
       pageFlip.getPageCount();
+
+    // Pause the instrumental whenever the last page is reached.
+    if (currentPage === 23) {
+      pauseBackgroundMusic();
+    }
+  }
+
+  function goToLastPage() {
+    if (!pageFlip) return;
+
+    pageFlip.turnToPage(23);
+    pauseBackgroundMusic();
   }
 
   function initialiseBook() {
@@ -1422,6 +1450,7 @@ body::before {
 
       pageFlip.on('flip', updateCounter);
       pageFlip.on('changeState', updateCounter);
+
       updateCounter();
 
     } catch (error) {
@@ -1433,6 +1462,12 @@ body::before {
     }
   }
 
+  // First-page shortcut: jump directly to page 24.
+  lastPageButton.addEventListener('click', function (event) {
+    event.stopPropagation();
+    goToLastPage();
+  });
+
   document.getElementById('prev').addEventListener('click', function () {
     if (pageFlip) pageFlip.flipPrev();
   });
@@ -1441,6 +1476,7 @@ body::before {
     if (pageFlip) pageFlip.flipNext();
   });
 
+  // Background instrumental controls.
   musicButton.addEventListener('click', async function () {
     if (music.paused) {
       try {
@@ -1453,27 +1489,6 @@ body::before {
       music.pause();
       musicButton.textContent = '♫ Play Music';
     }
-  });
-
-  // Stop background instrumental before loading the Suno player.
-  ourSongButton.addEventListener('click', function () {
-    music.pause();
-    music.currentTime = 0;
-
-    musicButton.textContent = '♫ Background Music Paused';
-    musicButton.disabled = true;
-
-    // Reveal and load the actual Suno player after the button is tapped.
-    sunoPlayerWrap.hidden = false;
-
-    if (!sunoPlayer.src) {
-      sunoPlayer.src = sunoPlayer.dataset.src;
-    }
-
-    ourSongButton.innerHTML =
-      '<span aria-hidden="true">✓</span><span>Our song is ready ♡</span>';
-
-    ourSongButton.disabled = true;
   });
 
   // Preserve image paths and show a fallback only if an image fails.
