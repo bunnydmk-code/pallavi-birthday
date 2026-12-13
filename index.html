@@ -455,6 +455,85 @@ body::before {
   padding: 0 10px 18px;
 }
 
+/* Final Our Song surprise */
+.our-song-section {
+  width: min(calc(100% - 24px), 650px);
+  margin: 35px auto 85px;
+  padding: 38px 24px;
+  text-align: center;
+  background: linear-gradient(145deg, #fff5e8, #f3ddc6);
+  border: 1px solid #d6b58f;
+  box-shadow: 0 10px 28px rgba(92, 52, 32, .13);
+  border-radius: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.our-song-flower {
+  font-size: 35px;
+  color: #a95755;
+  margin-bottom: 12px;
+}
+
+.our-song-title {
+  font-family: 'Great Vibes', cursive;
+  color: #934d4d;
+  font-size: 52px;
+  font-weight: 400;
+  margin: 8px 0;
+}
+
+.our-song-message {
+  font-family: 'Playfair Display', serif;
+  color: #80594b;
+  font-size: 16px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0 22px;
+}
+
+.our-song-button {
+  border: 1px solid #c59b75;
+  border-radius: 30px;
+  padding: 13px 27px;
+  background: #fff8ed;
+  color: #74483d;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(92, 55, 35, .12);
+}
+
+.our-song-button:active {
+  transform: scale(.97);
+}
+
+.our-song-button:disabled {
+  opacity: .75;
+  cursor: default;
+}
+
+.our-song-player {
+  margin: 25px auto 0;
+  max-width: 500px;
+  width: 100%;
+}
+
+.our-song-player iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #fff8ed;
+}
+
+.player-note {
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+  color: #934d4d;
+  margin-bottom: 12px;
+}
+
 .image-fallback {
   width: 100%;
   height: 100%;
@@ -596,6 +675,13 @@ body::before {
 
   .birthday-message { font-size: 18px; }
   .signature { font-size: 29px; }
+
+  .our-song-section {
+    margin-top: 25px;
+    padding: 30px 16px;
+  }
+
+  .our-song-title { font-size: 45px; }
 }
 </style>
 </head>
@@ -1034,6 +1120,35 @@ body::before {
 
 <div class="hint">You can swipe left or right to turn the pages ♡</div>
 
+<!-- OUR SONG - FINAL SURPRISE -->
+<section class="our-song-section" id="our-song">
+  <div class="our-song-flower">❀</div>
+  <p class="eyebrow">A little surprise, just for you</p>
+  <h2 class="our-song-title">Our Song ♡</h2>
+  <p class="our-song-message">
+    Pumpkin, this one is for you.<br>
+    Please listen till the end. ♡
+  </p>
+
+  <button class="our-song-button" id="our-song-button" type="button">
+    ♫ Play Our Song
+  </button>
+
+  <div class="our-song-player" id="our-song-player" hidden>
+    <p class="player-note">Made with all my love, Pallavi ♡</p>
+    <iframe
+      id="suno-player"
+      title="Our Song - Tu Mera Kal Bhi"
+      data-src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
+      width="100%"
+      height="150"
+      frameborder="0"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
 </div>
 </main>
 
@@ -1124,6 +1239,31 @@ body::before {
       music.pause();
       musicButton.textContent = '♫ Play Music';
     }
+  });
+
+  // OUR SONG: pause the background music and reveal the Suno player.
+  const ourSongButton = document.getElementById('our-song-button');
+  const ourSongPlayer = document.getElementById('our-song-player');
+  const sunoPlayer = document.getElementById('suno-player');
+
+  ourSongButton.addEventListener('click', function () {
+    // Stop the existing background instrumental.
+    music.pause();
+    music.currentTime = 0;
+    musicButton.textContent = '♫ Background Music Paused';
+    musicButton.disabled = true;
+
+    // Reveal and load the embedded Suno song.
+    ourSongPlayer.hidden = false;
+    sunoPlayer.src = sunoPlayer.dataset.src;
+
+    ourSongButton.textContent = 'Our Song is ready ♡';
+    ourSongButton.disabled = true;
+
+    ourSongPlayer.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
   });
 
   document.querySelectorAll('img').forEach(function (img) {
