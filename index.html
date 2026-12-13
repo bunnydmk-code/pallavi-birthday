@@ -24,6 +24,8 @@
 
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -80,7 +82,9 @@ body::before {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  filter: drop-shadow(0 22px 22px rgba(92, 52, 32, .22));
+  filter: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
 }
 
 #book:not(.book-ready) {
@@ -231,7 +235,7 @@ body::before {
   margin: 13px 0;
 }
 
-/* Five full-page photographs: unchanged, never cropped. */
+/* Full-page photographs: original image paths retained. */
 .photo-page {
   position: relative;
   padding: 0;
@@ -274,19 +278,14 @@ body::before {
   z-index: 2;
 }
 
-/* Two-photo memory pages. Complete image on left, message on right. */
+/* Two-photo memory pages. */
 .memory-page .page-content {
   padding: 30px 25px;
   justify-content: flex-start;
 }
 
-.memory-page .eyebrow {
-  margin: 4px 0 8px;
-}
-
-.memory-page .page-heading {
-  margin-bottom: 12px;
-}
+.memory-page .eyebrow { margin: 4px 0 8px; }
+.memory-page .page-heading { margin-bottom: 12px; }
 
 .memory-list {
   width: 100%;
@@ -354,6 +353,7 @@ body::before {
   line-height: 1.35;
   margin: 0;
   color: #70483d;
+  overflow-wrap: break-word;
 }
 
 .memory-message .memory-heart {
@@ -363,14 +363,8 @@ body::before {
   margin-top: 9px;
 }
 
-/* A final single-photo memory page. */
-.memory-row.single-memory .memory-image {
-  width: 48%;
-}
-
-.memory-row.single-memory .memory-message p {
-  font-size: 21px;
-}
+.memory-row.single-memory .memory-image { width: 48%; }
+.memory-row.single-memory .memory-message p { font-size: 21px; }
 
 .end-title {
   font-family: 'Great Vibes', cursive;
@@ -401,6 +395,201 @@ body::before {
   border: 8px solid #fffaf2;
   box-shadow: 0 4px 15px rgba(70,40,25,.18);
   margin: 10px 0;
+}
+
+/* Page 22: compact letter layout. */
+.letter-page .page-content { padding: 24px 30px; }
+.letter-page .eyebrow { margin-bottom: 12px; }
+
+.letter-page .page-heading {
+  font-size: clamp(33px, 4.5vw, 44px);
+  margin-bottom: 12px;
+}
+
+.letter-page .story-text {
+  font-size: clamp(17px, 2.1vw, 20px);
+  line-height: 1.34;
+  max-width: 440px;
+}
+
+.letter-page .story-text p { margin: 6px 0; }
+.letter-page .ornament { margin: 9px 0; }
+
+.letter-page .closing-script {
+  font-size: 27px;
+  line-height: 1.15;
+  margin: 3px 0 0;
+}
+
+/* Page 23: photograph and message stay inside the page. */
+.final-memory-page .page-content { padding: 22px 28px; }
+.final-memory-page .eyebrow { margin-bottom: 8px; }
+
+.final-memory-page .end-title {
+  font-size: clamp(37px, 5vw, 52px);
+  margin: 5px 0;
+}
+
+.final-memory-page .final-photo {
+  width: 82%;
+  height: 34%;
+  max-height: 34%;
+  min-height: 0;
+  object-fit: contain;
+  margin: 8px 0;
+  flex-shrink: 1;
+}
+
+.final-memory-page .birthday-message {
+  font-size: clamp(17px, 2.1vw, 20px);
+  line-height: 1.35;
+  margin: 5px 0;
+}
+
+.final-memory-page .signature {
+  font-size: 31px;
+  margin-top: 8px;
+}
+
+/* Page 24: back cover and song card. */
+.back-cover-content { padding: 24px 25px !important; }
+
+.back-cover-content .cover-flower {
+  margin: 2px 0;
+  font-size: 32px;
+}
+
+.back-cover-content .end-title {
+  font-size: clamp(40px, 5vw, 56px);
+  margin: 4px 0;
+}
+
+.back-cover-content .cover-subtitle {
+  font-size: 15px;
+  line-height: 1.35;
+  margin: 3px 0;
+}
+
+.back-cover-content .ornament {
+  margin: 7px 0;
+  font-size: 17px;
+}
+
+.back-cover-content .back-cover-signature {
+  font-size: 33px;
+  margin: 4px 0 10px;
+  line-height: 1.1;
+}
+
+/* Spotify-style song card. */
+.spotify-card {
+  width: min(100%, 390px);
+  padding: 12px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #263d32, #172c25);
+  color: #fffaf2;
+  text-align: left;
+  box-shadow: 0 6px 15px rgba(50,35,25,.22);
+  position: relative;
+  z-index: 2;
+}
+
+.spotify-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.song-art {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #e6c7a5, #a66c60);
+  color: #fff8ed;
+  font-size: 34px;
+  box-shadow: inset 0 0 15px rgba(255,255,255,.2);
+}
+
+.song-info { min-width: 0; flex: 1; }
+
+.song-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #fffaf2;
+  margin: 0 0 4px;
+}
+
+.song-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px;
+  line-height: 1.2;
+  color: #e2d5c5;
+  margin: 0;
+}
+
+.song-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #cdb9a2;
+  margin-top: 5px;
+  text-transform: uppercase;
+}
+
+.song-play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 11px;
+  border: 0;
+  border-radius: 25px;
+  padding: 9px 14px;
+  background: #fffaf2;
+  color: #263d32;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.song-play-button:active { transform: scale(.98); }
+
+.song-play-button:disabled {
+  opacity: .75;
+  cursor: default;
+}
+
+.song-message {
+  text-align: center;
+  color: #e8d8c6;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.25;
+  margin: 8px 0 0;
+}
+
+.suno-player-wrap {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.suno-player-wrap[hidden] { display: none; }
+
+.suno-player-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 150px;
+  border: 0;
+  border-radius: 9px;
+  background: #fffaf2;
 }
 
 .book-controls {
@@ -447,91 +636,17 @@ body::before {
   cursor: pointer;
 }
 
+.music-btn:disabled {
+  opacity: .75;
+  cursor: default;
+}
+
 .hint {
   text-align: center;
   color: #986d58;
   font-size: 15px;
   font-style: italic;
   padding: 0 10px 18px;
-}
-
-/* Final Our Song surprise */
-.our-song-section {
-  width: min(calc(100% - 24px), 650px);
-  margin: 35px auto 85px;
-  padding: 38px 24px;
-  text-align: center;
-  background: linear-gradient(145deg, #fff5e8, #f3ddc6);
-  border: 1px solid #d6b58f;
-  box-shadow: 0 10px 28px rgba(92, 52, 32, .13);
-  border-radius: 8px;
-  position: relative;
-  z-index: 1;
-}
-
-.our-song-flower {
-  font-size: 35px;
-  color: #a95755;
-  margin-bottom: 12px;
-}
-
-.our-song-title {
-  font-family: 'Great Vibes', cursive;
-  color: #934d4d;
-  font-size: 52px;
-  font-weight: 400;
-  margin: 8px 0;
-}
-
-.our-song-message {
-  font-family: 'Playfair Display', serif;
-  color: #80594b;
-  font-size: 16px;
-  line-height: 1.8;
-  font-style: italic;
-  margin: 12px 0 22px;
-}
-
-.our-song-button {
-  border: 1px solid #c59b75;
-  border-radius: 30px;
-  padding: 13px 27px;
-  background: #fff8ed;
-  color: #74483d;
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(92, 55, 35, .12);
-}
-
-.our-song-button:active {
-  transform: scale(.97);
-}
-
-.our-song-button:disabled {
-  opacity: .75;
-  cursor: default;
-}
-
-.our-song-player {
-  margin: 25px auto 0;
-  max-width: 500px;
-  width: 100%;
-}
-
-.our-song-player iframe {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-  background: #fff8ed;
-}
-
-.player-note {
-  font-family: 'Great Vibes', cursive;
-  font-size: 27px;
-  color: #934d4d;
-  margin-bottom: 12px;
 }
 
 .image-fallback {
@@ -547,6 +662,7 @@ body::before {
   font-size: 15px;
 }
 
+/* Mobile refinements. */
 @media (max-width: 600px) {
   .top-note {
     padding-top: 12px;
@@ -559,9 +675,7 @@ body::before {
     padding: 8px 5px 0;
   }
 
-  .page-content {
-    padding: 20px 18px;
-  }
+  .page-content { padding: 20px 18px; }
 
   .eyebrow {
     font-size: 10px;
@@ -598,9 +712,7 @@ body::before {
     font-size: 22px;
   }
 
-  .memory-page .page-content {
-    padding: 17px 12px;
-  }
+  .memory-page .page-content { padding: 17px 12px; }
 
   .memory-page .eyebrow {
     font-size: 9px;
@@ -624,9 +736,7 @@ body::before {
     padding: 3px;
   }
 
-  .memory-message {
-    padding: 3px;
-  }
+  .memory-message { padding: 3px; }
 
   .memory-message .memory-number {
     font-size: 8px;
@@ -644,13 +754,126 @@ body::before {
     margin-top: 5px;
   }
 
-  .memory-row.single-memory .memory-image {
-    width: 46%;
+  .memory-row.single-memory .memory-image { width: 46%; }
+
+  .memory-row.single-memory .memory-message p { font-size: 17px; }
+
+  .letter-page .page-content { padding: 15px 13px; }
+
+  .letter-page .eyebrow {
+    font-size: 9px;
+    margin-bottom: 7px;
   }
 
-  .memory-row.single-memory .memory-message p {
+  .letter-page .page-heading {
+    font-size: 31px;
+    margin-bottom: 8px;
+  }
+
+  .letter-page .story-text {
+    font-size: 15px;
+    line-height: 1.27;
+  }
+
+  .letter-page .story-text p { margin: 5px 0; }
+
+  .letter-page .ornament {
+    margin: 6px 0;
     font-size: 17px;
   }
+
+  .letter-page .closing-script { font-size: 24px; }
+
+  .final-memory-page .page-content { padding: 15px 13px; }
+
+  .final-memory-page .eyebrow {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+
+  .final-memory-page .end-title {
+    font-size: 39px;
+    margin: 3px 0;
+  }
+
+  .final-memory-page .final-photo {
+    width: 78%;
+    height: 32%;
+    max-height: 32%;
+    margin: 5px 0;
+    border-width: 6px;
+  }
+
+  .final-memory-page .birthday-message {
+    font-size: 16px;
+    line-height: 1.25;
+    margin: 4px 0;
+  }
+
+  .final-memory-page .signature {
+    font-size: 27px;
+    margin-top: 5px;
+  }
+
+  .back-cover-content { padding: 13px 12px !important; }
+
+  .back-cover-content .cover-flower {
+    font-size: 25px;
+    margin: 0;
+  }
+
+  .back-cover-content .end-title {
+    font-size: 39px;
+    margin: 2px 0;
+  }
+
+  .back-cover-content .cover-subtitle {
+    font-size: 12px;
+    margin: 2px 0;
+  }
+
+  .back-cover-content .ornament {
+    margin: 4px 0;
+    font-size: 15px;
+  }
+
+  .back-cover-content .back-cover-signature {
+    font-size: 28px;
+    margin: 3px 0 7px;
+  }
+
+  .spotify-card {
+    padding: 9px;
+    width: 100%;
+  }
+
+  .song-art {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    font-size: 27px;
+  }
+
+  .song-title { font-size: 15px; }
+  .song-subtitle { font-size: 13px; }
+
+  .song-label {
+    font-size: 8px;
+    margin-top: 3px;
+  }
+
+  .song-play-button {
+    margin-top: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .song-message {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .suno-player-wrap iframe { height: 130px; }
 
   .book-controls {
     gap: 10px;
@@ -672,16 +895,15 @@ body::before {
     font-size: 13px;
     padding-bottom: 55px;
   }
+}
 
-  .birthday-message { font-size: 18px; }
-  .signature { font-size: 29px; }
+/* Reduce expensive shadows on touch devices. */
+@media (hover: none) and (pointer: coarse) {
+  #book { filter: none; }
 
-  .our-song-section {
-    margin-top: 25px;
-    padding: 30px 16px;
+  .photo-page .photo-frame {
+    box-shadow: 0 2px 7px rgba(83,48,28,.10);
   }
-
-  .our-song-title { font-size: 45px; }
 }
 </style>
 </head>
@@ -861,7 +1083,6 @@ body::before {
       <div class="eyebrow">A handful of little treasures</div>
       <h2 class="page-heading">Sweet moments</h2>
       <div class="memory-list">
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-6.jpg" alt="Memory 6">
@@ -872,7 +1093,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-7.JPG" alt="Memory 7">
@@ -883,7 +1103,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -894,7 +1113,6 @@ body::before {
       <div class="eyebrow">Little things, big memories</div>
       <h2 class="page-heading">The moments in between</h2>
       <div class="memory-list">
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-8.jpg" alt="Memory 8">
@@ -905,7 +1123,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-9.jpg" alt="Memory 9">
@@ -916,7 +1133,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -927,7 +1143,6 @@ body::before {
       <div class="eyebrow">Our own little world</div>
       <h2 class="page-heading">Always worth remembering</h2>
       <div class="memory-list">
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-10.JPG" alt="Memory 10">
@@ -938,7 +1153,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-11.JPG" alt="Memory 11">
@@ -949,7 +1163,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -960,7 +1173,6 @@ body::before {
       <div class="eyebrow">A lifetime of little stories</div>
       <h2 class="page-heading">Captured happiness</h2>
       <div class="memory-list">
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-12.JPG" alt="Memory 12">
@@ -971,7 +1183,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-13.JPG" alt="Memory 13">
@@ -982,7 +1193,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -993,7 +1203,6 @@ body::before {
       <div class="eyebrow">A few more reasons to smile</div>
       <h2 class="page-heading">Treasured, always</h2>
       <div class="memory-list">
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-14.JPG" alt="Memory 14">
@@ -1004,7 +1213,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
         <div class="memory-row">
           <div class="memory-image">
             <img src="photos/photo-15.JPG" alt="Memory 15">
@@ -1015,7 +1223,6 @@ body::before {
             <span class="memory-heart">♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -1026,7 +1233,6 @@ body::before {
       <div class="eyebrow">One more little treasure</div>
       <h2 class="page-heading">And this one too...</h2>
       <div class="memory-list">
-
         <div class="memory-row single-memory">
           <div class="memory-image">
             <img src="photos/photo-16.JPG" alt="Memory 16">
@@ -1037,7 +1243,6 @@ body::before {
             <span class="memory-heart">♡ ✿ ♡</span>
           </div>
         </div>
-
       </div>
     </div>
   </div>
@@ -1074,7 +1279,7 @@ body::before {
   </div>
 
   <!-- 22. LETTER -->
-  <div class="page">
+  <div class="page letter-page">
     <div class="page-content">
       <div class="eyebrow">A little promise</div>
       <h2 class="page-heading">For all the pages ahead</h2>
@@ -1084,12 +1289,12 @@ body::before {
         <p>After all these years, I still want the late-night talks, the silly messages and all the ordinary little moments.</p>
       </div>
       <div class="ornament">♡ ♡ ♡</div>
-      <p class="script" style="font-size:30px">Here's to every page still waiting for us.</p>
+      <p class="script closing-script">Here's to every page still waiting for us.</p>
     </div>
   </div>
 
   <!-- 23. FINAL PHOTO -->
-  <div class="page">
+  <div class="page final-memory-page">
     <div class="page-content">
       <div class="eyebrow">One last little thing</div>
       <h2 class="end-title">Forever my Pumpkin ♡</h2>
@@ -1099,14 +1304,42 @@ body::before {
     </div>
   </div>
 
-  <!-- 24. BACK COVER -->
+  <!-- 24. BACK COVER + OUR SONG -->
   <div class="page cover" data-density="hard">
-    <div class="page-content">
+    <div class="page-content back-cover-content">
       <div class="cover-flower">❀</div>
       <h2 class="end-title">The end?</h2>
       <p class="cover-subtitle">Never. Just another page<br>in our story.</p>
       <div class="ornament">♡ ✿ ♡</div>
-      <p class="script" style="font-size:36px">I love you, Pumpkin.</p>
+      <p class="script back-cover-signature">I love you, Pumpkin.</p>
+
+      <div class="spotify-card">
+        <div class="spotify-card-top">
+          <div class="song-art">♫</div>
+          <div class="song-info">
+            <h3 class="song-title">तू मेरा कल भी</h3>
+            <p class="song-subtitle">A song made with love, for Pallavi</p>
+            <div class="song-label">A little piece of our story</div>
+          </div>
+        </div>
+
+        <button class="song-play-button" id="our-song-button" type="button">
+          <span aria-hidden="true">▶</span>
+          <span>Play our song</span>
+        </button>
+
+        <p class="song-message">I made this little song for you, Pumpkin. Every word comes from my heart. ♡</p>
+
+        <div class="suno-player-wrap" id="suno-player-wrap" hidden>
+          <iframe
+            id="suno-player"
+            title="Our Song - Tu Mera Kal Bhi"
+            data-src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1119,35 +1352,6 @@ body::before {
 </div>
 
 <div class="hint">You can swipe left or right to turn the pages ♡</div>
-
-<!-- OUR SONG - FINAL SURPRISE -->
-<section class="our-song-section" id="our-song">
-  <div class="our-song-flower">❀</div>
-  <p class="eyebrow">A little surprise, just for you</p>
-  <h2 class="our-song-title">Our Song ♡</h2>
-  <p class="our-song-message">
-    Pumpkin, this one is for you.<br>
-    Please listen till the end. ♡
-  </p>
-
-  <button class="our-song-button" id="our-song-button" type="button">
-    ♫ Play Our Song
-  </button>
-
-  <div class="our-song-player" id="our-song-player" hidden>
-    <p class="player-note">Made with all my love, Pallavi ♡</p>
-    <iframe
-      id="suno-player"
-      title="Our Song - Tu Mera Kal Bhi"
-      data-src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
-      width="100%"
-      height="150"
-      frameborder="0"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      loading="lazy">
-    </iframe>
-  </div>
-</section>
 
 </div>
 </main>
@@ -1162,7 +1366,12 @@ body::before {
   const music = document.getElementById('background-music');
   const musicButton = document.getElementById('music-toggle');
 
+  const ourSongButton = document.getElementById('our-song-button');
+  const sunoPlayerWrap = document.getElementById('suno-player-wrap');
+  const sunoPlayer = document.getElementById('suno-player');
+
   let pageFlip = null;
+  let bookInitialised = false;
 
   function updateCounter() {
     if (!pageFlip) return;
@@ -1173,7 +1382,7 @@ body::before {
   }
 
   function initialiseBook() {
-    if (bookElement.classList.contains('book-ready')) return;
+    if (bookInitialised || bookElement.classList.contains('book-ready')) return;
 
     if (typeof St === 'undefined' || !St.PageFlip) {
       pageCount.textContent = 'Please refresh the page';
@@ -1189,7 +1398,7 @@ body::before {
         maxWidth: 540,
         minHeight: 373,
         maxHeight: 720,
-        maxShadowOpacity: 0.28,
+        maxShadowOpacity: 0.18,
         showCover: true,
         mobileScrollSupport: false,
         usePortrait: true,
@@ -1198,7 +1407,10 @@ body::before {
         startPage: 0,
         autoSize: true,
         startZIndex: 0,
-        disableFlipByClick: false
+        disableFlipByClick: false,
+        swipeDistance: 25,
+        clickEventForward: true,
+        useMouseEvents: true
       });
 
       pageFlip.loadFromHTML(
@@ -1206,6 +1418,7 @@ body::before {
       );
 
       bookElement.classList.add('book-ready');
+      bookInitialised = true;
 
       pageFlip.on('flip', updateCounter);
       pageFlip.on('changeState', updateCounter);
@@ -1214,6 +1427,7 @@ body::before {
     } catch (error) {
       console.error('Book initialisation failed:', error);
       pageFlip = null;
+      bookInitialised = false;
       pageCount.textContent = 'Please refresh the page';
       bookElement.classList.remove('book-ready');
     }
@@ -1241,31 +1455,28 @@ body::before {
     }
   });
 
-  // OUR SONG: pause the background music and reveal the Suno player.
-  const ourSongButton = document.getElementById('our-song-button');
-  const ourSongPlayer = document.getElementById('our-song-player');
-  const sunoPlayer = document.getElementById('suno-player');
-
+  // Stop background instrumental before loading the Suno player.
   ourSongButton.addEventListener('click', function () {
-    // Stop the existing background instrumental.
     music.pause();
     music.currentTime = 0;
+
     musicButton.textContent = '♫ Background Music Paused';
     musicButton.disabled = true;
 
-    // Reveal and load the embedded Suno song.
-    ourSongPlayer.hidden = false;
-    sunoPlayer.src = sunoPlayer.dataset.src;
+    // Reveal and load the actual Suno player after the button is tapped.
+    sunoPlayerWrap.hidden = false;
 
-    ourSongButton.textContent = 'Our Song is ready ♡';
+    if (!sunoPlayer.src) {
+      sunoPlayer.src = sunoPlayer.dataset.src;
+    }
+
+    ourSongButton.innerHTML =
+      '<span aria-hidden="true">✓</span><span>Our song is ready ♡</span>';
+
     ourSongButton.disabled = true;
-
-    ourSongPlayer.scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
   });
 
+  // Preserve image paths and show a fallback only if an image fails.
   document.querySelectorAll('img').forEach(function (img) {
     img.addEventListener('error', function () {
       if (img.classList.contains('cover-gif')) {
@@ -1280,8 +1491,11 @@ body::before {
     });
   });
 
-  window.addEventListener('load', initialiseBook);
-  document.addEventListener('DOMContentLoaded', initialiseBook);
+  if (document.readyState === 'complete') {
+    initialiseBook();
+  } else {
+    window.addEventListener('load', initialiseBook, { once: true });
+  }
 })();
 </script>
 
