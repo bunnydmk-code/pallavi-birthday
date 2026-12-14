@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -133,8 +132,7 @@ body:not(.book-open) .top-note{opacity:0}
 #letter-message.visible{display:block;animation:sceneFadeIn .7s ease both}
 #letter-instruction{transition:opacity .3s}
 
-/* FULL-SCREEN INCOMING CALL OVERLAY
-   Deliberately outside the opening card and PageFlip container. */
+/* FULL-SCREEN INCOMING CALL */
 #scene-call{
   position:fixed;
   inset:0;
@@ -145,10 +143,7 @@ body:not(.book-open) .top-note{opacity:0}
   max-height:none;
   min-height:0;
   margin:0;
-  padding:
-    max(35px,env(safe-area-inset-top))
-    22px
-    calc(155px + env(safe-area-inset-bottom));
+  padding:max(35px,env(safe-area-inset-top)) 22px calc(155px + env(safe-area-inset-bottom));
   overflow:hidden;
   overscroll-behavior:none;
   display:flex;
@@ -158,104 +153,42 @@ body:not(.book-open) .top-note{opacity:0}
   text-align:center;
   border:0;
   border-radius:0;
-  background:
-    radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.95),transparent 52%),
-    radial-gradient(ellipse at 85% 85%,#f1d2c2,transparent 45%),
-    linear-gradient(145deg,#fff7eb,#f2dfcc 55%,#e9cdbb);
+  background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.95),transparent 52%),radial-gradient(ellipse at 85% 85%,#f1d2c2,transparent 45%),linear-gradient(145deg,#fff7eb,#f2dfcc 55%,#e9cdbb);
   -webkit-overflow-scrolling:auto;
 }
-#scene-call::before{
-  content:"";
-  position:absolute;
-  inset:12px;
-  border:1px solid rgba(174,133,91,.28);
-  pointer-events:none;
-}
+#scene-call::before{content:"";position:absolute;inset:12px;border:1px solid rgba(174,133,91,.28);pointer-events:none}
 #scene-call[hidden]{display:none!important}
 #scene-call.scene-enter{animation:callScreenEnter .55s ease both}
 #scene-call.scene-exit{animation:callScreenExit .4s ease both}
-@keyframes callScreenEnter{
-  from{opacity:0;transform:scale(1.025)}
-  to{opacity:1;transform:scale(1)}
-}
-@keyframes callScreenExit{
-  from{opacity:1}
-  to{opacity:0}
-}
-.call-status{
-  position:relative;
-  z-index:1;
-  margin-top:clamp(16px,6vh,55px);
-  font-family:'Playfair Display',serif;
-  font-size:12px;
-  letter-spacing:3px;
-  color:#a4775a;
-  text-transform:uppercase;
-}
-.call-profile{
-  position:relative;
-  z-index:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-top:clamp(30px,8vh,75px);
-}
-.call-avatar{
-  position:relative;
-  width:clamp(120px,32vw,155px);
-  height:clamp(120px,32vw,155px);
-  margin:0 auto 25px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(145deg,#f5dccc,#dbaea0);
-  border:4px solid rgba(255,255,255,.9);
-  box-shadow:0 8px 30px rgba(92,55,35,.16),inset 0 2px 8px rgba(255,255,255,.5);
-  font-family:'Great Vibes',cursive;
-  font-size:72px;
-  color:#fffaf2;
-  animation:avatarPulse 2.3s ease-in-out infinite;
-}
-.call-avatar::before,.call-avatar::after{
-  content:"";
-  position:absolute;
-  inset:-10px;
-  border:1px solid rgba(156,78,80,.22);
-  border-radius:50%;
-  animation:avatarRing 2.3s ease-out infinite;
-}
+@keyframes callScreenEnter{from{opacity:0;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
+@keyframes callScreenExit{from{opacity:1}to{opacity:0}}
+.call-status{position:relative;z-index:1;margin-top:clamp(16px,6vh,55px);font-family:'Playfair Display',serif;font-size:12px;letter-spacing:3px;color:#a4775a;text-transform:uppercase}
+.call-profile{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin-top:clamp(30px,8vh,75px)}
+.call-avatar{position:relative;width:clamp(120px,32vw,155px);height:clamp(120px,32vw,155px);margin:0 auto 25px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f5dccc,#dbaea0);border:4px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(92,55,35,.16),inset 0 2px 8px rgba(255,255,255,.5);font-family:'Great Vibes',cursive;font-size:72px;color:#fffaf2;animation:avatarPulse 2.3s ease-in-out infinite}
+.call-avatar::before,.call-avatar::after{content:"";position:absolute;inset:-10px;border:1px solid rgba(156,78,80,.22);border-radius:50%;animation:avatarRing 2.3s ease-out infinite}
 .call-avatar::after{animation-delay:1.15s}
-@keyframes avatarPulse{
-  0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(92,55,35,.16)}
-  50%{transform:scale(1.045);box-shadow:0 10px 38px rgba(156,78,80,.22)}
-}
-@keyframes avatarRing{
-  0%{transform:scale(.92);opacity:.65}
-  100%{transform:scale(1.35);opacity:0}
-}
-.call-name{
-  font-family:'Playfair Display',serif;
-  font-weight:400;
-  font-size:clamp(30px,8vw,39px);
-  color:#70483d;
-  margin:4px 0 8px;
-}
-.call-subtitle{
-  font-size:17px;
-  font-style:italic;
-  color:#9b7461;
-  margin:0;
-}
-.call-incoming-label{
-  margin-top:15px;
-  font-family:'Playfair Display',serif;
-  font-size:15px;
-  letter-spacing:1.5px;
-  color:#9c6d5d;
-}
-.call-tease{
+@keyframes avatarPulse{0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(92,55,35,.16)}50%{transform:scale(1.045);box-shadow:0 10px 38px rgba(156,78,80,.22)}}
+@keyframes avatarRing{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.35);opacity:0}}
+.call-name{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(30px,8vw,39px);color:#70483d;margin:4px 0 8px}
+.call-subtitle{font-size:17px;font-style:italic;color:#9b7461;margin:0}
+.call-incoming-label{margin-top:15px;font-family:'Playfair Display',serif;font-size:15px;letter-spacing:1.5px;color:#9c6d5d}
+
+/* INDEPENDENT FLOATING CALL CONTROL LAYER */
+#call-controls-layer{
   position:fixed;
-  z-index:153;
+  inset:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  z-index:99999;
+  pointer-events:none;
+  transform:none!important;
+  overflow:visible;
+}
+#call-controls-layer[hidden]{display:none!important}
+
+#call-controls-layer .call-tease{
+  position:absolute;
   left:20px;
   right:20px;
   bottom:calc(137px + env(safe-area-inset-bottom));
@@ -268,25 +201,26 @@ body:not(.book-open) .top-note{opacity:0}
   font-weight:600;
   pointer-events:none;
 }
-.call-tease:empty{display:none}
+#call-controls-layer .call-tease:empty{display:none}
 
-/* ACTUAL FIXED, SCREEN-LEVEL CALL CONTROLS */
-.call-buttons{
-  position:fixed!important;
-  left:50%!important;
-  bottom:calc(28px + env(safe-area-inset-bottom))!important;
-  transform:translateX(-50%)!important;
+#call-controls-layer .call-buttons{
+  position:absolute;
+  left:50%;
+  bottom:calc(28px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
   width:min(300px,calc(100% - 40px));
-  margin:0!important;
+  margin:0;
   padding:0;
   display:flex;
   flex-direction:row;
   align-items:center;
   justify-content:space-between;
   gap:clamp(30px,12vw,65px);
-  z-index:152;
+  pointer-events:auto;
+  z-index:2;
 }
-.call-action{
+#call-controls-layer .call-action{
+  pointer-events:auto;
   position:relative;
   flex:1;
   display:flex;
@@ -305,28 +239,9 @@ body:not(.book-open) .top-note{opacity:0}
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
-.call-icon{
-  width:72px;
-  height:72px;
-  flex:0 0 72px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-family:Arial,sans-serif;
-  font-size:30px;
-  box-shadow:0 8px 20px rgba(70,45,35,.2),inset 0 1px 1px rgba(255,255,255,.28);
-  border:1px solid rgba(255,255,255,.35);
-  transition:transform .2s,box-shadow .2s;
-}
-.call-decline .call-icon{
-  background:linear-gradient(145deg,#f06a67,#d9363e);
-  box-shadow:0 8px 20px rgba(190,55,55,.22),inset 0 1px 1px rgba(255,255,255,.3);
-}
-.call-answer .call-icon{
-  background:linear-gradient(145deg,#5bc982,#249b59);
-  box-shadow:0 8px 20px rgba(40,150,85,.23),inset 0 1px 1px rgba(255,255,255,.3);
-}
+.call-icon{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:grid;place-items:center;color:white;font-family:Arial,sans-serif;font-size:30px;box-shadow:0 8px 20px rgba(70,45,35,.2),inset 0 1px 1px rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s}
+.call-decline .call-icon{background:linear-gradient(145deg,#f06a67,#d9363e);box-shadow:0 8px 20px rgba(190,55,55,.22),inset 0 1px 1px rgba(255,255,255,.3)}
+.call-answer .call-icon{background:linear-gradient(145deg,#5bc982,#249b59);box-shadow:0 8px 20px rgba(40,150,85,.23),inset 0 1px 1px rgba(255,255,255,.3)}
 .call-action:active .call-icon{transform:scale(.91)}
 .call-action:focus-visible .call-icon{outline:3px solid #9c4e50;outline-offset:5px}
 
@@ -455,8 +370,8 @@ body:not(.book-open) .top-note{opacity:0}
 #scene-call{padding-top:max(15px,env(safe-area-inset-top))}
 .call-status{margin-top:10px}
 .call-avatar{width:105px;height:105px;font-size:57px;margin-bottom:15px}
-.call-tease{bottom:calc(120px + env(safe-area-inset-bottom))}
-.call-buttons{bottom:calc(18px + env(safe-area-inset-bottom))!important}
+#call-controls-layer .call-tease{bottom:calc(120px + env(safe-area-inset-bottom))}
+#call-controls-layer .call-buttons{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media(max-width:380px){
 .opening-card{padding-left:13px;padding-right:13px}
@@ -465,9 +380,9 @@ body:not(.book-open) .top-note{opacity:0}
 .balloon{width:51px;height:70px}
 .book-controls{gap:7px}
 .control-btn{padding:8px 10px;font-size:11px}
-.call-buttons{width:calc(100% - 35px);gap:25px}
+#call-controls-layer .call-buttons{width:calc(100% - 35px);gap:25px}
 .call-icon{width:62px;height:62px;flex-basis:62px}
-.call-action{min-width:80px}
+#call-controls-layer .call-action{min-width:80px}
 }
 @media(prefers-reduced-motion:reduce){
 .balloon,.flame,.call-avatar,.call-avatar::before,.call-avatar::after{animation:none}
@@ -554,31 +469,30 @@ body:not(.book-open) .top-note{opacity:0}
 </div>
 </section>
 
-<!-- INCOMING CALL IS A SEPARATE FULL-SCREEN OVERLAY.
-     It is not inside the scrollable opening card. -->
+<!-- INCOMING CALL SCREEN -->
 <div id="scene-call" hidden role="dialog" aria-modal="true" aria-label="Incoming birthday call">
-
 <div class="call-status">A birthday call for you</div>
-
 <div class="call-profile">
 <div class="call-avatar" aria-hidden="true">P ♡</div>
 <h2 class="call-name">Pallavi</h2>
 <p class="call-subtitle">Pumpkin</p>
 <div class="call-incoming-label">Incoming call</div>
 </div>
-
-<div class="call-buttons">
-<button class="call-action call-decline" id="decline-call" type="button" aria-label="Decline call">
-<span class="call-icon" aria-hidden="true">✕</span>
-<span>Decline</span>
-</button>
-<button class="call-action call-answer" id="answer-call" type="button" aria-label="Answer call">
-<span class="call-icon" aria-hidden="true">☎</span>
-<span>Answer</span>
-</button>
 </div>
 
-<p class="call-tease" id="call-tease" aria-live="polite"></p>
+<!-- IMPORTANT: FLOATING CONTROLS ARE OUTSIDE THE ANIMATED CALL SCREEN -->
+<div id="call-controls-layer" hidden>
+  <div class="call-buttons">
+    <button class="call-action call-decline" id="decline-call" type="button" aria-label="Decline call">
+      <span class="call-icon" aria-hidden="true">✕</span>
+      <span>Decline</span>
+    </button>
+    <button class="call-action call-answer" id="answer-call" type="button" aria-label="Answer call">
+      <span class="call-icon" aria-hidden="true">☎</span>
+      <span>Answer</span>
+    </button>
+  </div>
+  <p class="call-tease" id="call-tease" aria-live="polite"></p>
 </div>
 
 <div class="top-note">A little book made with love · just for you</div>
@@ -732,7 +646,6 @@ body:not(.book-open) .top-note{opacity:0}
 </div>
 </main>
 
-<!-- Only the requested birthday audio is used in the opening sequence. -->
 <audio id="ringtone-audio" src="audio/ringtone-audio.mp3" preload="auto" loop playsinline></audio>
 <audio id="birthday-vocal" src="audio/happy-birthday-audio.mp3" preload="auto" loop playsinline></audio>
 <audio id="background-music" src="audio/soft-instrumental.mp3" preload="auto" loop playsinline></audio>
@@ -751,6 +664,11 @@ const ringtone=$("ringtone-audio");
 const birthdayAudio=$("birthday-vocal");
 const bookMusic=$("background-music");
 const musicButton=$("music-toggle");
+const callControls=$("call-controls-layer");
+
+function setCallControlsVisible(visible){
+  callControls.hidden=!visible;
+}
 
 const scenes=[
   $("scene-letter"),
@@ -843,17 +761,12 @@ function fadeAudio(audio,target,duration){
 /* RINGTONE AND VIBRATION */
 function startCallEffects(){
   callAnswered=false;
-
   ringtone.pause();
+
   try{ringtone.currentTime=0;}catch(error){}
 
   ringtone.volume=1;
 
-  /*
-    This play() call is deliberately made synchronously
-    inside the original envelope/heart click event.
-    This gives iPhone Safari the best chance of allowing playback.
-  */
   try{
     const ringtonePromise=ringtone.play();
 
@@ -872,11 +785,6 @@ function startCallEffects(){
 function startCallVibration(){
   stopCallVibration();
 
-  /*
-    navigator.vibrate is not supported by iOS Safari.
-    The check is intentionally feature-based rather than
-    pretending that vibration will work on every device.
-  */
   if(typeof navigator.vibrate!=="function"){
     console.info("This device/browser does not support web vibration.");
     return;
@@ -927,10 +835,6 @@ function startBirthdayAudio(){
   cancelFade(birthdayAudio);
   birthdayAudio.volume=1;
 
-  /*
-    Called directly from Answer's click event.
-    No separate play button is required.
-  */
   try{
     const playback=birthdayAudio.play();
 
@@ -1063,7 +967,7 @@ async function resumeMusicForCurrentStage(){
   }
 }
 
-/* EXISTING MUSIC TOGGLE */
+/* MUSIC TOGGLE */
 musicButton.addEventListener("click",async function(){
   if(musicEnabled){
     await pauseAllMusic();
@@ -1073,12 +977,11 @@ musicButton.addEventListener("click",async function(){
   }
 });
 
-/* PAGE COUNT AND FINAL-PAGE MUSIC BEHAVIOUR */
+/* PAGE COUNT */
 function updateCounter(){
   if(!pageFlip)return;
 
   const current=pageFlip.getCurrentPageIndex();
-
   pageCount.textContent=(current+1)+" / "+pageFlip.getPageCount();
 
   if(current===FINAL_PAGE_INDEX){
@@ -1178,6 +1081,13 @@ async function showScene(index,specialCakeTransition){
     index>=scenes.length
   )return;
 
+  /* SHOW/HIDE FLOATING CALL BUTTONS INDEPENDENTLY */
+  if(index===1){
+    setCallControlsVisible(true);
+  }else if(currentScene===1){
+    setCallControlsVisible(false);
+  }
+
   sceneChanging=true;
 
   const oldScene=scenes[currentScene];
@@ -1214,6 +1124,9 @@ async function enterBook(goToSong){
   if(enteringBook)return;
 
   enteringBook=true;
+
+  /* NEVER LEAVE CALL BUTTONS VISIBLE IN THE STORYBOOK */
+  setCallControlsVisible(false);
 
   if(!bookInitialised)initialiseBook();
 
@@ -1269,22 +1182,18 @@ $("open-envelope").addEventListener("click",function(){
   this.classList.add("opened");
   $("letter-instruction").style.opacity="0";
 
-  /*
-    Ringtone begins inside this exact tap handler.
-    The call overlay is then shown without needing another tap.
-  */
   startCallEffects();
   showScene(1);
 });
 
-/* DECLINE: KEEP THE CALL ACTIVE AND SHOW THE TEASING MESSAGE */
+/* DECLINE CALL */
 $("decline-call").addEventListener("click",function(){
   if(callAnswered||sceneChanging)return;
 
   $("call-tease").textContent="bodmoshi nahi pumpkin…call uthao 😏";
 });
 
-/* ANSWER: STOP RINGTONE, START BIRTHDAY AUDIO, SHOW BALLOONS */
+/* ANSWER CALL */
 $("answer-call").addEventListener("click",function(){
   if(callAnswered||sceneChanging||enteringBook)return;
 
@@ -1298,6 +1207,7 @@ $("answer-call").addEventListener("click",function(){
 /* SKIP TO FINAL SONG PAGE */
 $("opening-shortcut").addEventListener("click",()=>{
   stopCallEffects();
+  setCallControlsVisible(false);
   enterBook(true);
 });
 
@@ -1357,10 +1267,6 @@ balloons.forEach((balloon,index)=>{
     }else{
       balloonProgress.textContent="All three little memories are yours. ♡";
 
-      /*
-        Request microphone access from the final balloon interaction.
-        If it fails, the manual button remains available.
-      */
       startMicrophone();
 
       if(balloonTransitionTimer)clearTimeout(balloonTransitionTimer);
@@ -1400,28 +1306,14 @@ function extinguishCandles(){
 
 breezeButton.addEventListener("click",extinguishCandles);
 
-/* MICROPHONE FALLBACK */
+/* MICROPHONE */
 function showBreezeFallback(message){
   if(candlesOut||enteringBook)return;
 
   micStatus.textContent=message;
-
-  /* The fallback button is deliberately never hidden. */
   breezeButton.hidden=false;
 }
 
-/*
-  IMPROVED MICROPHONE DETECTION
-
-  - Requires a secure HTTPS context.
-  - Requests microphone permission with sensible audio constraints.
-  - Retries using simple audio:true if detailed constraints fail.
-  - Handles unavailable microphones and permission denial.
-  - Detects sustained blowing using RMS and peak levels.
-  - Uses a noise baseline to reduce false triggers.
-  - Stops microphone tracks and audio contexts cleanly.
-  - Never makes microphone access necessary to finish the experience.
-*/
 async function startMicrophone(){
   if(candlesOut||micStream||micStarting||enteringBook)return;
 
@@ -1434,10 +1326,7 @@ async function startMicrophone(){
     return;
   }
 
-  if(
-    !navigator.mediaDevices||
-    typeof navigator.mediaDevices.getUserMedia!=="function"
-  ){
+  if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
     micStarting=false;
     showBreezeFallback("Microphone isn't available here. Tap to blow instead. ♡");
     return;
@@ -1467,15 +1356,10 @@ async function startMicrophone(){
       stream=await navigator.mediaDevices.getUserMedia(preferredConstraints);
     }catch(firstError){
       console.warn("Retrying microphone with simple audio constraints:",firstError);
-
-      stream=await navigator.mediaDevices.getUserMedia({
-        audio:true
-      });
+      stream=await navigator.mediaDevices.getUserMedia({audio:true});
     }
 
-    if(
-      micWatchdog!==null
-    ){
+    if(micWatchdog!==null){
       clearTimeout(micWatchdog);
       micWatchdog=null;
     }
@@ -1487,9 +1371,7 @@ async function startMicrophone(){
 
     micStream=stream;
 
-    const AudioContextClass=
-      window.AudioContext||
-      window.webkitAudioContext;
+    const AudioContextClass=window.AudioContext||window.webkitAudioContext;
 
     if(!AudioContextClass){
       showBreezeFallback("Your browser can't listen for a blow. Tap to blow instead. ♡");
@@ -1503,12 +1385,7 @@ async function startMicrophone(){
       await micContext.resume();
     }
 
-    if(
-      candlesOut||
-      enteringBook||
-      attempt!==micGeneration||
-      micContext.state==="closed"
-    ){
+    if(candlesOut||enteringBook||attempt!==micGeneration||micContext.state==="closed"){
       stopMicrophone();
       return;
     }
@@ -1525,13 +1402,10 @@ async function startMicrophone(){
 
     let detectedFrames=0;
     let noiseBaseline=.012;
-    let lastStatusTime=0;
 
     micStatus.textContent="Blow gently towards your microphone. ♡";
 
-    if(micTimeout!==null){
-      clearTimeout(micTimeout);
-    }
+    if(micTimeout!==null)clearTimeout(micTimeout);
 
     micTimeout=setTimeout(()=>{
       if(!candlesOut){
@@ -1540,14 +1414,7 @@ async function startMicrophone(){
     },12000);
 
     function listen(){
-      if(
-        !micAnalyser||
-        !micContext||
-        micContext.state==="closed"||
-        candlesOut||
-        enteringBook||
-        attempt!==micGeneration
-      )return;
+      if(!micAnalyser||!micContext||micContext.state==="closed"||candlesOut||enteringBook||attempt!==micGeneration)return;
 
       micAnalyser.getByteTimeDomainData(data);
 
@@ -1560,26 +1427,17 @@ async function startMicrophone(){
 
         sum+=sample*sample;
 
-        if(absolute>peak){
-          peak=absolute;
-        }
+        if(absolute>peak)peak=absolute;
       }
 
       const volume=Math.sqrt(sum/data.length);
 
-      /*
-        Adapt the background-noise baseline gradually.
-        This helps avoid triggering on normal quiet microphone noise.
-      */
       if(volume<.035){
         noiseBaseline=(noiseBaseline*.96)+(volume*.04);
       }
 
       const threshold=Math.max(.035,noiseBaseline*2.5);
-
-      const isBlowing=
-        volume>threshold&&
-        peak>.14;
+      const isBlowing=volume>threshold&&peak>.14;
 
       if(isBlowing){
         detectedFrames++;
@@ -1587,15 +1445,6 @@ async function startMicrophone(){
         detectedFrames=Math.max(0,detectedFrames-2);
       }
 
-      const now=performance.now();
-
-      if(now-lastStatusTime>2500){
-        lastStatusTime=now;
-      }
-
-      /*
-        Require sustained sound instead of a single loud sound.
-      */
       if(detectedFrames>=18){
         extinguishCandles();
         return;
@@ -1658,7 +1507,6 @@ function stopMicrophone(){
     micStream.getTracks().forEach(track=>{
       try{track.stop();}catch(error){}
     });
-
     micStream=null;
   }
 
