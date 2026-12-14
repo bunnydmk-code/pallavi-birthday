@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7e7d5">
 <title>Happy Birthday, Pumpkin ♡</title>
 
@@ -23,12 +22,12 @@
 }
 
 * { box-sizing:border-box; }
-
 html { scroll-behavior:smooth; }
 
 body {
   margin:0;
   min-height:100vh;
+  min-height:100dvh;
   color:var(--ink);
   font-family:'Cormorant Garamond',serif;
   background:
@@ -496,6 +495,7 @@ body:not(.book-open) .top-note { opacity:0; }
   font-size:14px;
   cursor:pointer;
   box-shadow:0 3px 8px rgba(92,55,35,.1);
+  -webkit-tap-highlight-color:transparent;
 }
 
 .control-btn:active { transform:scale(.97); }
@@ -514,6 +514,7 @@ body:not(.book-open) .top-note { opacity:0; }
   font-family:'Playfair Display',serif;
   box-shadow:0 3px 12px rgba(75,45,30,.15);
   cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .music-btn:disabled { opacity:.75;cursor:default; }
@@ -589,6 +590,7 @@ body.book-open #music-toggle { display:block; }
   border-radius:3px;
   scrollbar-width:thin;
   -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
 }
 
 .opening-card::before {
@@ -601,18 +603,9 @@ body.book-open #music-toggle { display:block; }
 
 .opening-card[hidden] { display:none !important; }
 
-.scene-enter {
-  animation:sceneFadeIn .65s cubic-bezier(.2,.75,.25,1) both;
-}
-
-.scene-exit {
-  animation:sceneFadeOut .42s ease both;
-  pointer-events:none;
-}
-
-.scene-cake-enter {
-  animation:cakeRise .9s cubic-bezier(.16,.8,.25,1) both;
-}
+.scene-enter { animation:sceneFadeIn .65s cubic-bezier(.2,.75,.25,1) both; }
+.scene-exit { animation:sceneFadeOut .42s ease both;pointer-events:none; }
+.scene-cake-enter { animation:cakeRise .9s cubic-bezier(.16,.8,.25,1) both; }
 
 @keyframes sceneFadeIn {
   from { opacity:0;transform:translateY(18px) scale(.985); }
@@ -657,13 +650,7 @@ body.book-open #music-toggle { display:block; }
 }
 
 .opening-copy p { margin:10px 0; }
-
-.opening-ornament {
-  color:#b17c62;
-  letter-spacing:8px;
-  margin:20px 0;
-  font-size:18px;
-}
+.opening-ornament { color:#b17c62;letter-spacing:8px;margin:20px 0;font-size:18px; }
 
 .opening-button {
   position:relative;
@@ -716,6 +703,7 @@ body.book-open #music-toggle { display:block; }
   cursor:pointer;
   transition:transform .4s ease,opacity .4s ease;
   display:block;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .letter-envelope::before {
@@ -745,7 +733,6 @@ body.book-open #music-toggle { display:block; }
 }
 
 .letter-envelope.opened { transform:scale(.9);opacity:.45; }
-
 #letter-message { display:none; }
 #letter-message.visible { display:block;animation:sceneFadeIn .7s ease both; }
 #letter-instruction { transition:opacity .3s ease; }
@@ -822,18 +809,8 @@ body.book-open #music-toggle { display:block; }
 }
 
 .balloon-photo.visible { display:block;animation:sceneFadeIn .6s ease both; }
-
-.balloon-memory {
-  display:none;
-  max-width:370px;
-  margin:0 auto;
-  font-size:21px;
-  font-style:italic;
-  line-height:1.4;
-}
-
+.balloon-memory { display:none;max-width:370px;margin:0 auto;font-size:21px;font-style:italic;line-height:1.4; }
 .balloon-memory.visible { display:block;animation:sceneFadeIn .6s ease both; }
-
 #balloon-reveal[hidden] { display:none !important; }
 #balloon-progress { margin-top:12px; }
 
@@ -918,7 +895,6 @@ body.book-open #music-toggle { display:block; }
 }
 
 .cake.blown .flame { display:none; }
-
 .cake-message { display:none; }
 .cake-message.visible { display:block;animation:sceneFadeIn .7s ease both; }
 
@@ -941,6 +917,7 @@ body.book-open #music-toggle { display:block; }
   display:block;
   border:0;
   background:transparent;
+  -webkit-tap-highlight-color:transparent;
 }
 
 .gift-box:hover { transform:translateY(-4px); }
@@ -1090,7 +1067,6 @@ body.book-open #music-toggle { display:block; }
   .control-btn { padding:8px 13px;font-size:12px; }
   .music-btn { bottom:10px;right:9px;font-size:12px; }
   .hint { font-size:13px;padding-bottom:55px; }
-
   .opening-card { padding:34px 18px; }
   .opening-copy { font-size:18px; }
   .opening-title { font-size:43px; }
@@ -1122,18 +1098,28 @@ body.book-open #music-toggle { display:block; }
   #book { filter:none; }
   .photo-page .photo-frame { box-shadow:0 2px 7px rgba(83,48,28,.10); }
 }
+
+@media (max-width:380px) {
+  .opening-card { padding-left:13px;padding-right:13px; }
+  .opening-copy { font-size:17px; }
+  .balloon-area { gap:17px; }
+  .balloon { width:51px;height:70px; }
+  .book-controls { gap:7px; }
+  .control-btn { padding:8px 10px;font-size:11px; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .balloon,.flame { animation-duration:2s; }
+}
 </style>
 </head>
 
 <body>
 
-<!-- FOUR OPENING SCENES -->
 <section id="opening" aria-label="Birthday surprise">
 
-  <!-- SCENE 1: OPENING LETTER -->
   <div class="opening-card" id="scene-letter">
     <button class="opening-shortcut" id="opening-shortcut" type="button" aria-label="Skip to our song" title="Go straight to our song">»</button>
-
     <div class="opening-eyebrow">A little something for you</div>
     <h1 class="opening-title">Dear Pumpkin...</h1>
     <p class="opening-copy">Before you enter this little world, I want you to know something.</p>
@@ -1158,11 +1144,10 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- SCENE 2: BALLOONS -->
   <div class="opening-card" id="scene-balloons" hidden>
     <div class="opening-eyebrow">A few little memories</div>
     <h2 class="opening-title">Three little surprises</h2>
-    <p class="opening-copy">Each balloon is hiding a little piece of us. Pop them one by one. ♡</p>
+    <p class="opening-copy">Each balloon is hiding a little piece of us. Tap them in any order and uncover each memory. ♡</p>
 
     <div class="balloon-area" id="balloon-area">
       <button class="balloon" data-balloon="0" style="background:#e9b9b5;color:#d69a97" aria-label="Pop first balloon"></button>
@@ -1173,13 +1158,11 @@ body.book-open #music-toggle { display:block; }
     <div id="balloon-reveal" hidden>
       <img class="balloon-photo" id="balloon-photo" src="" alt="A special memory">
       <p class="balloon-memory" id="balloon-memory"></p>
-      <button class="opening-button" id="back-to-balloons" type="button">Pop the next balloon ♡</button>
     </div>
 
     <p class="opening-copy" id="balloon-progress" style="font-size:15px;font-style:italic">Three memories are waiting for you.</p>
   </div>
 
-  <!-- SCENE 3: CAKE -->
   <div class="opening-card" id="scene-cake" hidden>
     <div class="opening-eyebrow">A wish just for you</div>
     <h2 class="opening-title">Make a wish, Pumpkin</h2>
@@ -1210,7 +1193,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- SCENE 4: GIFT BOX AND SECRET LETTER -->
   <div class="opening-card" id="scene-gift" hidden>
     <div class="opening-eyebrow">A little surprise, just for you</div>
     <h2 class="opening-title">One last little gift</h2>
@@ -1241,10 +1223,8 @@ body.book-open #music-toggle { display:block; }
 
 <main class="book-area">
 <div class="book-shell">
-
 <div id="book">
 
-  <!-- 1. FRONT COVER -->
   <div class="page cover" data-density="hard">
     <div class="page-content">
       <div class="eyebrow">A birthday keepsake</div>
@@ -1257,7 +1237,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 2. DEDICATION -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">For my favourite person</div>
@@ -1273,7 +1252,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 3. KINDERGARTEN -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter one · The beginning</div>
@@ -1288,7 +1266,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 4. SCHOOL CHANGE -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter two · Different paths</div>
@@ -1303,7 +1280,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 5. XAVIERS -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter three · Finding our way</div>
@@ -1318,7 +1294,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 6. 2017 -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter four · 2017</div>
@@ -1333,7 +1308,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 7. PROPOSAL -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter five · A phone call</div>
@@ -1349,7 +1323,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 8. NINE YEARS -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Chapter six · Us</div>
@@ -1364,37 +1337,31 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 9. PHOTO 1 -->
   <div class="page photo-page">
     <div class="photo-frame"><img src="photos/photo-1.JPG" alt="Our memory one"></div>
     <div class="photo-caption">A moment to keep forever ♡</div>
   </div>
 
-  <!-- 10. PHOTO 2 -->
   <div class="page photo-page">
     <div class="photo-frame"><img src="photos/photo-2.JPG" alt="Our memory two"></div>
     <div class="photo-caption">One of my favourite memories ♡</div>
   </div>
 
-  <!-- 11. PHOTO 3 -->
   <div class="page photo-page">
     <div class="photo-frame"><img src="photos/photo-3.JPG" alt="Our memory three"></div>
     <div class="photo-caption">Just us, just right ♡</div>
   </div>
 
-  <!-- 12. PHOTO 4 -->
   <div class="page photo-page">
     <div class="photo-frame"><img src="photos/photo-4.JPG" alt="Our memory four"></div>
     <div class="photo-caption">A little piece of happiness ♡</div>
   </div>
 
-  <!-- 13. PHOTO 5 -->
   <div class="page photo-page">
     <div class="photo-frame"><img src="photos/photo-5.jpg" alt="Our memory five"></div>
     <div class="photo-caption">This one is close to my heart ♡</div>
   </div>
 
-  <!-- 14. PHOTOS 6 AND 7 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">A handful of little treasures</div>
@@ -1402,25 +1369,16 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-6.jpg" alt="Memory 6"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 01</div>
-            <p>Some moments don't need a reason to become favourites. They just do.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 01</div><p>Some moments don't need a reason to become favourites. They just do.</p><span class="memory-heart">♡</span></div>
         </div>
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-7.JPG" alt="Memory 7"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 02</div>
-            <p>If I could keep a feeling in a photograph, it would be this one.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 02</div><p>If I could keep a feeling in a photograph, it would be this one.</p><span class="memory-heart">♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 15. PHOTOS 8 AND 9 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">Little things, big memories</div>
@@ -1428,25 +1386,16 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-8.jpg" alt="Memory 8"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 03</div>
-            <p>It's the ordinary moments with you that make life feel extraordinary.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 03</div><p>It's the ordinary moments with you that make life feel extraordinary.</p><span class="memory-heart">♡</span></div>
         </div>
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-9.jpg" alt="Memory 9"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 04</div>
-            <p>A little reminder of how many beautiful memories we've collected.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 04</div><p>A little reminder of how many beautiful memories we've collected.</p><span class="memory-heart">♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 16. PHOTOS 10 AND 11 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">Our own little world</div>
@@ -1454,25 +1403,16 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-10.JPG" alt="Memory 10"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 05</div>
-            <p>Every version of us has a special place in my heart.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 05</div><p>Every version of us has a special place in my heart.</p><span class="memory-heart">♡</span></div>
         </div>
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-11.JPG" alt="Memory 11"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 06</div>
-            <p>One more memory, one more reason to be grateful for us.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 06</div><p>One more memory, one more reason to be grateful for us.</p><span class="memory-heart">♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 17. PHOTOS 12 AND 13 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">A lifetime of little stories</div>
@@ -1480,25 +1420,16 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-12.JPG" alt="Memory 12"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 07</div>
-            <p>Some pictures make me smile before I even realise it.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 07</div><p>Some pictures make me smile before I even realise it.</p><span class="memory-heart">♡</span></div>
         </div>
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-13.JPG" alt="Memory 13"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 08</div>
-            <p>Here's to the laughter and all the little things that are ours.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 08</div><p>Here's to the laughter and all the little things that are ours.</p><span class="memory-heart">♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 18. PHOTOS 14 AND 15 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">A few more reasons to smile</div>
@@ -1506,25 +1437,16 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-14.JPG" alt="Memory 14"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 09</div>
-            <p>I'd happily revisit a thousand little moments like this.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 09</div><p>I'd happily revisit a thousand little moments like this.</p><span class="memory-heart">♡</span></div>
         </div>
         <div class="memory-row">
           <div class="memory-image"><img src="photos/photo-15.JPG" alt="Memory 15"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 10</div>
-            <p>Not just a photograph. A little piece of our journey.</p>
-            <span class="memory-heart">♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 10</div><p>Not just a photograph. A little piece of our journey.</p><span class="memory-heart">♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 19. PHOTO 16 -->
   <div class="page memory-page">
     <div class="page-content">
       <div class="eyebrow">One more little treasure</div>
@@ -1532,17 +1454,12 @@ body.book-open #music-toggle { display:block; }
       <div class="memory-list">
         <div class="memory-row single-memory">
           <div class="memory-image"><img src="photos/photo-16.JPG" alt="Memory 16"></div>
-          <div class="memory-message">
-            <div class="memory-number">Little treasure · 11</div>
-            <p>Of all the things life has given me, I'm especially glad it gave me you.</p>
-            <span class="memory-heart">♡ ✿ ♡</span>
-          </div>
+          <div class="memory-message"><div class="memory-number">Little treasure · 11</div><p>Of all the things life has given me, I'm especially glad it gave me you.</p><span class="memory-heart">♡ ✿ ♡</span></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 20. PEACE PLACE -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Something I want you to know</div>
@@ -1558,7 +1475,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 21. BIRTHDAY WISH -->
   <div class="page">
     <div class="page-content">
       <div class="eyebrow">Today is all about you</div>
@@ -1573,7 +1489,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 22. LETTER -->
   <div class="page letter-page">
     <div class="page-content">
       <div class="eyebrow">A little promise</div>
@@ -1588,7 +1503,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 23. FINAL PHOTO -->
   <div class="page final-memory-page">
     <div class="page-content">
       <div class="eyebrow">One last little thing</div>
@@ -1599,7 +1513,6 @@ body.book-open #music-toggle { display:block; }
     </div>
   </div>
 
-  <!-- 24. BACK COVER + OUR SONG -->
   <div class="page cover" data-density="hard">
     <div class="page-content back-cover-content">
       <div class="cover-flower">❀</div>
@@ -1617,17 +1530,12 @@ body.book-open #music-toggle { display:block; }
             <div class="song-label">A little piece of our story</div>
           </div>
         </div>
-
         <p class="song-message">I made this little song for you, Pumpkin. Every word comes from my heart. ♡</p>
-
         <div class="suno-player-wrap" id="suno-player-wrap">
-          <iframe
-            id="suno-player"
-            title="Our Song - Tu Mera Kal Bhi"
+          <iframe id="suno-player" title="Our Song - Tu Mera Kal Bhi"
             src="https://suno.com/embed/4259bb0b-897e-4647-ae67-e454df0c7806"
             allow="autoplay; encrypted-media; picture-in-picture"
-            loading="lazy">
-          </iframe>
+            loading="lazy"></iframe>
         </div>
       </div>
     </div>
@@ -1642,14 +1550,12 @@ body.book-open #music-toggle { display:block; }
 </div>
 
 <div class="hint">You can swipe left or right to turn the pages ♡</div>
-
 </div>
 </main>
 
-<!-- AUDIO -->
 <audio id="birthday-instrumental" src="audio/happy-birthday-music.mp3" preload="auto" loop></audio>
 <audio id="birthday-vocal" src="audio/happy-birthday-audio.mp3" preload="auto" loop></audio>
-<audio id="background-music" src="audio/soft-instrumental.mp3" loop preload="auto"></audio>
+<audio id="background-music" src="audio/soft-instrumental.mp3" preload="auto" loop></audio>
 
 <button class="music-btn" id="music-toggle" type="button">♫ Pause Music</button>
 
@@ -1673,125 +1579,369 @@ body.book-open #music-toggle { display:block; }
     document.getElementById("scene-gift")
   ];
 
+  const TOTAL_PAGES = 24;
+  const FINAL_PAGE_INDEX = TOTAL_PAGES - 1;
+  const SONG_ONE_START = 2;
+
   let pageFlip = null;
   let bookInitialised = false;
   let poppedCount = 0;
-  let activeBalloon = null;
   let currentScene = 0;
   let sceneChanging = false;
   let enteringBook = false;
   let candlesOut = false;
   let bookMusicFading = false;
+  let bookMusicLocked = false;
+
+  let songOneHasStarted = false;
+  let songOneStartPromise = null;
+  let songTwoStartPromise = null;
+  let birthdayStopPromise = null;
+  let bookMusicStartPromise = null;
+  let bookMusicStopPromise = null;
 
   let micStream = null;
   let micContext = null;
   let micAnalyser = null;
   let micAnimation = null;
   let micTimeout = null;
+  let micPermissionWatchdog = null;
+  let micStarting = false;
+  let micGeneration = 0;
+
+  let balloonTransitionTimer = null;
+  let bookMusicGeneration = 0;
+
+  /* CANCELLABLE AUDIO FADES */
 
   const fadeJobs = new WeakMap();
 
-  /* AUDIO FADE ENGINE */
+  function cancelFade(audio) {
+    const job = fadeJobs.get(audio);
+    if (!job) return;
+
+    if (job.frameId) cancelAnimationFrame(job.frameId);
+    fadeJobs.delete(audio);
+
+    if (job.resolve) job.resolve();
+  }
 
   function fadeAudio(audio, target, duration) {
     if (!audio) return Promise.resolve();
 
-    const previous = fadeJobs.get(audio);
-    if (previous) cancelAnimationFrame(previous);
+    cancelFade(audio);
 
-    const startVolume = Number.isFinite(audio.volume) ? audio.volume : 1;
     const endVolume = Math.max(0, Math.min(1, target));
+    const startVolume = Number.isFinite(audio.volume) ? audio.volume : 1;
+
+    if (duration <= 0 || Math.abs(startVolume - endVolume) < 0.001) {
+      audio.volume = endVolume;
+      return Promise.resolve();
+    }
 
     return new Promise(resolve => {
+      const job = { frameId:null, resolve };
+      fadeJobs.set(audio, job);
+
       const startTime = performance.now();
 
       function frame(now) {
+        if (fadeJobs.get(audio) !== job) {
+          resolve();
+          return;
+        }
+
         const progress = Math.min(1, (now - startTime) / duration);
         const eased = progress * progress * (3 - 2 * progress);
 
         audio.volume = startVolume + (endVolume - startVolume) * eased;
 
         if (progress < 1) {
-          const id = requestAnimationFrame(frame);
-          fadeJobs.set(audio, id);
+          job.frameId = requestAnimationFrame(frame);
         } else {
-          fadeJobs.delete(audio);
           audio.volume = endVolume;
+          fadeJobs.delete(audio);
           resolve();
         }
       }
 
-      const id = requestAnimationFrame(frame);
-      fadeJobs.set(audio, id);
+      job.frameId = requestAnimationFrame(frame);
     });
   }
 
-  async function startSongOne() {
-    if (!songOne.paused) return;
+  /* TIMED METADATA AND SEEK OPERATIONS */
 
-    songOne.volume = 1;
+  function waitForMetadata(audio, timeoutMs = 12000) {
+    if (audio.readyState >= 1) return Promise.resolve();
 
-    try {
-      await songOne.play();
-    } catch (error) {
-      console.warn("Birthday instrumental could not autoplay:", error);
-    }
+    return new Promise((resolve, reject) => {
+      let finished = false;
+
+      const timer = setTimeout(() => {
+        finish(new Error("Timed out while loading audio metadata."));
+      }, timeoutMs);
+
+      function cleanup() {
+        clearTimeout(timer);
+        audio.removeEventListener("loadedmetadata", onReady);
+        audio.removeEventListener("error", onError);
+      }
+
+      function finish(error) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        error ? reject(error) : resolve();
+      }
+
+      function onReady() { finish(); }
+      function onError() {
+        finish(new Error("Audio metadata could not be loaded."));
+      }
+
+      audio.addEventListener("loadedmetadata", onReady);
+      audio.addEventListener("error", onError);
+
+      try { audio.load(); } catch (_) {}
+
+      if (audio.readyState >= 1) finish();
+    });
   }
+
+  function seekAudio(audio, position, timeoutMs = 5000) {
+    return new Promise((resolve, reject) => {
+      let finished = false;
+
+      const timer = setTimeout(() => {
+        finish(new Error("Audio seeking timed out."));
+      }, timeoutMs);
+
+      function cleanup() {
+        clearTimeout(timer);
+        audio.removeEventListener("seeked", onSeeked);
+        audio.removeEventListener("error", onError);
+      }
+
+      function finish(error) {
+        if (finished) return;
+        finished = true;
+        cleanup();
+        error ? reject(error) : resolve();
+      }
+
+      function onSeeked() {
+        if (Math.abs(audio.currentTime - position) <= 0.05) {
+          finish();
+        } else {
+          finish(new Error("Audio did not reach the requested start position."));
+        }
+      }
+
+      function onError() {
+        finish(new Error("Audio seeking failed."));
+      }
+
+      if (Math.abs(audio.currentTime - position) <= 0.025 && !audio.seeking) {
+        resolve();
+        return;
+      }
+
+      audio.addEventListener("seeked", onSeeked);
+      audio.addEventListener("error", onError);
+
+      try {
+        audio.currentTime = position;
+      } catch (error) {
+        finish(error);
+        return;
+      }
+
+      if (Math.abs(audio.currentTime - position) <= 0.025 && !audio.seeking) {
+        finish();
+      }
+    });
+  }
+
+  /* SONG 1: ALWAYS SEEK TO 00:02 BEFORE PLAYING */
+
+  async function startSongOne() {
+    if (songOneHasStarted && !songOne.paused) return;
+    if (songOneStartPromise) return songOneStartPromise;
+
+    songOneStartPromise = (async function () {
+      try {
+        await waitForMetadata(songOne);
+
+        if (candlesOut || enteringBook) return;
+
+        if (!Number.isFinite(songOne.duration) ||
+            songOne.duration <= SONG_ONE_START) {
+          throw new Error("The opening instrumental has no valid duration.");
+        }
+
+        cancelFade(songOne);
+        songOne.pause();
+        songOne.volume = 1;
+
+        await seekAudio(songOne, SONG_ONE_START);
+
+        if (candlesOut || enteringBook) return;
+
+        if (Math.abs(songOne.currentTime - SONG_ONE_START) > 0.05) {
+          throw new Error("Could not confirm the 00:02 start position.");
+        }
+
+        await songOne.play();
+
+        if (Math.abs(songOne.currentTime - SONG_ONE_START) > 0.5) {
+          songOne.pause();
+          throw new Error("Playback did not begin at the requested position.");
+        }
+
+        songOneHasStarted = true;
+
+      } catch (error) {
+        songOneHasStarted = false;
+        console.warn("Song 1 could not start at 00:02:", error);
+      } finally {
+        songOneStartPromise = null;
+      }
+    })();
+
+    return songOneStartPromise;
+  }
+
+  /* SONG 2: CROSSFADE AFTER THE CANDLES GO OUT */
 
   async function startSongTwo() {
-    if (candlesOut === false) candlesOut = true;
+    if (songTwoStartPromise) return songTwoStartPromise;
 
-    songOne.volume = songOne.volume || 1;
-    songTwo.volume = 0;
+    songTwoStartPromise = (async function () {
+      try {
+        cancelFade(songTwo);
+        songTwo.volume = 0;
 
-    try {
-      await songTwo.play();
-    } catch (error) {
-      console.warn("Birthday vocal track could not start:", error);
-    }
+        await songTwo.play();
 
-    fadeAudio(songOne, 0.7, 1100);
-    fadeAudio(songTwo, 1, 1100);
+        await Promise.all([
+          fadeAudio(songOne, 0, 1400),
+          fadeAudio(songTwo, 1, 1400)
+        ]);
+
+        songOne.pause();
+        songOne.volume = 1;
+
+        try { songOne.currentTime = SONG_ONE_START; } catch (_) {}
+
+      } catch (error) {
+        console.warn("Song 2 could not start:", error);
+        songTwo.volume = 1;
+      } finally {
+        songTwoStartPromise = null;
+      }
+    })();
+
+    return songTwoStartPromise;
   }
+
+  /* STOP THE TWO BIRTHDAY TRACKS */
 
   async function stopBirthdaySongs() {
-    await Promise.all([
-      fadeAudio(songOne, 0, 850),
-      fadeAudio(songTwo, 0, 850)
-    ]);
+    if (birthdayStopPromise) return birthdayStopPromise;
 
-    songOne.pause();
-    songTwo.pause();
+    birthdayStopPromise = (async function () {
+      await Promise.all([
+        fadeAudio(songOne, 0, 900),
+        fadeAudio(songTwo, 0, 900)
+      ]);
 
-    songOne.currentTime = 0;
-    songTwo.currentTime = 0;
+      songOne.pause();
+      songTwo.pause();
 
-    songOne.volume = 1;
-    songTwo.volume = 1;
-  }
+      try {
+        songOne.currentTime = 0;
+        songTwo.currentTime = 0;
+      } catch (_) {}
 
-  async function startBookMusic() {
-    bookMusic.volume = 0;
+      songOne.volume = 1;
+      songTwo.volume = 1;
+      songOneHasStarted = false;
+    })();
 
     try {
-      await bookMusic.play();
-      musicButton.textContent = "♫ Pause Music";
-      await fadeAudio(bookMusic, 1, 1200);
-    } catch (error) {
-      musicButton.textContent = "♫ Play Music";
-      console.warn("Book instrumental autoplay was blocked:", error);
+      await birthdayStopPromise;
+    } finally {
+      birthdayStopPromise = null;
     }
+  }
+
+  /* STORYBOOK MUSIC */
+
+  async function startBookMusic() {
+    if (bookMusicLocked || !bookMusic.paused) return;
+    if (bookMusicStartPromise) return bookMusicStartPromise;
+
+    const generation = ++bookMusicGeneration;
+
+    bookMusicStartPromise = (async function () {
+      try {
+        cancelFade(bookMusic);
+        bookMusic.volume = 0;
+
+        await bookMusic.play();
+
+        if (bookMusicLocked || generation !== bookMusicGeneration) {
+          bookMusic.pause();
+          bookMusic.currentTime = 0;
+          bookMusic.volume = 1;
+          return;
+        }
+
+        musicButton.textContent = "♫ Pause Music";
+        await fadeAudio(bookMusic, 1, 1400);
+
+        if (bookMusicLocked || generation !== bookMusicGeneration) {
+          bookMusic.pause();
+          bookMusic.currentTime = 0;
+          bookMusic.volume = 1;
+          musicButton.textContent = "♫ Play Music";
+        }
+
+      } catch (error) {
+        musicButton.textContent = "♫ Play Music";
+        console.warn("Book instrumental playback was blocked:", error);
+      } finally {
+        bookMusicStartPromise = null;
+      }
+    })();
+
+    return bookMusicStartPromise;
   }
 
   async function stopBookMusic() {
-    await fadeAudio(bookMusic, 0, 800);
-    bookMusic.pause();
-    bookMusic.currentTime = 0;
-    bookMusic.volume = 1;
-    musicButton.textContent = "♫ Play Music";
+    ++bookMusicGeneration;
+
+    if (bookMusicStopPromise) return bookMusicStopPromise;
+
+    bookMusicStopPromise = (async function () {
+      await fadeAudio(bookMusic, 0, 1000);
+
+      bookMusic.pause();
+
+      try { bookMusic.currentTime = 0; } catch (_) {}
+
+      bookMusic.volume = 1;
+      musicButton.textContent = "♫ Play Music";
+    })();
+
+    try {
+      await bookMusicStopPromise;
+    } finally {
+      bookMusicStopPromise = null;
+    }
   }
 
-  /* PAGEFLIP */
+  /* PAGE COUNTER AND FINAL-PAGE MUSIC LOCK */
 
   function updateCounter() {
     if (!pageFlip) return;
@@ -1801,25 +1951,39 @@ body.book-open #music-toggle { display:block; }
     pageCount.textContent =
       (currentPage + 1) + " / " + pageFlip.getPageCount();
 
-    if (currentPage === 23 && !bookMusicFading) {
-      bookMusicFading = true;
-      stopBookMusic();
+    if (currentPage === FINAL_PAGE_INDEX) {
+      bookMusicLocked = true;
+
+      if (!bookMusicFading) {
+        bookMusicFading = true;
+        stopBookMusic();
+      }
+
+      return;
     }
 
-    if (currentPage !== 23) {
-      bookMusicFading = false;
-    }
+    bookMusicLocked = false;
+    bookMusicFading = false;
   }
+
+  /* INITIALISE THE 24-PAGE BOOK */
 
   function initialiseBook() {
     if (bookInitialised) return;
 
     if (typeof St === "undefined" || !St.PageFlip) {
       pageCount.textContent = "Please refresh the page";
+      console.error("PageFlip library did not load.");
       return;
     }
 
     try {
+      const pages = document.querySelectorAll("#book .page");
+
+      if (pages.length !== TOTAL_PAGES) {
+        throw new Error("Expected 24 pages, found " + pages.length);
+      }
+
       pageFlip = new St.PageFlip(bookElement, {
         width:540,
         height:720,
@@ -1843,10 +2007,7 @@ body.book-open #music-toggle { display:block; }
         useMouseEvents:true
       });
 
-      pageFlip.loadFromHTML(
-        document.querySelectorAll("#book .page")
-      );
-
+      pageFlip.loadFromHTML(pages);
       bookElement.classList.add("book-ready");
       bookInitialised = true;
 
@@ -1869,20 +2030,25 @@ body.book-open #music-toggle { display:block; }
     return new Promise(resolve => {
       let finished = false;
 
-      function done() {
+      const timeoutId = setTimeout(done, fallbackTime);
+
+      function done(event) {
+        if (event && event.target !== element) return;
         if (finished) return;
+
         finished = true;
+        clearTimeout(timeoutId);
         element.removeEventListener("animationend", done);
         resolve();
       }
 
-      element.addEventListener("animationend", done, { once:true });
-      setTimeout(done, fallbackTime);
+      element.addEventListener("animationend", done);
     });
   }
 
   async function showScene(index, specialCakeTransition) {
     if (sceneChanging || index === currentScene) return;
+    if (index < 0 || index >= scenes.length) return;
 
     sceneChanging = true;
 
@@ -1904,8 +2070,8 @@ body.book-open #music-toggle { display:block; }
     }
 
     await Promise.all([
-      waitForAnimation(oldScene, 480),
-      waitForAnimation(newScene, specialCakeTransition ? 950 : 700)
+      waitForAnimation(oldScene, 500),
+      waitForAnimation(newScene, specialCakeTransition ? 1000 : 750)
     ]);
 
     oldScene.hidden = true;
@@ -1917,37 +2083,44 @@ body.book-open #music-toggle { display:block; }
     sceneChanging = false;
   }
 
-  /* OPEN THE STORYBOOK */
+  /* ENTER THE STORYBOOK */
 
   async function enterBook(goToSong) {
     if (enteringBook) return;
+
     enteringBook = true;
 
     if (!bookInitialised) initialiseBook();
 
+    if (!bookInitialised || !pageFlip) {
+      enteringBook = false;
+      return;
+    }
+
     stopMicrophone();
 
-    // The book is already initialised behind the opening screen.
-    document.body.classList.add("book-open");
+    if (balloonTransitionTimer) {
+      clearTimeout(balloonTransitionTimer);
+      balloonTransitionTimer = null;
+    }
 
-    // Start the visual transition and audio crossfade together.
+    bookMusicLocked = !!goToSong;
+
+    document.body.classList.add("book-open");
     opening.classList.add("hidden");
 
+    await stopBirthdaySongs();
+
     if (goToSong) {
-      await stopBirthdaySongs();
       await stopBookMusic();
     } else {
-      await Promise.all([
-        stopBirthdaySongs(),
-        startBookMusic()
-      ]);
+      await startBookMusic();
     }
 
     setTimeout(() => {
       if (pageFlip) {
         if (goToSong) {
-          pageFlip.turnToPage(23);
-          stopBookMusic();
+          pageFlip.turnToPage(FINAL_PAGE_INDEX);
         } else {
           pageFlip.turnToPage(0);
         }
@@ -1968,7 +2141,6 @@ body.book-open #music-toggle { display:block; }
     document.getElementById("letter-message").classList.add("visible");
     document.getElementById("letter-instruction").style.display = "none";
 
-    // First user gesture unlocks the birthday music.
     startSongOne();
   });
 
@@ -2002,62 +2174,56 @@ body.book-open #music-toggle { display:block; }
   const balloonPhoto = document.getElementById("balloon-photo");
   const balloonMemory = document.getElementById("balloon-memory");
   const balloonProgress = document.getElementById("balloon-progress");
-  const backToBalloons = document.getElementById("back-to-balloons");
 
   balloons.forEach((balloon, index) => {
     balloon.addEventListener("click", function () {
       if (this.classList.contains("popped")) return;
-      if (balloonReveal.hidden === false) return;
+      if (currentScene !== 1 || sceneChanging) return;
 
       this.classList.add("popped");
       this.disabled = true;
-
       poppedCount++;
-      activeBalloon = index;
 
       const memory = balloonMemories[index];
 
+      balloonReveal.hidden = false;
       balloonPhoto.style.display = "block";
+      balloonPhoto.classList.remove("visible");
+      balloonMemory.classList.remove("visible");
+
+      void balloonPhoto.offsetWidth;
+
       balloonPhoto.src = memory.image;
       balloonMemory.textContent = memory.message;
 
-      balloonPhoto.classList.add("visible");
-      balloonMemory.classList.add("visible");
-      balloonReveal.hidden = false;
-
-      balloonProgress.textContent =
-        poppedCount + " of 3 memories discovered. ♡";
+      requestAnimationFrame(() => {
+        balloonPhoto.classList.add("visible");
+        balloonMemory.classList.add("visible");
+      });
 
       if (poppedCount < 3) {
-        backToBalloons.textContent = "Pop the next balloon ♡";
+        balloonProgress.textContent =
+          poppedCount + " of 3 memories discovered. ♡";
       } else {
-        backToBalloons.hidden = true;
         balloonProgress.textContent =
           "All three little memories are yours. ♡";
 
-        // Begin microphone request from the balloon tap gesture.
-        // This gives mobile browsers the best chance of allowing it.
+        /* Request microphone access directly from this third tap. */
         startMicrophone();
 
-        // Let the third memory remain visible before the cake rises.
-        setTimeout(() => {
-          if (currentScene === 1) {
+        if (balloonTransitionTimer) {
+          clearTimeout(balloonTransitionTimer);
+        }
+
+        balloonTransitionTimer = setTimeout(() => {
+          balloonTransitionTimer = null;
+
+          if (currentScene === 1 && !sceneChanging) {
             showScene(2, true);
           }
         }, 3200);
       }
     });
-  });
-
-  backToBalloons.addEventListener("click", function () {
-    if (poppedCount >= 3) return;
-
-    balloonReveal.hidden = true;
-    balloonPhoto.classList.remove("visible");
-    balloonMemory.classList.remove("visible");
-
-    balloonPhoto.src = "";
-    balloonPhoto.style.display = "none";
   });
 
   balloonPhoto.addEventListener("error", function () {
@@ -2075,8 +2241,8 @@ body.book-open #music-toggle { display:block; }
     if (candlesOut) return;
 
     candlesOut = true;
-    cake.classList.add("blown");
 
+    cake.classList.add("blown");
     document.getElementById("cake-instructions").style.display = "none";
     document.getElementById("cake-message").classList.add("visible");
 
@@ -2088,18 +2254,45 @@ body.book-open #music-toggle { display:block; }
     extinguishCandles();
   });
 
-  async function startMicrophone() {
-    if (candlesOut || micStream) return;
+  function showBreezeFallback(message) {
+    if (candlesOut || enteringBook) return;
 
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showBreezeFallback("Microphone isn't available here. Send a little breeze instead. ♡");
+    micStatus.textContent = message;
+    breezeButton.hidden = false;
+  }
+
+  async function startMicrophone() {
+    if (candlesOut || micStream || micStarting) return;
+
+    micStarting = true;
+    const thisAttempt = ++micGeneration;
+
+    if (!navigator.mediaDevices ||
+        typeof navigator.mediaDevices.getUserMedia !== "function") {
+      micStarting = false;
+      showBreezeFallback(
+        "Microphone isn't available here. Send a little breeze instead. ♡"
+      );
       return;
     }
 
     micStatus.textContent = "May I listen for your birthday wish?";
 
+    /*
+     * This watchdog starts BEFORE permission is awaited.
+     * If the browser leaves the permission prompt open,
+     * the manual breeze option still appears after 9 seconds.
+     */
+    micPermissionWatchdog = setTimeout(() => {
+      if (!candlesOut && thisAttempt === micGeneration) {
+        showBreezeFallback(
+          "Taking a little while to connect? You can send a little breeze below. ♡"
+        );
+      }
+    }, 9000);
+
     try {
-      micStream = await navigator.mediaDevices.getUserMedia({
+      const permissionPromise = navigator.mediaDevices.getUserMedia({
         audio:{
           echoCancellation:false,
           noiseSuppression:false,
@@ -2107,16 +2300,27 @@ body.book-open #music-toggle { display:block; }
         }
       });
 
-      if (candlesOut) {
-        stopMicrophone();
+      const stream = await permissionPromise;
+
+      if (micPermissionWatchdog) {
+        clearTimeout(micPermissionWatchdog);
+        micPermissionWatchdog = null;
+      }
+
+      if (candlesOut || enteringBook || thisAttempt !== micGeneration) {
+        stream.getTracks().forEach(track => track.stop());
         return;
       }
+
+      micStream = stream;
 
       const AudioContextClass =
         window.AudioContext || window.webkitAudioContext;
 
       if (!AudioContextClass) {
-        showBreezeFallback("Your browser can't listen for a blow. Send a little breeze. ♡");
+        showBreezeFallback(
+          "Your browser can't listen for a blow. Send a little breeze. ♡"
+        );
         stopMicrophone();
         return;
       }
@@ -2125,6 +2329,11 @@ body.book-open #music-toggle { display:block; }
 
       if (micContext.state === "suspended") {
         await micContext.resume();
+      }
+
+      if (candlesOut || enteringBook || thisAttempt !== micGeneration) {
+        stopMicrophone();
+        return;
       }
 
       const source = micContext.createMediaStreamSource(micStream);
@@ -2141,17 +2350,16 @@ body.book-open #music-toggle { display:block; }
       micStatus.textContent =
         "Listening... blow gently towards your microphone. ♡";
 
-      // Give her a manual fallback if the browser doesn't detect a blow.
       micTimeout = setTimeout(() => {
         if (!candlesOut) {
-          breezeButton.hidden = false;
-          micStatus.textContent =
-            "Having a little trouble hearing the breeze? You can tap the button below. ♡";
+          showBreezeFallback(
+            "Having a little trouble hearing the breeze? You can tap the button below. ♡"
+          );
         }
       }, 9000);
 
       function listenForBlow() {
-        if (!micAnalyser || candlesOut) return;
+        if (!micAnalyser || candlesOut || enteringBook) return;
 
         micAnalyser.getByteTimeDomainData(data);
 
@@ -2183,38 +2391,53 @@ body.book-open #music-toggle { display:block; }
     } catch (error) {
       console.warn("Microphone permission unavailable:", error);
 
+      if (micPermissionWatchdog) {
+        clearTimeout(micPermissionWatchdog);
+        micPermissionWatchdog = null;
+      }
+
       showBreezeFallback(
         "No worries, Pumpkin. You can send a little breeze instead. ♡"
       );
 
       stopMicrophone();
+
+    } finally {
+      micStarting = false;
     }
   }
 
-  function showBreezeFallback(message) {
-    micStatus.textContent = message;
-    breezeButton.hidden = false;
-  }
-
   function stopMicrophone() {
-    if (micAnimation) {
+    /* Invalidate any permission request still waiting to resolve. */
+    micGeneration++;
+
+    if (micAnimation !== null) {
       cancelAnimationFrame(micAnimation);
       micAnimation = null;
     }
 
-    if (micTimeout) {
+    if (micTimeout !== null) {
       clearTimeout(micTimeout);
       micTimeout = null;
     }
 
+    if (micPermissionWatchdog !== null) {
+      clearTimeout(micPermissionWatchdog);
+      micPermissionWatchdog = null;
+    }
+
     if (micStream) {
-      micStream.getTracks().forEach(track => track.stop());
+      micStream.getTracks().forEach(track => {
+        try { track.stop(); } catch (_) {}
+      });
       micStream = null;
     }
 
     if (micContext) {
-      micContext.close().catch(() => {});
+      const contextToClose = micContext;
       micContext = null;
+
+      try { contextToClose.close().catch(() => {}); } catch (_) {}
     }
 
     micAnalyser = null;
@@ -2251,16 +2474,39 @@ body.book-open #music-toggle { display:block; }
     if (pageFlip) pageFlip.flipNext();
   });
 
+  /* BOOK MUSIC BUTTON */
+
   musicButton.addEventListener("click", async function () {
+    if (!pageFlip) return;
+
+    const currentPage = pageFlip.getCurrentPageIndex();
+
+    if (currentPage === FINAL_PAGE_INDEX) {
+      bookMusicLocked = true;
+      musicButton.textContent = "♫ Play Music";
+      return;
+    }
+
+    bookMusicLocked = false;
+
     if (bookMusic.paused) {
       try {
+        ++bookMusicGeneration;
+        cancelFade(bookMusic);
         bookMusic.volume = 1;
+
         await bookMusic.play();
+
         musicButton.textContent = "♫ Pause Music";
+
       } catch (error) {
         musicButton.textContent = "♫ Play Music";
+        console.warn("Book music could not be resumed:", error);
       }
+
     } else {
+      ++bookMusicGeneration;
+      cancelFade(bookMusic);
       bookMusic.pause();
       musicButton.textContent = "♫ Play Music";
     }
@@ -2270,6 +2516,8 @@ body.book-open #music-toggle { display:block; }
 
   document.querySelectorAll("#book img").forEach(function (img) {
     img.addEventListener("error", function () {
+      if (!img.parentNode) return;
+
       if (img.classList.contains("cover-gif")) {
         img.style.display = "none";
         return;
@@ -2277,14 +2525,13 @@ body.book-open #music-toggle { display:block; }
 
       const fallback = document.createElement("div");
       fallback.className = "image-fallback";
-      fallback.textContent =
-        "Photo not found: " + img.getAttribute("src");
+      fallback.textContent = "Photo not found: " + img.getAttribute("src");
 
       img.replaceWith(fallback);
     });
   });
 
-  /* INITIALISE BOOK BEHIND THE OPENING OVERLAY */
+  /* INITIALISE BOOK BEHIND THE OPENING EXPERIENCE */
 
   if (document.readyState === "complete") {
     initialiseBook();
