@@ -131,6 +131,24 @@ body:not(.book-open) .top-note{opacity:0}
 #letter-message{display:none}
 #letter-message.visible{display:block;animation:sceneFadeIn .7s ease both}
 #letter-instruction{transition:opacity .3s}
+
+/* INCOMING BIRTHDAY CALL */
+.call-screen{padding:34px 22px 30px;min-height:min(650px,84dvh);display:flex;flex-direction:column;justify-content:space-between}
+.call-status{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:#a4775a;text-transform:uppercase}
+.call-avatar{width:112px;height:112px;margin:35px auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f3d9c7,#d7a99d);border:3px solid rgba(255,255,255,.85);box-shadow:0 7px 20px rgba(92,55,35,.12);font-size:53px;color:#fffaf2}
+.call-name{font-family:'Playfair Display',serif;font-size:clamp(25px,6vw,32px);color:#70483d;margin:8px 0 5px}
+.call-subtitle{font-size:19px;font-style:italic;color:#9b7461}
+.call-buttons{display:flex;justify-content:space-around;align-items:center;gap:30px;max-width:330px;width:100%;margin:45px auto 12px}
+.call-action{display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:transparent;color:#70483d;font-family:'Playfair Display',serif;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:callFloat 2.5s ease-in-out infinite}
+.call-action:nth-child(2){animation-delay:.35s}
+.call-icon{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;color:white;font-family:Arial,sans-serif;font-size:29px;box-shadow:0 5px 13px rgba(70,45,35,.18)}
+.call-decline .call-icon{background:#e34e4e}
+.call-answer .call-icon{background:#42ad69}
+.call-action:active .call-icon{transform:scale(.93)}
+@keyframes callFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.call-tease{min-height:30px;margin:14px auto 0;color:#934d4d;font-size:19px;font-style:italic;font-weight:600}
+.call-tease:empty{display:none}
+
 .balloon-area{min-height:190px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(18px,7vw,42px);padding:15px 0 8px}
 .balloon{position:relative;width:66px;height:88px;flex:0 0 auto;border:0;border-radius:50% 50% 46% 46%;cursor:pointer;box-shadow:inset -8px -7px 12px rgba(100,60,50,.08),inset 8px 7px 12px rgba(255,255,255,.5),0 8px 13px rgba(90,60,50,.08);animation:floatBalloon 3s ease-in-out infinite;transition:opacity .35s,transform .4s;-webkit-tap-highlight-color:transparent}
 .balloon:nth-child(2){animation-delay:.6s}
@@ -242,6 +260,10 @@ body:not(.book-open) .top-note{opacity:0}
 .gift-box:hover{transform:scale(.9) translateY(-3px)}
 .gift-reveal{font-size:18px}
 .opening-button{max-width:100%}
+.call-screen{padding:26px 15px 22px;min-height:78dvh}
+.call-avatar{width:95px;height:95px;font-size:45px;margin:25px auto 12px}
+.call-buttons{margin:35px auto 8px}
+.call-icon{width:60px;height:60px}
 }
 @media(max-height:700px){
 .opening-card{max-height:94dvh;padding-top:24px;padding-bottom:24px}
@@ -252,6 +274,9 @@ body:not(.book-open) .top-note{opacity:0}
 .balloon-photo{max-height:125px}
 .cake{margin:18px auto 8px}
 .gift-box{margin:18px auto 12px}
+.call-screen{min-height:80dvh;padding-top:18px;padding-bottom:18px}
+.call-avatar{margin:15px auto 8px}
+.call-buttons{margin:20px auto 5px}
 }
 @media(hover:none) and (pointer:coarse){
 #book{filter:none}
@@ -265,7 +290,7 @@ body:not(.book-open) .top-note{opacity:0}
 .book-controls{gap:7px}
 .control-btn{padding:8px 10px;font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){.balloon,.flame{animation-duration:2s}}
+@media(prefers-reduced-motion:reduce){.balloon,.flame{animation-duration:2s}.call-action{animation:none}}
 </style>
 </head>
 
@@ -273,6 +298,7 @@ body:not(.book-open) .top-note{opacity:0}
 
 <section id="opening" aria-label="Birthday surprise">
 
+<!-- FIRST PAGE: EXISTING ENVELOPE DESIGN -->
 <div class="opening-card" id="scene-letter">
 <button class="opening-shortcut" id="opening-shortcut" type="button" aria-label="Skip to our song" title="Go straight to our song">»</button>
 <div class="opening-eyebrow">A little something for you</div>
@@ -292,6 +318,32 @@ body:not(.book-open) .top-note{opacity:0}
 <div id="letter-instruction" class="opening-copy"><p class="script" style="font-size:27px">Tap the little heart to open your letter.</p></div>
 </div>
 
+<!-- SECOND PAGE: INCOMING BIRTHDAY CALL -->
+<div class="opening-card call-screen" id="scene-call" hidden>
+<div>
+<div class="call-status">A birthday call for you</div>
+<div class="call-avatar" aria-hidden="true">♡</div>
+<h2 class="call-name">Your favourite person</h2>
+<p class="call-subtitle">has a birthday surprise for you...</p>
+<p class="opening-copy" style="font-size:16px;margin-top:12px">Incoming call</p>
+</div>
+
+<div>
+<div class="call-buttons">
+<button class="call-action call-decline" id="decline-call" type="button" aria-label="Decline call">
+<span class="call-icon" aria-hidden="true">✕</span>
+<span>Decline</span>
+</button>
+<button class="call-action call-answer" id="answer-call" type="button" aria-label="Answer call">
+<span class="call-icon" aria-hidden="true">☎</span>
+<span>Answer</span>
+</button>
+</div>
+<p class="call-tease" id="call-tease" aria-live="polite"></p>
+</div>
+</div>
+
+<!-- THIRD PAGE: BALLOONS -->
 <div class="opening-card" id="scene-balloons" hidden>
 <div class="opening-eyebrow">A few little memories</div>
 <h2 class="opening-title">Three little surprises</h2>
@@ -308,6 +360,7 @@ body:not(.book-open) .top-note{opacity:0}
 <p class="opening-copy" id="balloon-progress" style="font-size:15px;font-style:italic">Three memories are waiting for you.</p>
 </div>
 
+<!-- FOURTH PAGE: CAKE -->
 <div class="opening-card" id="scene-cake" hidden>
 <div class="opening-eyebrow">A wish just for you</div>
 <h2 class="opening-title">Make a wish, Pumpkin</h2>
@@ -329,6 +382,7 @@ body:not(.book-open) .top-note{opacity:0}
 </div>
 </div>
 
+<!-- FIFTH PAGE: GIFT -->
 <div class="opening-card" id="scene-gift" hidden>
 <div class="opening-eyebrow">A little surprise, just for you</div>
 <h2 class="opening-title">One last little gift</h2>
@@ -499,7 +553,8 @@ body:not(.book-open) .top-note{opacity:0}
 </div>
 </main>
 
-<audio id="birthday-instrumental" src="audio/happy-birthday-music.mp3" preload="auto" loop playsinline></audio>
+<!-- ONLY THE REQUESTED THREE AUDIO FILES -->
+<audio id="ringtone-audio" src="audio/ringtone-audio.mp3" preload="auto" loop playsinline></audio>
 <audio id="birthday-vocal" src="audio/happy-birthday-audio.mp3" preload="auto" loop playsinline></audio>
 <audio id="background-music" src="audio/soft-instrumental.mp3" preload="auto" loop playsinline></audio>
 
@@ -511,25 +566,45 @@ body:not(.book-open) .top-note{opacity:0}
 
 const $=id=>document.getElementById(id);
 const bookElement=$("book"),pageCount=$("page-count"),opening=$("opening");
-const songOne=$("birthday-instrumental"),songTwo=$("birthday-vocal"),bookMusic=$("background-music");
+const ringtone=$("ringtone-audio");
+const birthdayAudio=$("birthday-vocal");
+const bookMusic=$("background-music");
 const musicButton=$("music-toggle");
-const scenes=[$("scene-letter"),$("scene-balloons"),$("scene-cake"),$("scene-gift")];
-const TOTAL_PAGES=24,FINAL_PAGE_INDEX=23,SONG_ONE_START=2;
 
-let pageFlip=null,bookInitialised=false,poppedCount=0,currentScene=0;
-let sceneChanging=false,enteringBook=false,candlesOut=false;
-let musicEnabled=false,musicStage="song1",musicBusy=false;
+const scenes=[
+  $("scene-letter"),
+  $("scene-call"),
+  $("scene-balloons"),
+  $("scene-cake"),
+  $("scene-gift")
+];
+
+const TOTAL_PAGES=24;
+const FINAL_PAGE_INDEX=23;
+
+let pageFlip=null;
+let bookInitialised=false;
+let poppedCount=0;
+let currentScene=0;
+let sceneChanging=false;
+let enteringBook=false;
+let candlesOut=false;
+let musicEnabled=false;
+let birthdayStarted=false;
 let balloonTransitionTimer=null;
+let vibrationTimer=null;
+let callAnswered=false;
+
 let micStream=null,micContext=null,micAnalyser=null,micAnimation=null;
 let micTimeout=null,micWatchdog=null,micGeneration=0,micStarting=false;
 let fadeTokens=new WeakMap();
-let songTwoStageReached=false;
 
 function setButton(text){
   musicButton.textContent=text;
   musicButton.setAttribute("aria-label",text.replace("♫ ",""));
 }
 
+/* AUDIO FADE HELPERS */
 function cancelFade(audio){
   const job=fadeTokens.get(audio);
   if(job){
@@ -541,159 +616,171 @@ function cancelFade(audio){
 
 function fadeAudio(audio,target,duration){
   cancelFade(audio);
-  const start=audio.volume,end=Math.max(0,Math.min(1,target));
+  const start=audio.volume;
+  const end=Math.max(0,Math.min(1,target));
+
   if(duration<=0||Math.abs(start-end)<.005){
     audio.volume=end;
     return Promise.resolve();
   }
+
   return new Promise(resolve=>{
     const job={frame:null,resolve};
     fadeTokens.set(audio,job);
     const startTime=performance.now();
+
     function step(now){
-      if(fadeTokens.get(audio)!==job){resolve();return;}
+      if(fadeTokens.get(audio)!==job){
+        resolve();
+        return;
+      }
+
       const p=Math.min(1,(now-startTime)/duration);
       const eased=p*p*(3-2*p);
       audio.volume=start+(end-start)*eased;
-      if(p<1)job.frame=requestAnimationFrame(step);
-      else{audio.volume=end;fadeTokens.delete(audio);resolve();}
+
+      if(p<1){
+        job.frame=requestAnimationFrame(step);
+      }else{
+        audio.volume=end;
+        fadeTokens.delete(audio);
+        resolve();
+      }
     }
+
     job.frame=requestAnimationFrame(step);
   });
 }
 
-function waitForMetadata(audio){
-  if(audio.readyState>=1)return Promise.resolve();
-  return new Promise((resolve,reject)=>{
-    let done=false;
-    const timer=setTimeout(()=>finish(new Error("Audio loading timed out.")),12000);
-    function cleanup(){
-      clearTimeout(timer);
-      audio.removeEventListener("loadedmetadata",ready);
-      audio.removeEventListener("error",failed);
-    }
-    function finish(error){
-      if(done)return;
-      done=true;cleanup();
-      error?reject(error):resolve();
-    }
-    function ready(){finish();}
-    function failed(){finish(new Error("Audio could not be loaded."));}
-    audio.addEventListener("loadedmetadata",ready);
-    audio.addEventListener("error",failed);
-    try{audio.load();}catch(e){}
-    if(audio.readyState>=1)finish();
-  });
-}
+/* RINGTONE AND VIBRATION */
+function startCallEffects(){
+  callAnswered=false;
 
-async function seekToTwoSeconds(){
-  await waitForMetadata(songOne);
-  if(!Number.isFinite(songOne.duration)||songOne.duration<=SONG_ONE_START){
-    throw new Error("The first birthday track has no usable duration.");
-  }
-  songOne.pause();
-  try{songOne.currentTime=SONG_ONE_START;}catch(e){throw new Error("Seeking is not available.");}
-  if(Math.abs(songOne.currentTime-SONG_ONE_START)>.05){
-    await new Promise((resolve,reject)=>{
-      let finished=false;
-      const timer=setTimeout(()=>finish(new Error("Seeking timed out.")),4000);
-      function cleanup(){
-        clearTimeout(timer);
-        songOne.removeEventListener("seeked",onSeeked);
-        songOne.removeEventListener("error",onError);
-      }
-      function finish(error){
-        if(finished)return;
-        finished=true;cleanup();
-        error?reject(error):resolve();
-      }
-      function onSeeked(){
-        Math.abs(songOne.currentTime-SONG_ONE_START)<=.05?finish():finish(new Error("Could not reach 00:02."));
-      }
-      function onError(){finish(new Error("Audio seeking failed."));}
-      songOne.addEventListener("seeked",onSeeked);
-      songOne.addEventListener("error",onError);
-      try{songOne.currentTime=SONG_ONE_START;}catch(e){finish(e);}
+  /* play() is called directly from the heart-tap event handler. */
+  ringtone.currentTime=0;
+  ringtone.volume=1;
+
+  const ringtonePromise=ringtone.play();
+  if(ringtonePromise&&typeof ringtonePromise.catch==="function"){
+    ringtonePromise.catch(error=>{
+      console.warn("Ringtone could not autoplay:",error);
     });
   }
-  if(Math.abs(songOne.currentTime-SONG_ONE_START)>.05)throw new Error("Could not confirm the 00:02 start.");
+
+  startCallVibration();
 }
 
-async function playSongOne(){
-  if(!musicEnabled||candlesOut||enteringBook)return;
-  cancelFade(songOne);
-  try{
-    songOne.volume=1;
-    await seekToTwoSeconds();
-    if(!musicEnabled||candlesOut||enteringBook)return;
-    await songOne.play();
-    setButton("♫ Pause Music");
-  }catch(error){
-    console.warn("Song 1 playback issue:",error);
-    setButton("♫ Play Music");
-  }
-}
+function startCallVibration(){
+  stopCallVibration();
 
-/* SONG 2 STARTS AT THE CANDLE MOMENT.
-   SONG 1 CONTINUES PLAYING AND SETTLES AT 70% VOLUME. */
-async function crossfadeToSongTwo(){
-  if(!musicEnabled||enteringBook)return;
-
-  cancelFade(songOne);
-  cancelFade(songTwo);
-
-  songTwo.volume=0;
-
-  /* Start Song 2 immediately, without waiting for a fade or animation. */
-  let songTwoPlayback;
-  try{
-    songTwoPlayback=songTwo.play();
-  }catch(error){
-    console.warn("Song 2 playback issue:",error);
-    songOne.volume=.7;
+  if(!("vibrate" in navigator)){
+    console.info("Vibration is not supported by this browser/device.");
     return;
   }
 
-  /* Fade Song 1 down to 70%, never pause it here. */
-  const songOneFade=fadeAudio(songOne,.7,1300);
-  const songTwoFade=fadeAudio(songTwo,1,1300);
+  const pattern=[500,250,500,250,900];
 
   try{
-    await songTwoPlayback;
-    await Promise.all([songOneFade,songTwoFade]);
-    setButton("♫ Pause Music");
+    navigator.vibrate(pattern);
+    vibrationTimer=setInterval(()=>{
+      if(!callAnswered){
+        try{navigator.vibrate(pattern);}catch(error){}
+      }
+    },2400);
   }catch(error){
-    console.warn("Song 2 playback issue:",error);
-    await songOneFade;
-    songOne.volume=.7;
-    setButton("♫ Play Music");
+    console.warn("Vibration could not be started:",error);
   }
 }
 
-async function stopBirthdayTracks(){
-  await Promise.all([
-    fadeAudio(songOne,0,750),
-    fadeAudio(songTwo,0,750)
-  ]);
-  songOne.pause();songTwo.pause();
-  songOne.volume=1;songTwo.volume=1;
+function stopCallVibration(){
+  if(vibrationTimer!==null){
+    clearInterval(vibrationTimer);
+    vibrationTimer=null;
+  }
+
+  if("vibrate" in navigator){
+    try{navigator.vibrate(0);}catch(error){}
+  }
 }
 
-async function playBookMusic(){
-  if(!musicEnabled||!pageFlip||pageFlip.getCurrentPageIndex()===FINAL_PAGE_INDEX)return;
+function stopCallEffects(){
+  callAnswered=true;
+  stopCallVibration();
+
+  ringtone.pause();
+  try{ringtone.currentTime=0;}catch(error){}
+}
+
+/* BIRTHDAY AUDIO: ONE TRACK THROUGH BALLOONS, CAKE AND GIFT */
+function startBirthdayAudio(){
+  if(birthdayStarted||enteringBook)return;
+
+  birthdayStarted=true;
+  musicEnabled=true;
+
+  cancelFade(birthdayAudio);
+  birthdayAudio.volume=1;
+
+  /* Called directly inside the Answer button's click handler. */
+  const playback=birthdayAudio.play();
+
+  if(playback&&typeof playback.then==="function"){
+    playback.then(()=>{
+      setButton("♫ Pause Music");
+    }).catch(error=>{
+      console.warn("Birthday audio playback issue:",error);
+      musicEnabled=false;
+      setButton("♫ Play Music");
+    });
+  }else{
+    setButton("♫ Pause Music");
+  }
+}
+
+/* STORYBOOK MUSIC CROSSFADE */
+async function crossfadeToBookMusic(){
+  if(!musicEnabled)return;
+
+  cancelFade(birthdayAudio);
   cancelFade(bookMusic);
+
+  bookMusic.volume=0;
+
+  let bookPlayback;
   try{
-    bookMusic.volume=0;
-    await bookMusic.play();
-    await fadeAudio(bookMusic,1,1100);
+    bookPlayback=bookMusic.play();
+  }catch(error){
+    console.warn("Book music playback issue:",error);
+    return;
+  }
+
+  const birthdayFade=fadeAudio(birthdayAudio,0,1300);
+  const bookFade=fadeAudio(bookMusic,1,1300);
+
+  try{
+    await bookPlayback;
+    await Promise.all([birthdayFade,bookFade]);
+    birthdayAudio.pause();
+    try{birthdayAudio.currentTime=0;}catch(error){}
     setButton("♫ Pause Music");
   }catch(error){
     console.warn("Book music playback issue:",error);
+    await birthdayFade;
+    birthdayAudio.pause();
     setButton("♫ Play Music");
   }
 }
 
+async function stopBirthdayAudio(){
+  cancelFade(birthdayAudio);
+  await fadeAudio(birthdayAudio,0,750);
+  birthdayAudio.pause();
+  try{birthdayAudio.currentTime=0;}catch(error){}
+  birthdayAudio.volume=1;
+}
+
 async function stopBookMusic(){
+  cancelFade(bookMusic);
   await fadeAudio(bookMusic,0,750);
   bookMusic.pause();
   bookMusic.volume=1;
@@ -701,93 +788,128 @@ async function stopBookMusic(){
 
 async function pauseAllMusic(){
   musicEnabled=false;
+
   await Promise.all([
-    fadeAudio(songOne,0,500),
-    fadeAudio(songTwo,0,500),
+    fadeAudio(birthdayAudio,0,500),
     fadeAudio(bookMusic,0,500)
   ]);
-  songOne.pause();songTwo.pause();bookMusic.pause();
-  songOne.volume=1;songTwo.volume=1;bookMusic.volume=1;
+
+  birthdayAudio.pause();
+  bookMusic.pause();
+
+  birthdayAudio.volume=1;
+  bookMusic.volume=1;
+
   setButton("♫ Play Music");
 }
 
-async function startMusicForCurrentStage(){
-  if(!musicEnabled||enteringBook)return;
+async function resumeMusicForCurrentStage(){
+  if(!musicEnabled)return;
 
   if(document.body.classList.contains("book-open")){
     if(pageFlip&&pageFlip.getCurrentPageIndex()===FINAL_PAGE_INDEX){
-      setButton("♫ Play Music");return;
+      setButton("♫ Play Music");
+      return;
     }
-    await playBookMusic();
+
+    cancelFade(bookMusic);
+    bookMusic.volume=1;
+
+    try{
+      await bookMusic.play();
+      setButton("♫ Pause Music");
+    }catch(error){
+      console.warn("Book music resume issue:",error);
+      setButton("♫ Play Music");
+    }
     return;
   }
 
-  if(candlesOut||songTwoStageReached){
-    songOne.volume=.7;
-    cancelFade(songOne);
-    cancelFade(songTwo);
+  if(birthdayStarted){
+    cancelFade(birthdayAudio);
+    birthdayAudio.volume=1;
 
-    const p1=songOne.play().catch(error=>console.warn("Song 1 resume issue:",error));
-    songTwo.volume=0;
-    const p2=songTwo.play().catch(error=>console.warn("Song 2 resume issue:",error));
-
-    await Promise.all([
-      p1,p2,
-      fadeAudio(songOne,.7,700),
-      fadeAudio(songTwo,1,700)
-    ]);
-    setButton("♫ Pause Music");
-    return;
+    try{
+      await birthdayAudio.play();
+      setButton("♫ Pause Music");
+    }catch(error){
+      console.warn("Birthday audio resume issue:",error);
+      setButton("♫ Play Music");
+    }
+  }else{
+    setButton("♫ Play Music");
   }
-
-  await playSongOne();
 }
 
-/* MUSIC BUTTON: PAUSE OR RESUME THE MUSIC FOR THE CURRENT SCENE. */
+/* EXISTING MUSIC TOGGLE */
 musicButton.addEventListener("click",async function(){
-  if(musicBusy)return;
-  musicBusy=true;
-  try{
-    if(musicEnabled){
-      await pauseAllMusic();
-    }else{
-      musicEnabled=true;
-      await startMusicForCurrentStage();
-    }
-  }finally{musicBusy=false;}
+  if(musicEnabled){
+    await pauseAllMusic();
+  }else{
+    musicEnabled=true;
+    await resumeMusicForCurrentStage();
+  }
 });
 
-/* BOOK PAGE COUNT AND MUSIC AT THE FINAL PAGE */
+/* PAGE COUNT AND FINAL-PAGE MUSIC BEHAVIOUR */
 function updateCounter(){
   if(!pageFlip)return;
+
   const current=pageFlip.getCurrentPageIndex();
   pageCount.textContent=(current+1)+" / "+pageFlip.getPageCount();
+
   if(current===FINAL_PAGE_INDEX){
     stopBookMusic();
     setButton("♫ Play Music");
-  }else if(musicEnabled&&document.body.classList.contains("book-open")&&bookMusic.paused){
-    playBookMusic();
+  }else if(
+    musicEnabled&&
+    document.body.classList.contains("book-open")&&
+    bookMusic.paused
+  ){
+    resumeMusicForCurrentStage();
   }
 }
 
 /* BOOK INITIALISATION */
 function initialiseBook(){
   if(bookInitialised)return;
+
   if(typeof St==="undefined"||!St.PageFlip){
     pageCount.textContent="Please refresh the page";
     console.error("PageFlip library did not load.");
     return;
   }
+
   try{
     const pages=document.querySelectorAll("#book .page");
-    if(pages.length!==TOTAL_PAGES)throw new Error("Expected 24 pages, found "+pages.length);
+
+    if(pages.length!==TOTAL_PAGES){
+      throw new Error("Expected 24 pages, found "+pages.length);
+    }
+
     pageFlip=new St.PageFlip(bookElement,{
-      width:540,height:720,size:"stretch",minWidth:280,maxWidth:540,
-      minHeight:373,maxHeight:720,maxShadowOpacity:.18,showCover:true,
-      mobileScrollSupport:false,usePortrait:true,flippingTime:850,
-      drawShadow:true,startPage:0,autoSize:true,startZIndex:0,
-      disableFlipByClick:false,swipeDistance:25,clickEventForward:true,useMouseEvents:true
+      width:540,
+      height:720,
+      size:"stretch",
+      minWidth:280,
+      maxWidth:540,
+      minHeight:373,
+      maxHeight:720,
+      maxShadowOpacity:.18,
+      showCover:true,
+      mobileScrollSupport:false,
+      usePortrait:true,
+      flippingTime:850,
+      drawShadow:true,
+      startPage:0,
+      autoSize:true,
+      startZIndex:0,
+      disableFlipByClick:false,
+      swipeDistance:25,
+      clickEventForward:true,
+      useMouseEvents:true
     });
+
     pageFlip.loadFromHTML(pages);
     bookElement.classList.add("book-ready");
     bookInitialised=true;
@@ -796,7 +918,8 @@ function initialiseBook(){
     updateCounter();
   }catch(error){
     console.error("Book initialisation failed:",error);
-    pageFlip=null;bookInitialised=false;
+    pageFlip=null;
+    bookInitialised=false;
     pageCount.textContent="Please refresh the page";
   }
 }
@@ -806,34 +929,56 @@ function waitForAnimation(element,fallbackTime){
   return new Promise(resolve=>{
     let finished=false;
     const timeout=setTimeout(done,fallbackTime);
+
     function done(event){
       if(event&&event.target!==element)return;
       if(finished)return;
-      finished=true;clearTimeout(timeout);
+
+      finished=true;
+      clearTimeout(timeout);
       element.removeEventListener("animationend",done);
       resolve();
     }
+
     element.addEventListener("animationend",done);
   });
 }
 
 async function showScene(index,specialCakeTransition){
-  if(sceneChanging||index===currentScene||index<0||index>=scenes.length)return;
+  if(
+    sceneChanging||
+    index===currentScene||
+    index<0||
+    index>=scenes.length
+  )return;
+
   sceneChanging=true;
-  const oldScene=scenes[currentScene],newScene=scenes[index];
+
+  const oldScene=scenes[currentScene];
+  const newScene=scenes[index];
+
   oldScene.classList.remove("scene-enter","scene-cake-enter");
   oldScene.classList.add("scene-exit");
+
   newScene.hidden=false;
   newScene.classList.remove("scene-exit","scene-enter","scene-cake-enter");
+
   void newScene.offsetWidth;
-  newScene.classList.add(specialCakeTransition?"scene-cake-enter":"scene-enter");
+
+  newScene.classList.add(
+    specialCakeTransition?"scene-cake-enter":"scene-enter"
+  );
+
   await Promise.all([
     waitForAnimation(oldScene,500),
     waitForAnimation(newScene,specialCakeTransition?1000:750)
   ]);
+
   oldScene.hidden=true;
   oldScene.classList.remove("scene-exit");
+
   newScene.classList.remove("scene-enter","scene-cake-enter");
+
   currentScene=index;
   sceneChanging=false;
 }
@@ -841,23 +986,40 @@ async function showScene(index,specialCakeTransition){
 /* ENTER STORYBOOK */
 async function enterBook(goToSong){
   if(enteringBook)return;
+
   enteringBook=true;
+
   if(!bookInitialised)initialiseBook();
-  if(!bookInitialised||!pageFlip){enteringBook=false;return;}
+
+  if(!bookInitialised||!pageFlip){
+    enteringBook=false;
+    return;
+  }
+
   stopMicrophone();
-  if(balloonTransitionTimer){clearTimeout(balloonTransitionTimer);balloonTransitionTimer=null;}
+
+  if(balloonTransitionTimer){
+    clearTimeout(balloonTransitionTimer);
+    balloonTransitionTimer=null;
+  }
+
   document.body.classList.add("book-open");
   opening.classList.add("hidden");
-  await stopBirthdayTracks();
+
   if(goToSong){
     musicEnabled=false;
-    await stopBookMusic();
+    await Promise.all([
+      stopBirthdayAudio(),
+      stopBookMusic()
+    ]);
     setButton("♫ Play Music");
   }else if(musicEnabled){
-    await playBookMusic();
+    await crossfadeToBookMusic();
   }else{
+    await stopBirthdayAudio();
     setButton("♫ Play Music");
   }
+
   setTimeout(()=>{
     if(pageFlip){
       pageFlip.turnToPage(goToSong?FINAL_PAGE_INDEX:0);
@@ -867,57 +1029,110 @@ async function enterBook(goToSong){
   },650);
 }
 
-/* SCENE 1: LETTER */
+/* FIRST PAGE: HEART TAP STARTS THE CALL */
 $("open-envelope").addEventListener("click",function(){
   if(this.classList.contains("opened"))return;
+
   this.classList.add("opened");
-  $("letter-message").classList.add("visible");
-  $("letter-instruction").style.display="none";
 
-  /* The envelope-heart tap is the first music action. */
-  musicEnabled=true;
-  musicStage="song1";
-  setButton("♫ Pause Music");
-  playSongOne();
+  /* Start ringtone and vibration directly from this user gesture. */
+  startCallEffects();
+
+  /* Move immediately to the incoming-call screen. */
+  showScene(1);
 });
-$("to-balloons").addEventListener("click",()=>showScene(1));
-$("opening-shortcut").addEventListener("click",()=>enterBook(true));
 
-/* SCENE 2: BALLOONS */
+/* INCOMING CALL: DECLINE SHOWS MESSAGE BUT DOES NOT END CALL */
+$("decline-call").addEventListener("click",function(){
+  $("call-tease").textContent="bodmoshi nahi pumpkin…call uthao 😏";
+});
+
+/* INCOMING CALL: ANSWER STOPS RINGTONE/VIBRATION AND STARTS BALLOONS */
+$("answer-call").addEventListener("click",function(){
+  if(callAnswered||sceneChanging)return;
+
+  stopCallEffects();
+
+  $("call-tease").textContent="";
+
+  /* Begin the birthday track directly from the Answer tap. */
+  startBirthdayAudio();
+
+  showScene(2);
+});
+
+/* SKIP TO FINAL SONG PAGE */
+$("opening-shortcut").addEventListener("click",()=>{
+  stopCallEffects();
+  enterBook(true);
+});
+
+/* BALLOON MEMORIES */
 const balloonMemories=[
-{image:"photos/memory-1.jpg",message:"If I could pause time and keep one thing, it would be the little moments that led me to you."},
-{image:"photos/memory-2.jpg",message:"Somehow, even the simplest days become my favourite memories when they have you in them."},
-{image:"photos/memory-3.jpg",message:"And after all these years, my favourite part of every memory is still you."}
+{
+  image:"photos/memory-1.jpg",
+  message:"If I could pause time and keep one thing, it would be the little moments that led me to you."
+},
+{
+  image:"photos/memory-2.jpg",
+  message:"Somehow, even the simplest days become my favourite memories when they have you in them."
+},
+{
+  image:"photos/memory-3.jpg",
+  message:"And after all these years, my favourite part of every memory is still you."
+}
 ];
+
 const balloons=document.querySelectorAll(".balloon");
-const balloonReveal=$("balloon-reveal"),balloonPhoto=$("balloon-photo");
-const balloonMemory=$("balloon-memory"),balloonProgress=$("balloon-progress");
+const balloonReveal=$("balloon-reveal");
+const balloonPhoto=$("balloon-photo");
+const balloonMemory=$("balloon-memory");
+const balloonProgress=$("balloon-progress");
 
 balloons.forEach((balloon,index)=>{
   balloon.addEventListener("click",function(){
-    if(this.classList.contains("popped")||currentScene!==1||sceneChanging)return;
-    this.classList.add("popped");this.disabled=true;poppedCount++;
+    if(
+      this.classList.contains("popped")||
+      currentScene!==2||
+      sceneChanging
+    )return;
+
+    this.classList.add("popped");
+    this.disabled=true;
+    poppedCount++;
+
     const memory=balloonMemories[index];
+
     balloonReveal.hidden=false;
     balloonPhoto.style.display="block";
     balloonPhoto.classList.remove("visible");
     balloonMemory.classList.remove("visible");
+
     void balloonPhoto.offsetWidth;
+
     balloonPhoto.src=memory.image;
     balloonMemory.textContent=memory.message;
+
     requestAnimationFrame(()=>{
       balloonPhoto.classList.add("visible");
       balloonMemory.classList.add("visible");
     });
+
     if(poppedCount<3){
       balloonProgress.textContent=poppedCount+" of 3 memories discovered. ♡";
     }else{
       balloonProgress.textContent="All three little memories are yours. ♡";
+
       startMicrophone();
+
       if(balloonTransitionTimer)clearTimeout(balloonTransitionTimer);
+
       balloonTransitionTimer=setTimeout(()=>{
         balloonTransitionTimer=null;
-        if(currentScene===1&&!sceneChanging)showScene(2,true);
+
+        if(currentScene===2&&!sceneChanging){
+          showScene(3,true);
+        }
       },3200);
     }
   });
@@ -928,98 +1143,153 @@ balloonPhoto.addEventListener("error",function(){
   balloonMemory.textContent+=" ♡";
 });
 
-/* SCENE 3: CAKE AND MICROPHONE */
-const cake=$("birthday-cake"),micStatus=$("mic-status"),breezeButton=$("tap-blow");
+/* CAKE AND MICROPHONE */
+const cake=$("birthday-cake");
+const micStatus=$("mic-status");
+const breezeButton=$("tap-blow");
 
 function extinguishCandles(){
   if(candlesOut)return;
 
   candlesOut=true;
-  songTwoStageReached=true;
-  musicStage="birthday-duet";
 
   cake.classList.add("blown");
   $("cake-instructions").style.display="none";
   $("cake-message").classList.add("visible");
+
   stopMicrophone();
 
-  /* Start the two-song combination at the candle moment. */
-  if(musicEnabled){
-    crossfadeToSongTwo();
-  }
+  /* No track switch here: birthday audio continues uninterrupted. */
 }
 
 breezeButton.addEventListener("click",extinguishCandles);
 
 function showBreezeFallback(message){
   if(candlesOut||enteringBook)return;
+
   micStatus.textContent=message;
   breezeButton.hidden=false;
 }
 
 async function startMicrophone(){
   if(candlesOut||micStream||micStarting)return;
+
   micStarting=true;
+
   const attempt=++micGeneration;
+
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     micStarting=false;
     showBreezeFallback("Microphone isn't available here. Send a little breeze instead. ♡");
     return;
   }
+
   micStatus.textContent="May I listen for your birthday wish?";
+
   micWatchdog=setTimeout(()=>{
     if(!candlesOut&&attempt===micGeneration){
       showBreezeFallback("Taking a little while to connect? You can send a little breeze below. ♡");
     }
   },9000);
+
   try{
     const stream=await navigator.mediaDevices.getUserMedia({
-      audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}
+      audio:{
+        echoCancellation:false,
+        noiseSuppression:false,
+        autoGainControl:false
+      }
     });
-    if(micWatchdog){clearTimeout(micWatchdog);micWatchdog=null;}
+
+    if(micWatchdog){
+      clearTimeout(micWatchdog);
+      micWatchdog=null;
+    }
+
     if(candlesOut||enteringBook||attempt!==micGeneration){
       stream.getTracks().forEach(track=>track.stop());
       return;
     }
+
     micStream=stream;
+
     const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
     if(!AudioContextClass){
       showBreezeFallback("Your browser can't listen for a blow. Send a little breeze. ♡");
-      stopMicrophone();return;
+      stopMicrophone();
+      return;
     }
+
     micContext=new AudioContextClass();
-    if(micContext.state==="suspended")await micContext.resume();
-    if(candlesOut||enteringBook||attempt!==micGeneration){stopMicrophone();return;}
+
+    if(micContext.state==="suspended"){
+      await micContext.resume();
+    }
+
+    if(candlesOut||enteringBook||attempt!==micGeneration){
+      stopMicrophone();
+      return;
+    }
+
     const source=micContext.createMediaStreamSource(micStream);
+
     micAnalyser=micContext.createAnalyser();
     micAnalyser.fftSize=1024;
     micAnalyser.smoothingTimeConstant=.25;
+
     source.connect(micAnalyser);
+
     const data=new Uint8Array(micAnalyser.fftSize);
     let detectedFrames=0;
+
     micStatus.textContent="Listening... blow gently towards your microphone. ♡";
+
     micTimeout=setTimeout(()=>{
-      if(!candlesOut)showBreezeFallback("Having a little trouble hearing the breeze? You can tap the button below. ♡");
+      if(!candlesOut){
+        showBreezeFallback("Having a little trouble hearing the breeze? You can tap the button below. ♡");
+      }
     },9000);
+
     function listen(){
       if(!micAnalyser||candlesOut||enteringBook)return;
+
       micAnalyser.getByteTimeDomainData(data);
+
       let sum=0;
+
       for(let i=0;i<data.length;i++){
         const sample=(data[i]-128)/128;
         sum+=sample*sample;
       }
+
       const volume=Math.sqrt(sum/data.length);
-      detectedFrames=volume>.13?detectedFrames+1:Math.max(0,detectedFrames-1);
-      if(detectedFrames>=6){extinguishCandles();return;}
+
+      detectedFrames=volume>.13
+        ?detectedFrames+1
+        :Math.max(0,detectedFrames-1);
+
+      if(detectedFrames>=6){
+        extinguishCandles();
+        return;
+      }
+
       micAnimation=requestAnimationFrame(listen);
     }
+
     listen();
+
   }catch(error){
     console.warn("Microphone permission unavailable:",error);
-    if(micWatchdog){clearTimeout(micWatchdog);micWatchdog=null;}
+
+    if(micWatchdog){
+      clearTimeout(micWatchdog);
+      micWatchdog=null;
+    }
+
     showBreezeFallback("No worries, Pumpkin. You can send a little breeze instead. ♡");
     stopMicrophone();
+
   }finally{
     micStarting=false;
   }
@@ -1027,50 +1297,91 @@ async function startMicrophone(){
 
 function stopMicrophone(){
   micGeneration++;
-  if(micAnimation!==null){cancelAnimationFrame(micAnimation);micAnimation=null;}
-  if(micTimeout!==null){clearTimeout(micTimeout);micTimeout=null;}
-  if(micWatchdog!==null){clearTimeout(micWatchdog);micWatchdog=null;}
+
+  if(micAnimation!==null){
+    cancelAnimationFrame(micAnimation);
+    micAnimation=null;
+  }
+
+  if(micTimeout!==null){
+    clearTimeout(micTimeout);
+    micTimeout=null;
+  }
+
+  if(micWatchdog!==null){
+    clearTimeout(micWatchdog);
+    micWatchdog=null;
+  }
+
   if(micStream){
-    micStream.getTracks().forEach(track=>{try{track.stop();}catch(e){}});
+    micStream.getTracks().forEach(track=>{
+      try{track.stop();}catch(error){}
+    });
     micStream=null;
   }
+
   if(micContext){
-    const context=micContext;micContext=null;
-    try{context.close().catch(()=>{});}catch(e){}
+    const context=micContext;
+    micContext=null;
+
+    try{
+      context.close().catch(()=>{});
+    }catch(error){}
   }
+
   micAnalyser=null;
 }
 
-$("to-gift").addEventListener("click",()=>showScene(3));
+/* CAKE TO GIFT */
+$("to-gift").addEventListener("click",()=>{
+  showScene(4);
+});
 
-/* SCENE 4: GIFT BOX */
+/* GIFT BOX */
 $("gift-box").addEventListener("click",function(){
   if(this.classList.contains("open"))return;
+
   this.classList.add("open");
+
   $("gift-instruction").textContent="A little something from my heart to yours...";
   $("gift-reveal").classList.add("visible");
 });
+
 $("enter-book").addEventListener("click",()=>enterBook(false));
 
 /* BOOK CONTROLS */
-$("prev").addEventListener("click",()=>{if(pageFlip)pageFlip.flipPrev();});
-$("next").addEventListener("click",()=>{if(pageFlip)pageFlip.flipNext();});
+$("prev").addEventListener("click",()=>{
+  if(pageFlip)pageFlip.flipPrev();
+});
+
+$("next").addEventListener("click",()=>{
+  if(pageFlip)pageFlip.flipNext();
+});
 
 /* IMAGE FALLBACKS */
 document.querySelectorAll("#book img").forEach(img=>{
   img.addEventListener("error",function(){
     if(!img.parentNode)return;
-    if(img.classList.contains("cover-gif")){img.style.display="none";return;}
+
+    if(img.classList.contains("cover-gif")){
+      img.style.display="none";
+      return;
+    }
+
     const fallback=document.createElement("div");
     fallback.className="image-fallback";
     fallback.textContent="Photo not found: "+img.getAttribute("src");
+
     img.replaceWith(fallback);
   });
 });
 
 /* STARTUP */
-if(document.readyState==="complete")initialiseBook();
-else window.addEventListener("load",initialiseBook,{once:true});
+if(document.readyState==="complete"){
+  initialiseBook();
+}else{
+  window.addEventListener("load",initialiseBook,{once:true});
+}
 
 })();
 </script>
