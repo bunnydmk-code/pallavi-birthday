@@ -145,7 +145,6 @@ body::before {
   pointer-events: none;
 }
 
-/* Elegant first-page shortcut to the final page. */
 .last-page-shortcut {
   position: absolute;
   top: 25px;
@@ -173,9 +172,7 @@ body::before {
   transform: translateX(2px);
 }
 
-.last-page-shortcut:active {
-  transform: scale(.94);
-}
+.last-page-shortcut:active { transform: scale(.94); }
 
 .eyebrow {
   font-family: 'Playfair Display', serif;
@@ -267,7 +264,6 @@ body::before {
   margin: 13px 0;
 }
 
-/* Full-page photographs. */
 .photo-page {
   position: relative;
   padding: 0;
@@ -310,7 +306,6 @@ body::before {
   z-index: 2;
 }
 
-/* Two-photo memory pages. */
 .memory-page .page-content {
   padding: 30px 25px;
   justify-content: flex-start;
@@ -429,7 +424,6 @@ body::before {
   margin: 10px 0;
 }
 
-/* Page 22: compact letter layout. */
 .letter-page .page-content { padding: 24px 30px; }
 .letter-page .eyebrow { margin-bottom: 12px; }
 
@@ -446,14 +440,8 @@ body::before {
 
 .letter-page .story-text p { margin: 6px 0; }
 .letter-page .ornament { margin: 9px 0; }
+.letter-page .closing-script { font-size: 27px; line-height: 1.15; margin: 3px 0 0; }
 
-.letter-page .closing-script {
-  font-size: 27px;
-  line-height: 1.15;
-  margin: 3px 0 0;
-}
-
-/* Page 23: photograph and message. */
 .final-memory-page .page-content { padding: 22px 28px; }
 .final-memory-page .eyebrow { margin-bottom: 8px; }
 
@@ -478,42 +466,15 @@ body::before {
   margin: 5px 0;
 }
 
-.final-memory-page .signature {
-  font-size: 31px;
-  margin-top: 8px;
-}
+.final-memory-page .signature { font-size: 31px; margin-top: 8px; }
 
-/* Page 24: back cover and song card. */
 .back-cover-content { padding: 24px 25px !important; }
+.back-cover-content .cover-flower { margin: 2px 0; font-size: 32px; }
+.back-cover-content .end-title { font-size: clamp(40px, 5vw, 56px); margin: 4px 0; }
+.back-cover-content .cover-subtitle { font-size: 15px; line-height: 1.35; margin: 3px 0; }
+.back-cover-content .ornament { margin: 7px 0; font-size: 17px; }
+.back-cover-content .back-cover-signature { font-size: 33px; margin: 4px 0 10px; line-height: 1.1; }
 
-.back-cover-content .cover-flower {
-  margin: 2px 0;
-  font-size: 32px;
-}
-
-.back-cover-content .end-title {
-  font-size: clamp(40px, 5vw, 56px);
-  margin: 4px 0;
-}
-
-.back-cover-content .cover-subtitle {
-  font-size: 15px;
-  line-height: 1.35;
-  margin: 3px 0;
-}
-
-.back-cover-content .ornament {
-  margin: 7px 0;
-  font-size: 17px;
-}
-
-.back-cover-content .back-cover-signature {
-  font-size: 33px;
-  margin: 4px 0 10px;
-  line-height: 1.1;
-}
-
-/* Spotify-style song card. */
 .spotify-card {
   width: min(100%, 390px);
   padding: 12px;
@@ -526,11 +487,7 @@ body::before {
   z-index: 2;
 }
 
-.spotify-card-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.spotify-card-top { display: flex; align-items: center; gap: 12px; }
 
 .song-art {
   width: 62px;
@@ -547,55 +504,12 @@ body::before {
 }
 
 .song-info { min-width: 0; flex: 1; }
-
-.song-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 18px;
-  line-height: 1.2;
-  color: #fffaf2;
-  margin: 0 0 4px;
-}
-
-.song-subtitle {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px;
-  line-height: 1.2;
-  color: #e2d5c5;
-  margin: 0;
-}
-
-.song-label {
-  font-family: 'Playfair Display', serif;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: #cdb9a2;
-  margin-top: 5px;
-  text-transform: uppercase;
-}
-
-.song-message {
-  text-align: center;
-  color: #e8d8c6;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 14px;
-  line-height: 1.25;
-  margin: 10px 0;
-}
-
-.suno-player-wrap {
-  margin-top: 10px;
-  width: 100%;
-}
-
-.suno-player-wrap iframe {
-  display: block;
-  width: 100%;
-  height: 150px;
-  border: 0;
-  border-radius: 9px;
-  background: #fffaf2;
-}
+.song-title { font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.2; color: #fffaf2; margin: 0 0 4px; }
+.song-subtitle { font-family: 'Cormorant Garamond', serif; font-size: 15px; line-height: 1.2; color: #e2d5c5; margin: 0; }
+.song-label { font-family: 'Playfair Display', serif; font-size: 9px; letter-spacing: 1.5px; color: #cdb9a2; margin-top: 5px; text-transform: uppercase; }
+.song-message { text-align: center; color: #e8d8c6; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; line-height: 1.25; margin: 10px 0; }
+.suno-player-wrap { margin-top: 10px; width: 100%; }
+.suno-player-wrap iframe { display: block; width: 100%; height: 150px; border: 0; border-radius: 9px; background: #fffaf2; }
 
 .book-controls {
   display: flex;
@@ -618,13 +532,7 @@ body::before {
 }
 
 .control-btn:active { transform: scale(.97); }
-
-#page-count {
-  min-width: 62px;
-  text-align: center;
-  color: #835b49;
-  font-size: 17px;
-}
+#page-count { min-width: 62px; text-align: center; color: #835b49; font-size: 17px; }
 
 .music-btn {
   position: fixed;
@@ -641,18 +549,8 @@ body::before {
   cursor: pointer;
 }
 
-.music-btn:disabled {
-  opacity: .75;
-  cursor: default;
-}
-
-.hint {
-  text-align: center;
-  color: #986d58;
-  font-size: 15px;
-  font-style: italic;
-  padding: 0 10px 18px;
-}
+.music-btn:disabled { opacity: .75; cursor: default; }
+.hint { text-align: center; color: #986d58; font-size: 15px; font-style: italic; padding: 0 10px 18px; }
 
 .image-fallback {
   width: 100%;
@@ -667,255 +565,634 @@ body::before {
   font-size: 15px;
 }
 
-/* Mobile refinements. */
+/* NEW OPENING EXPERIENCE */
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background:
+    radial-gradient(ellipse at 15% 15%, #fff9ef 0, transparent 35%),
+    radial-gradient(ellipse at 85% 80%, #f4cdbb 0, transparent 40%),
+    linear-gradient(135deg, #f9e9d9, #edcfb8 55%, #f8e9d9);
+  transition: opacity .7s ease, visibility .7s ease;
+}
+
+#opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .2;
+  background-image: radial-gradient(#a77b5c .55px, transparent .55px);
+  background-size: 7px 7px;
+}
+
+#opening.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.opening-card {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 45px 30px;
+  text-align: center;
+  background: rgba(255,248,237,.83);
+  border: 1px solid rgba(174,133,91,.48);
+  box-shadow: 0 12px 35px rgba(92,55,35,.09);
+  animation: openingFade .8s ease both;
+}
+
+.opening-card::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(174,133,91,.28);
+  pointer-events: none;
+}
+
+@keyframes openingFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.opening-eyebrow {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a4775a;
+  margin-bottom: 16px;
+}
+
+.opening-title {
+  font-family: 'Great Vibes', cursive;
+  color: #934d4d;
+  font-size: clamp(42px, 9vw, 58px);
+  line-height: 1.1;
+  margin: 8px 0 14px;
+  font-weight: 400;
+}
+
+.opening-copy {
+  max-width: 390px;
+  margin: 0 auto;
+  font-size: 21px;
+  line-height: 1.45;
+  color: #70483d;
+}
+
+.opening-copy p { margin: 10px 0; }
+
+.opening-ornament {
+  color: #b17c62;
+  letter-spacing: 8px;
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.opening-button {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  margin-top: 18px;
+  padding: 10px 23px;
+  border: 1px solid #c59b75;
+  border-radius: 28px;
+  background: rgba(255,246,234,.9);
+  color: #70483a;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.opening-button:hover { background: #fffaf2; transform: translateY(-2px); }
+.opening-button:active { transform: scale(.97); }
+
+.opening-shortcut {
+  position: absolute;
+  top: 23px;
+  right: 23px;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(174,133,91,.55);
+  background: rgba(255,250,242,.85);
+  color: #934d4d;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.letter-envelope {
+  width: 150px;
+  height: 105px;
+  position: relative;
+  margin: 28px auto 20px;
+  background: #e8cbb0;
+  border: 1px solid #c9a17e;
+  box-shadow: 0 8px 18px rgba(92,55,35,.1);
+  cursor: pointer;
+  transition: transform .4s ease;
+}
+
+.letter-envelope:hover { transform: translateY(-4px); }
+
+.letter-envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f1dcc5;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  border-bottom: 1px solid #c9a17e;
+}
+
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  transform: translate(-50%,-50%);
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #9c4e50;
+  color: #fff4e5;
+  font-size: 17px;
+  box-shadow: 0 2px 5px rgba(80,35,35,.15);
+}
+
+.letter-envelope.opened {
+  transform: scale(.9);
+  opacity: .55;
+}
+
+#letter-message { display: none; }
+#letter-message.visible { display: block; animation: openingFade .7s ease both; }
+
+.balloon-area {
+  min-height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(18px, 7vw, 42px);
+  padding: 15px 0 8px;
+}
+
+.balloon {
+  position: relative;
+  width: 66px;
+  height: 88px;
+  border: 0;
+  border-radius: 50% 50% 46% 46%;
+  cursor: pointer;
+  box-shadow: inset -8px -7px 12px rgba(100,60,50,.08), inset 8px 7px 12px rgba(255,255,255,.5), 0 8px 13px rgba(90,60,50,.08);
+  animation: floatBalloon 3s ease-in-out infinite;
+  transition: opacity .3s ease, transform .35s ease;
+}
+
+.balloon:nth-child(2) { animation-delay: .6s; }
+.balloon:nth-child(3) { animation-delay: 1.2s; }
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 48px;
+  background: rgba(130,94,75,.45);
+  left: 50%;
+  top: 87px;
+}
+.balloon::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid currentColor;
+}
+.balloon.popped {
+  opacity: 0;
+  transform: scale(1.5);
+  pointer-events: none;
+}
+
+@keyframes floatBalloon {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.balloon-photo {
+  display: none;
+  width: min(100%, 240px);
+  max-height: 220px;
+  object-fit: contain;
+  margin: 14px auto;
+  padding: 6px;
+  background: #fffaf2;
+  border: 1px solid #dfc5a7;
+  box-shadow: 0 4px 12px rgba(80,50,35,.1);
+}
+
+.balloon-photo.visible { display: block; animation: openingFade .6s ease both; }
+
+.balloon-memory {
+  display: none;
+  max-width: 370px;
+  margin: 0 auto;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.balloon-memory.visible { display: block; animation: openingFade .6s ease both; }
+
+.cake {
+  position: relative;
+  width: 190px;
+  height: 135px;
+  margin: 35px auto 15px;
+}
+
+.cake-top {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 42px;
+  height: 35px;
+  border-radius: 50%;
+  background: #f8e2d7;
+  border: 1px solid #d6aa98;
+  z-index: 2;
+}
+
+.cake-body {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 57px;
+  height: 65px;
+  background: linear-gradient(90deg,#e9c2b4,#f4d8ca,#e7bcae);
+  border: 1px solid #d6aa98;
+  border-radius: 0 0 10px 10px;
+}
+
+.cake-icing {
+  position: absolute;
+  top: 66px;
+  left: 10px;
+  right: 10px;
+  height: 17px;
+  z-index: 3;
+  background: #fff1e8;
+  border-radius: 0 0 50% 50%;
+}
+
+.candles {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 24px;
+}
+
+.candle {
+  position: relative;
+  width: 7px;
+  height: 48px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(135deg,#fff6e8 0 5px,#dca9a0 5px 9px);
+  border: 1px solid #d6b4a0;
+}
+
+.flame {
+  position: absolute;
+  width: 12px;
+  height: 19px;
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 0;
+  background: radial-gradient(circle at 55% 65%, #fff7b0 0 20%, #ffc45c 45%, #e88c42 75%);
+  transform-origin: bottom center;
+  animation: flicker .65s ease-in-out infinite alternate;
+  box-shadow: 0 0 12px rgba(255,174,73,.45);
+}
+
+@keyframes flicker {
+  from { rotate: -5deg; scale: .95 1; }
+  to { rotate: 5deg; scale: 1.05 .94; }
+}
+
+.cake.blown .flame { display: none; }
+
+.cake-message { display: none; }
+.cake-message.visible { display: block; animation: openingFade .7s ease both; }
+
+.gift-box {
+  position: relative;
+  width: 170px;
+  height: 145px;
+  margin: 35px auto 25px;
+  cursor: pointer;
+  transition: transform .35s ease;
+}
+
+.gift-box:hover { transform: translateY(-4px); }
+
+.gift-lid {
+  position: absolute;
+  left: -8px;
+  top: 25px;
+  width: 186px;
+  height: 34px;
+  z-index: 3;
+  background: linear-gradient(90deg,#f4e2ce,#fff3e3,#ead3bd);
+  border: 1px solid #d3b394;
+  border-radius: 3px;
+  transition: transform .8s ease;
+}
+
+.gift-body {
+  position: absolute;
+  left: 0;
+  top: 55px;
+  width: 170px;
+  height: 90px;
+  background: linear-gradient(90deg,#ead4bd,#fff0df,#e5cbb3);
+  border: 1px solid #d3b394;
+  border-radius: 2px;
+}
+
+.gift-ribbon-vertical {
+  position: absolute;
+  left: 72px;
+  top: 25px;
+  width: 26px;
+  height: 120px;
+  z-index: 4;
+  background: #b66d70;
+  box-shadow: inset 4px 0 4px rgba(255,255,255,.18);
+  transition: opacity .3s ease, transform .5s ease;
+}
+
+.gift-ribbon-horizontal {
+  position: absolute;
+  left: -8px;
+  top: 25px;
+  width: 186px;
+  height: 20px;
+  z-index: 5;
+  background: #c27c7d;
+  transition: opacity .3s ease, transform .5s ease;
+}
+
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 38px;
+  z-index: 6;
+}
+
+.gift-bow::before,.gift-bow::after {
+  content: "";
+  position: absolute;
+  width: 34px;
+  height: 28px;
+  border: 7px solid #b66d70;
+  border-radius: 50% 50% 10% 50%;
+}
+.gift-bow::before { left: 0; transform: rotate(25deg); }
+.gift-bow::after { right: 0; transform: rotate(65deg) scaleX(-1); }
+
+.gift-box.open .gift-lid { transform: translate(8px,-55px) rotate(12deg); }
+.gift-box.open .gift-ribbon-vertical,
+.gift-box.open .gift-ribbon-horizontal,
+.gift-box.open .gift-bow { opacity: 0; transform: translateY(-20px); }
+
+.gift-reveal {
+  display: none;
+  max-width: 390px;
+  margin: 15px auto 0;
+  font-size: 20px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.gift-reveal.visible { display: block; animation: openingFade .8s ease both; }
+
+#music-toggle { display: none; }
+body.book-open #music-toggle { display: block; }
+
 @media (max-width: 600px) {
-  .top-note {
-    padding-top: 12px;
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .book-area {
-    min-height: auto;
-    padding: 8px 5px 0;
-  }
-
+  .top-note { padding-top: 12px; font-size: 10px; letter-spacing: 2px; }
+  .book-area { min-height: auto; padding: 8px 5px 0; }
   .page-content { padding: 20px 18px; }
-
-  .last-page-shortcut {
-    top: 22px;
-    right: 22px;
-    width: 34px;
-    height: 34px;
-    font-size: 20px;
-  }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 10px;
-  }
-
-  .story-text {
-    font-size: 17px;
-    line-height: 1.4;
-  }
-
+  .last-page-shortcut { top: 22px; right: 22px; width: 34px; height: 34px; font-size: 20px; }
+  .eyebrow { font-size: 10px; letter-spacing: 2px; margin-bottom: 10px; }
+  .story-text { font-size: 17px; line-height: 1.4; }
   .story-text p { margin: 6px 0; }
-
   .cover-title { font-size: 42px; }
   .cover-subtitle { font-size: 13px; }
   .cover-flower { font-size: 28px; margin: 2px 0; }
-
-  .cover-gif {
-    height: 145px;
-    width: 90%;
-    margin: 5px auto;
-  }
-
+  .cover-gif { height: 145px; width: 90%; margin: 5px auto; }
   .small-note { font-size: 15px; }
-
-  .photo-page .photo-frame {
-    inset: 10px 10px 48px;
-    padding: 6px;
-  }
-
-  .photo-caption {
-    bottom: 12px;
-    font-size: 22px;
-  }
-
+  .photo-page .photo-frame { inset: 10px 10px 48px; padding: 6px; }
+  .photo-caption { bottom: 12px; font-size: 22px; }
   .memory-page .page-content { padding: 17px 12px; }
-
-  .memory-page .eyebrow {
-    font-size: 9px;
-    margin-bottom: 6px;
-  }
-
-  .memory-page .page-heading {
-    font-size: 35px;
-    margin-bottom: 8px;
-  }
-
+  .memory-page .eyebrow { font-size: 9px; margin-bottom: 6px; }
+  .memory-page .page-heading { font-size: 35px; margin-bottom: 8px; }
   .memory-list { gap: 10px; }
-
-  .memory-row {
-    gap: 7px;
-    padding: 6px;
-  }
-
-  .memory-image {
-    width: 42%;
-    padding: 3px;
-  }
-
+  .memory-row { gap: 7px; padding: 6px; }
+  .memory-image { width: 42%; padding: 3px; }
   .memory-message { padding: 3px; }
-
-  .memory-message .memory-number {
-    font-size: 8px;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-  }
-
-  .memory-message p {
-    font-size: 15px;
-    line-height: 1.3;
-  }
-
-  .memory-message .memory-heart {
-    font-size: 14px;
-    margin-top: 5px;
-  }
-
+  .memory-message .memory-number { font-size: 8px; letter-spacing: 1px; margin-bottom: 5px; }
+  .memory-message p { font-size: 15px; line-height: 1.3; }
+  .memory-message .memory-heart { font-size: 14px; margin-top: 5px; }
   .memory-row.single-memory .memory-image { width: 46%; }
-
   .memory-row.single-memory .memory-message p { font-size: 17px; }
-
   .letter-page .page-content { padding: 15px 13px; }
-
-  .letter-page .eyebrow {
-    font-size: 9px;
-    margin-bottom: 7px;
-  }
-
-  .letter-page .page-heading {
-    font-size: 31px;
-    margin-bottom: 8px;
-  }
-
-  .letter-page .story-text {
-    font-size: 15px;
-    line-height: 1.27;
-  }
-
+  .letter-page .eyebrow { font-size: 9px; margin-bottom: 7px; }
+  .letter-page .page-heading { font-size: 31px; margin-bottom: 8px; }
+  .letter-page .story-text { font-size: 15px; line-height: 1.27; }
   .letter-page .story-text p { margin: 5px 0; }
-
-  .letter-page .ornament {
-    margin: 6px 0;
-    font-size: 17px;
-  }
-
+  .letter-page .ornament { margin: 6px 0; font-size: 17px; }
   .letter-page .closing-script { font-size: 24px; }
-
   .final-memory-page .page-content { padding: 15px 13px; }
-
-  .final-memory-page .eyebrow {
-    font-size: 9px;
-    margin-bottom: 5px;
-  }
-
-  .final-memory-page .end-title {
-    font-size: 39px;
-    margin: 3px 0;
-  }
-
-  .final-memory-page .final-photo {
-    width: 78%;
-    height: 32%;
-    max-height: 32%;
-    margin: 5px 0;
-    border-width: 6px;
-  }
-
-  .final-memory-page .birthday-message {
-    font-size: 16px;
-    line-height: 1.25;
-    margin: 4px 0;
-  }
-
-  .final-memory-page .signature {
-    font-size: 27px;
-    margin-top: 5px;
-  }
-
+  .final-memory-page .eyebrow { font-size: 9px; margin-bottom: 5px; }
+  .final-memory-page .end-title { font-size: 39px; margin: 3px 0; }
+  .final-memory-page .final-photo { width: 78%; height: 32%; max-height: 32%; margin: 5px 0; border-width: 6px; }
+  .final-memory-page .birthday-message { font-size: 16px; line-height: 1.25; margin: 4px 0; }
+  .final-memory-page .signature { font-size: 27px; margin-top: 5px; }
   .back-cover-content { padding: 13px 12px !important; }
-
-  .back-cover-content .cover-flower {
-    font-size: 25px;
-    margin: 0;
-  }
-
-  .back-cover-content .end-title {
-    font-size: 39px;
-    margin: 2px 0;
-  }
-
-  .back-cover-content .cover-subtitle {
-    font-size: 12px;
-    margin: 2px 0;
-  }
-
-  .back-cover-content .ornament {
-    margin: 4px 0;
-    font-size: 15px;
-  }
-
-  .back-cover-content .back-cover-signature {
-    font-size: 28px;
-    margin: 3px 0 7px;
-  }
-
-  .spotify-card {
-    padding: 9px;
-    width: 100%;
-  }
-
-  .song-art {
-    width: 48px;
-    height: 48px;
-    flex-basis: 48px;
-    font-size: 27px;
-  }
-
+  .back-cover-content .cover-flower { font-size: 25px; margin: 0; }
+  .back-cover-content .end-title { font-size: 39px; margin: 2px 0; }
+  .back-cover-content .cover-subtitle { font-size: 12px; margin: 2px 0; }
+  .back-cover-content .ornament { margin: 4px 0; font-size: 15px; }
+  .back-cover-content .back-cover-signature { font-size: 28px; margin: 3px 0 7px; }
+  .spotify-card { padding: 9px; width: 100%; }
+  .song-art { width: 48px; height: 48px; flex-basis: 48px; font-size: 27px; }
   .song-title { font-size: 15px; }
   .song-subtitle { font-size: 13px; }
-
-  .song-label {
-    font-size: 8px;
-    margin-top: 3px;
-  }
-
-  .song-message {
-    font-size: 12px;
-    margin-top: 6px;
-  }
-
+  .song-label { font-size: 8px; margin-top: 3px; }
+  .song-message { font-size: 12px; margin-top: 6px; }
   .suno-player-wrap iframe { height: 130px; }
+  .book-controls { gap: 10px; padding: 10px 5px; }
+  .control-btn { padding: 8px 13px; font-size: 12px; }
+  .music-btn { bottom: 10px; right: 9px; font-size: 12px; }
+  .hint { font-size: 13px; padding-bottom: 55px; }
 
-  .book-controls {
-    gap: 10px;
-    padding: 10px 5px;
-  }
-
-  .control-btn {
-    padding: 8px 13px;
-    font-size: 12px;
-  }
-
-  .music-btn {
-    bottom: 10px;
-    right: 9px;
-    font-size: 12px;
-  }
-
-  .hint {
-    font-size: 13px;
-    padding-bottom: 55px;
-  }
+  .opening-card { padding: 40px 20px; }
+  .opening-copy { font-size: 18px; }
+  .opening-title { font-size: 43px; }
+  .opening-shortcut { top: 18px; right: 18px; }
+  .balloon-area { min-height: 165px; gap: 22px; }
+  .balloon { width: 55px; height: 75px; }
+  .balloon::after { height: 40px; top: 74px; }
+  .balloon-photo { max-height: 175px; width: min(100%,210px); }
+  .gift-box { transform: scale(.9); margin: 25px auto 15px; }
+  .gift-box:hover { transform: scale(.9) translateY(-3px); }
 }
 
-/* Reduce expensive shadows on touch devices. */
 @media (hover: none) and (pointer: coarse) {
   #book { filter: none; }
-
-  .photo-page .photo-frame {
-    box-shadow: 0 2px 7px rgba(83,48,28,.10);
-  }
+  .photo-page .photo-frame { box-shadow: 0 2px 7px rgba(83,48,28,.10); }
 }
 </style>
 </head>
 
 <body>
+
+<!-- THE FOUR OPENING SCENES -->
+<section id="opening" aria-label="Birthday surprise">
+
+  <!-- SCENE 1: THE LETTER -->
+  <div class="opening-card" id="scene-letter">
+    <button class="opening-shortcut" id="opening-shortcut" type="button" aria-label="Skip to our song" title="Go straight to our song">»</button>
+
+    <div class="opening-eyebrow">A little something for you</div>
+    <h1 class="opening-title">Dear Pumpkin...</h1>
+    <p class="opening-copy">Before you enter this little world, I want you to know something.</p>
+
+    <button class="letter-envelope" id="open-envelope" type="button" aria-label="Open your letter">
+      <span class="envelope-seal">♡</span>
+    </button>
+
+    <div id="letter-message">
+      <div class="opening-copy">
+        <p>Some people become a part of our story so quietly that we don't realise just how much they will come to mean to us.</p>
+        <p>And then one day, we look back and realise that some of our favourite chapters have always had the same person in them.</p>
+        <p>Today, I've made a little journey for you. A few memories, a few surprises, and a little reminder of how much you mean to me.</p>
+        <p>So take your time, my Pumpkin. This little world is yours.</p>
+      </div>
+      <div class="opening-ornament">♡ ✿ ♡</div>
+      <button class="opening-button" id="to-balloons" type="button">Let's begin ♡</button>
+    </div>
+
+    <div id="letter-instruction" class="opening-copy">
+      <p class="script" style="font-size:27px">Tap the little heart to open your letter.</p>
+    </div>
+  </div>
+
+  <!-- SCENE 2: THREE BALLOONS -->
+  <div class="opening-card" id="scene-balloons" hidden>
+    <div class="opening-eyebrow">A few little memories</div>
+    <h2 class="opening-title">Three little surprises</h2>
+    <p class="opening-copy">Each balloon is hiding a little piece of us. Pop them one by one. ♡</p>
+
+    <div class="balloon-area" id="balloon-area">
+      <button class="balloon" data-balloon="0" style="background:#e9b9b5;color:#d69a97" aria-label="Pop first balloon"></button>
+      <button class="balloon" data-balloon="1" style="background:#e8d2b9;color:#d4b28f" aria-label="Pop second balloon"></button>
+      <button class="balloon" data-balloon="2" style="background:#c9d5c5;color:#a8bda6" aria-label="Pop third balloon"></button>
+    </div>
+
+    <div id="balloon-reveal" hidden>
+      <img class="balloon-photo" id="balloon-photo" src="" alt="A special memory">
+      <p class="balloon-memory" id="balloon-memory"></p>
+      <button class="opening-button" id="back-to-balloons" type="button">Back to the balloons</button>
+    </div>
+
+    <p class="opening-copy" id="balloon-progress" style="font-size:15px;font-style:italic">Three memories are waiting for you.</p>
+    <button class="opening-button" id="to-cake" type="button" hidden>Make a birthday wish ♡</button>
+  </div>
+
+  <!-- SCENE 3: THE BIRTHDAY CAKE -->
+  <div class="opening-card" id="scene-cake" hidden>
+    <div class="opening-eyebrow">A wish just for you</div>
+    <h2 class="opening-title">Make a wish, Pumpkin</h2>
+    <p class="opening-copy">Three little candles. A thousand beautiful wishes for you.</p>
+
+    <div class="cake" id="birthday-cake">
+      <div class="candles">
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+        <div class="candle"><span class="flame"></span></div>
+      </div>
+      <div class="cake-top"></div>
+      <div class="cake-body"></div>
+      <div class="cake-icing"></div>
+    </div>
+
+    <div id="cake-instructions">
+      <button class="opening-button" id="blow-button" type="button">Blow out the candles ♡</button>
+      <p class="opening-copy" style="font-size:15px;margin-top:12px">Allow microphone access when asked, then blow gently.</p>
+      <button class="opening-button" id="tap-blow" type="button" style="margin-top:8px">Or tap here to make your wish</button>
+      <p id="mic-status" class="opening-copy" style="font-size:14px;margin-top:8px"></p>
+    </div>
+
+    <div class="cake-message" id="cake-message">
+      <div class="opening-ornament">✧ ♡ ✧</div>
+      <p class="opening-copy">May every wish your heart makes find its way to you. May this year bring you laughter, peace, beautiful surprises and all the happiness you deserve.</p>
+      <p class="script" style="font-size:30px;color:#934d4d">You deserve the whole universe.</p>
+      <button class="opening-button" id="to-gift" type="button">There's one more thing... ♡</button>
+    </div>
+  </div>
+
+  <!-- SCENE 4: THE RIBBONED GIFT BOX -->
+  <div class="opening-card" id="scene-gift" hidden>
+    <div class="opening-eyebrow">A little surprise, just for you</div>
+    <h2 class="opening-title">One last little gift</h2>
+    <p class="opening-copy" id="gift-instruction">I wish I could wrap up every beautiful thing you mean to me.</p>
+
+    <button class="gift-box" id="gift-box" type="button" aria-label="Open your birthday gift">
+      <span class="gift-body"></span>
+      <span class="gift-ribbon-vertical"></span>
+      <span class="gift-ribbon-horizontal"></span>
+      <span class="gift-lid"></span>
+      <span class="gift-bow"></span>
+    </button>
+
+    <div id="gift-reveal" class="gift-reveal">
+      <p>If I could wrap up everything you mean to me, this little box wouldn't be nearly big enough.</p>
+      <p>But I've put something inside it instead… a reminder of where we began, how far we've come, and how much of my heart belongs to you.</p>
+      <p>From two little classmates who had no idea what life had planned, to two people who found their way back to each other... look how far we've come.</p>
+      <p>Now, my Pumpkin, let's turn a few more pages of our story.</p>
+      <div class="opening-ornament">♡ ✿ ♡</div>
+      <button class="opening-button" id="enter-book" type="button">Open our little world ♡</button>
+    </div>
+  </div>
+
+</section>
 
 <div class="top-note">A little book made with love · just for you</div>
 
@@ -927,15 +1204,6 @@ body::before {
   <!-- 1. FRONT COVER -->
   <div class="page cover" data-density="hard">
     <div class="page-content">
-
-      <button
-        class="last-page-shortcut"
-        id="last-page-shortcut"
-        type="button"
-        aria-label="Skip to the last page"
-        title="Go to our song"
-      >»</button>
-
       <div class="eyebrow">A birthday keepsake</div>
       <div class="cover-flower">❀</div>
       <h1 class="cover-title">Happy Birthday,<br>Pumpkin ♡</h1>
@@ -1055,41 +1323,31 @@ body::before {
 
   <!-- 9. FULL PAGE PHOTO 1 -->
   <div class="page photo-page">
-    <div class="photo-frame">
-      <img src="photos/photo-1.JPG" alt="Our memory one">
-    </div>
+    <div class="photo-frame"><img src="photos/photo-1.JPG" alt="Our memory one"></div>
     <div class="photo-caption">A moment to keep forever ♡</div>
   </div>
 
   <!-- 10. FULL PAGE PHOTO 2 -->
   <div class="page photo-page">
-    <div class="photo-frame">
-      <img src="photos/photo-2.JPG" alt="Our memory two">
-    </div>
+    <div class="photo-frame"><img src="photos/photo-2.JPG" alt="Our memory two"></div>
     <div class="photo-caption">One of my favourite memories ♡</div>
   </div>
 
   <!-- 11. FULL PAGE PHOTO 3 -->
   <div class="page photo-page">
-    <div class="photo-frame">
-      <img src="photos/photo-3.JPG" alt="Our memory three">
-    </div>
+    <div class="photo-frame"><img src="photos/photo-3.JPG" alt="Our memory three"></div>
     <div class="photo-caption">Just us, just right ♡</div>
   </div>
 
   <!-- 12. FULL PAGE PHOTO 4 -->
   <div class="page photo-page">
-    <div class="photo-frame">
-      <img src="photos/photo-4.JPG" alt="Our memory four">
-    </div>
+    <div class="photo-frame"><img src="photos/photo-4.JPG" alt="Our memory four"></div>
     <div class="photo-caption">A little piece of happiness ♡</div>
   </div>
 
   <!-- 13. FULL PAGE PHOTO 5 -->
   <div class="page photo-page">
-    <div class="photo-frame">
-      <img src="photos/photo-5.jpg" alt="Our memory five">
-    </div>
+    <div class="photo-frame"><img src="photos/photo-5.jpg" alt="Our memory five"></div>
     <div class="photo-caption">This one is close to my heart ♡</div>
   </div>
 
@@ -1100,9 +1358,7 @@ body::before {
       <h2 class="page-heading">Sweet moments</h2>
       <div class="memory-list">
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-6.jpg" alt="Memory 6">
-          </div>
+          <div class="memory-image"><img src="photos/photo-6.jpg" alt="Memory 6"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 01</div>
             <p>Some moments don't need a reason to become favourites. They just do.</p>
@@ -1110,9 +1366,7 @@ body::before {
           </div>
         </div>
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-7.JPG" alt="Memory 7">
-          </div>
+          <div class="memory-image"><img src="photos/photo-7.JPG" alt="Memory 7"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 02</div>
             <p>If I could keep a feeling in a photograph, it would be this one.</p>
@@ -1130,9 +1384,7 @@ body::before {
       <h2 class="page-heading">The moments in between</h2>
       <div class="memory-list">
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-8.jpg" alt="Memory 8">
-          </div>
+          <div class="memory-image"><img src="photos/photo-8.jpg" alt="Memory 8"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 03</div>
             <p>It's the ordinary moments with you that make life feel extraordinary.</p>
@@ -1140,9 +1392,7 @@ body::before {
           </div>
         </div>
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-9.jpg" alt="Memory 9">
-          </div>
+          <div class="memory-image"><img src="photos/photo-9.jpg" alt="Memory 9"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 04</div>
             <p>A little reminder of how many beautiful memories we've collected.</p>
@@ -1160,9 +1410,7 @@ body::before {
       <h2 class="page-heading">Always worth remembering</h2>
       <div class="memory-list">
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-10.JPG" alt="Memory 10">
-          </div>
+          <div class="memory-image"><img src="photos/photo-10.JPG" alt="Memory 10"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 05</div>
             <p>Every version of us has a special place in my heart.</p>
@@ -1170,9 +1418,7 @@ body::before {
           </div>
         </div>
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-11.JPG" alt="Memory 11">
-          </div>
+          <div class="memory-image"><img src="photos/photo-11.JPG" alt="Memory 11"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 06</div>
             <p>One more memory, one more reason to be grateful for us.</p>
@@ -1190,9 +1436,7 @@ body::before {
       <h2 class="page-heading">Captured happiness</h2>
       <div class="memory-list">
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-12.JPG" alt="Memory 12">
-          </div>
+          <div class="memory-image"><img src="photos/photo-12.JPG" alt="Memory 12"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 07</div>
             <p>Some pictures make me smile before I even realise it.</p>
@@ -1200,9 +1444,7 @@ body::before {
           </div>
         </div>
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-13.JPG" alt="Memory 13">
-          </div>
+          <div class="memory-image"><img src="photos/photo-13.JPG" alt="Memory 13"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 08</div>
             <p>Here's to the laughter and all the little things that are ours.</p>
@@ -1220,9 +1462,7 @@ body::before {
       <h2 class="page-heading">Treasured, always</h2>
       <div class="memory-list">
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-14.JPG" alt="Memory 14">
-          </div>
+          <div class="memory-image"><img src="photos/photo-14.JPG" alt="Memory 14"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 09</div>
             <p>I'd happily revisit a thousand little moments like this.</p>
@@ -1230,9 +1470,7 @@ body::before {
           </div>
         </div>
         <div class="memory-row">
-          <div class="memory-image">
-            <img src="photos/photo-15.JPG" alt="Memory 15">
-          </div>
+          <div class="memory-image"><img src="photos/photo-15.JPG" alt="Memory 15"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 10</div>
             <p>Not just a photograph. A little piece of our journey.</p>
@@ -1250,9 +1488,7 @@ body::before {
       <h2 class="page-heading">And this one too...</h2>
       <div class="memory-list">
         <div class="memory-row single-memory">
-          <div class="memory-image">
-            <img src="photos/photo-16.JPG" alt="Memory 16">
-          </div>
+          <div class="memory-image"><img src="photos/photo-16.JPG" alt="Memory 16"></div>
           <div class="memory-message">
             <div class="memory-number">Little treasure · 11</div>
             <p>Of all the things life has given me, I'm especially glad it gave me you.</p>
@@ -1376,10 +1612,29 @@ body::before {
   const pageCount = document.getElementById('page-count');
   const music = document.getElementById('background-music');
   const musicButton = document.getElementById('music-toggle');
-  const lastPageButton = document.getElementById('last-page-shortcut');
+
+  const opening = document.getElementById('opening');
+  const scenes = [
+    document.getElementById('scene-letter'),
+    document.getElementById('scene-balloons'),
+    document.getElementById('scene-cake'),
+    document.getElementById('scene-gift')
+  ];
 
   let pageFlip = null;
   let bookInitialised = false;
+  let poppedCount = 0;
+  let activeBalloon = null;
+  let micStream = null;
+  let audioContext = null;
+  let analyser = null;
+  let micAnimation = null;
+
+  function showScene(index) {
+    scenes.forEach((scene, i) => {
+      scene.hidden = i !== index;
+    });
+  }
 
   function pauseBackgroundMusic() {
     music.pause();
@@ -1391,26 +1646,13 @@ body::before {
     if (!pageFlip) return;
 
     const currentPage = pageFlip.getCurrentPageIndex();
+    pageCount.textContent = (currentPage + 1) + ' / ' + pageFlip.getPageCount();
 
-    pageCount.textContent =
-      (currentPage + 1) + ' / ' +
-      pageFlip.getPageCount();
-
-    // Pause the instrumental whenever the last page is reached.
-    if (currentPage === 23) {
-      pauseBackgroundMusic();
-    }
-  }
-
-  function goToLastPage() {
-    if (!pageFlip) return;
-
-    pageFlip.turnToPage(23);
-    pauseBackgroundMusic();
+    if (currentPage === 23) pauseBackgroundMusic();
   }
 
   function initialiseBook() {
-    if (bookInitialised || bookElement.classList.contains('book-ready')) return;
+    if (bookInitialised) return;
 
     if (typeof St === 'undefined' || !St.PageFlip) {
       pageCount.textContent = 'Please refresh the page';
@@ -1441,16 +1683,12 @@ body::before {
         useMouseEvents: true
       });
 
-      pageFlip.loadFromHTML(
-        document.querySelectorAll('#book .page')
-      );
-
+      pageFlip.loadFromHTML(document.querySelectorAll('#book .page'));
       bookElement.classList.add('book-ready');
       bookInitialised = true;
 
       pageFlip.on('flip', updateCounter);
       pageFlip.on('changeState', updateCounter);
-
       updateCounter();
 
     } catch (error) {
@@ -1458,16 +1696,223 @@ body::before {
       pageFlip = null;
       bookInitialised = false;
       pageCount.textContent = 'Please refresh the page';
-      bookElement.classList.remove('book-ready');
     }
   }
 
-  // First-page shortcut: jump directly to page 24.
-  lastPageButton.addEventListener('click', function (event) {
-    event.stopPropagation();
-    goToLastPage();
+  function enterBook(goToSong) {
+    opening.classList.add('hidden');
+    document.body.classList.add('book-open');
+
+    if (!bookInitialised) initialiseBook();
+
+    setTimeout(() => {
+      if (!pageFlip) return;
+
+      if (goToSong) {
+        pageFlip.turnToPage(23);
+        pauseBackgroundMusic();
+      } else {
+        pageFlip.turnToPage(0);
+      }
+
+      updateCounter();
+    }, 250);
+  }
+
+  // Letter interaction.
+  document.getElementById('open-envelope').addEventListener('click', function () {
+    this.classList.add('opened');
+    document.getElementById('letter-message').classList.add('visible');
+    document.getElementById('letter-instruction').style.display = 'none';
   });
 
+  document.getElementById('to-balloons').addEventListener('click', function () {
+    showScene(1);
+  });
+
+  // The first-screen shortcut jumps directly to the final song page.
+  document.getElementById('opening-shortcut').addEventListener('click', function () {
+    enterBook(true);
+  });
+
+  // Balloon memories.
+  const balloonMemories = [
+    {
+      image: 'photos/memory-1.jpg',
+      message: 'A memory I wish I could relive a thousand times. Every little moment with you becomes a favourite. ♡'
+    },
+    {
+      image: 'photos/memory-2.jpg',
+      message: 'If I could keep one feeling forever, it would be the happiness I find in moments with you. ♡'
+    },
+    {
+      image: 'photos/memory-3.jpg',
+      message: 'No matter how many memories we make, my favourite will always be the ones where it is simply us. ♡'
+    }
+  ];
+
+  const balloons = document.querySelectorAll('.balloon');
+  const balloonReveal = document.getElementById('balloon-reveal');
+  const balloonPhoto = document.getElementById('balloon-photo');
+  const balloonMemory = document.getElementById('balloon-memory');
+  const balloonProgress = document.getElementById('balloon-progress');
+  const backToBalloons = document.getElementById('back-to-balloons');
+  const toCake = document.getElementById('to-cake');
+
+  balloons.forEach((balloon, index) => {
+    balloon.addEventListener('click', function () {
+      if (this.classList.contains('popped')) return;
+
+      this.classList.add('popped');
+      poppedCount++;
+      activeBalloon = index;
+
+      const memory = balloonMemories[index];
+      balloonPhoto.src = memory.image;
+      balloonMemory.textContent = memory.message;
+      balloonPhoto.classList.add('visible');
+      balloonMemory.classList.add('visible');
+      balloonReveal.hidden = false;
+
+      balloonProgress.textContent = poppedCount + ' of 3 memories discovered.';
+
+      balloons.forEach(item => item.disabled = true);
+      backToBalloons.textContent = poppedCount === 3 ? 'See the remaining balloons' : 'Back to the balloons';
+
+      if (poppedCount === 3) {
+        toCake.hidden = false;
+        balloonProgress.textContent = 'All three little memories are yours. ♡';
+      }
+    });
+  });
+
+  backToBalloons.addEventListener('click', function () {
+    balloonReveal.hidden = true;
+    balloonPhoto.classList.remove('visible');
+    balloonMemory.classList.remove('visible');
+
+    balloons.forEach(item => {
+      if (!item.classList.contains('popped')) item.disabled = false;
+    });
+
+    if (poppedCount === 3) {
+      this.textContent = 'All memories discovered ♡';
+      this.disabled = true;
+    }
+  });
+
+  // A missing new photo should show a graceful placeholder, not break the scene.
+  balloonPhoto.addEventListener('error', function () {
+    this.style.display = 'none';
+  });
+  balloonPhoto.addEventListener('load', function () {
+    this.style.display = 'block';
+  });
+
+  toCake.addEventListener('click', function () {
+    showScene(2);
+  });
+
+  // Birthday cake.
+  function extinguishCandles() {
+    const cake = document.getElementById('birthday-cake');
+    cake.classList.add('blown');
+    document.getElementById('cake-instructions').style.display = 'none';
+    document.getElementById('cake-message').classList.add('visible');
+    stopMicrophone();
+  }
+
+  document.getElementById('tap-blow').addEventListener('click', extinguishCandles);
+
+  async function startMicrophone() {
+    const status = document.getElementById('mic-status');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.textContent = 'Microphone is unavailable here. Use the tap option instead.';
+      return;
+    }
+
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioContext = new AudioContextClass();
+
+      const source = audioContext.createMediaStreamSource(micStream);
+      analyser = audioContext.createAnalyser();
+      analyser.fftSize = 1024;
+      source.connect(analyser);
+
+      const data = new Uint8Array(analyser.fftSize);
+      status.textContent = 'Listening... blow gently towards your microphone.';
+
+      let detectedFrames = 0;
+
+      function listenForBlow() {
+        if (!analyser) return;
+
+        analyser.getByteTimeDomainData(data);
+
+        let sum = 0;
+        for (let i = 0; i < data.length; i++) {
+          const sample = (data[i] - 128) / 128;
+          sum += sample * sample;
+        }
+
+        const volume = Math.sqrt(sum / data.length);
+
+        if (volume > 0.13) detectedFrames++;
+        else detectedFrames = Math.max(0, detectedFrames - 1);
+
+        if (detectedFrames > 5) {
+          extinguishCandles();
+          return;
+        }
+
+        micAnimation = requestAnimationFrame(listenForBlow);
+      }
+
+      listenForBlow();
+
+    } catch (error) {
+      status.textContent = 'No worries! Use the tap option to make your wish.';
+    }
+  }
+
+  function stopMicrophone() {
+    if (micAnimation) cancelAnimationFrame(micAnimation);
+    micAnimation = null;
+
+    if (micStream) {
+      micStream.getTracks().forEach(track => track.stop());
+      micStream = null;
+    }
+
+    if (audioContext) {
+      audioContext.close().catch(() => {});
+      audioContext = null;
+    }
+
+    analyser = null;
+  }
+
+  document.getElementById('blow-button').addEventListener('click', startMicrophone);
+
+  document.getElementById('to-gift').addEventListener('click', function () {
+    showScene(3);
+  });
+
+  // Gift box reveal.
+  document.getElementById('gift-box').addEventListener('click', function () {
+    this.classList.add('open');
+    document.getElementById('gift-instruction').textContent = 'A little something from my heart to yours...';
+    document.getElementById('gift-reveal').classList.add('visible');
+  });
+
+  document.getElementById('enter-book').addEventListener('click', function () {
+    enterBook(false);
+  });
+
+  // Book controls.
   document.getElementById('prev').addEventListener('click', function () {
     if (pageFlip) pageFlip.flipPrev();
   });
@@ -1492,7 +1937,7 @@ body::before {
   });
 
   // Preserve image paths and show a fallback only if an image fails.
-  document.querySelectorAll('img').forEach(function (img) {
+  document.querySelectorAll('#book img').forEach(function (img) {
     img.addEventListener('error', function () {
       if (img.classList.contains('cover-gif')) {
         img.style.display = 'none';
@@ -1506,6 +1951,7 @@ body::before {
     });
   });
 
+  // Initialise the book behind the opening overlay.
   if (document.readyState === 'complete') {
     initialiseBook();
   } else {
