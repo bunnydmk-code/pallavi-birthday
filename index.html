@@ -523,6 +523,7 @@ let balloonTransitionTimer=null;
 let micStream=null,micContext=null,micAnalyser=null,micAnimation=null;
 let micTimeout=null,micWatchdog=null,micGeneration=0,micStarting=false;
 let fadeTokens=new WeakMap();
+let songTwoStageReached=false;
 
 function setButton(text){
   musicButton.textContent=text;
@@ -633,21 +634,38 @@ async function playSongOne(){
   }
 }
 
+/* SONG 2 STARTS AT THE CANDLE MOMENT.
+   SONG 1 CONTINUES PLAYING AND SETTLES AT 70% VOLUME. */
 async function crossfadeToSongTwo(){
-  if(!musicEnabled)return;
+  if(!musicEnabled||enteringBook)return;
+
+  cancelFade(songOne);
   cancelFade(songTwo);
+
   songTwo.volume=0;
+
+  /* Start Song 2 immediately, without waiting for a fade or animation. */
+  let songTwoPlayback;
   try{
-    await songTwo.play();
-    await Promise.all([
-      fadeAudio(songOne,0,1300),
-      fadeAudio(songTwo,1,1300)
-    ]);
-    songOne.pause();
-    songOne.volume=1;
+    songTwoPlayback=songTwo.play();
+  }catch(error){
+    console.warn("Song 2 playback issue:",error);
+    songOne.volume=.7;
+    return;
+  }
+
+  /* Fade Song 1 down to 70%, never pause it here. */
+  const songOneFade=fadeAudio(songOne,.7,1300);
+  const songTwoFade=fadeAudio(songTwo,1,1300);
+
+  try{
+    await songTwoPlayback;
+    await Promise.all([songOneFade,songTwoFade]);
     setButton("♫ Pause Music");
   }catch(error){
     console.warn("Song 2 playback issue:",error);
+    await songOneFade;
+    songOne.volume=.7;
     setButton("♫ Play Music");
   }
 }
@@ -694,8 +712,8 @@ async function pauseAllMusic(){
 }
 
 async function startMusicForCurrentStage(){
-  if(!musicEnabled)return;
-  if(enteringBook)return;
+  if(!musicEnabled||enteringBook)return;
+
   if(document.body.classList.contains("book-open")){
     if(pageFlip&&pageFlip.getCurrentPageIndex()===FINAL_PAGE_INDEX){
       setButton("♫ Play Music");return;
@@ -703,20 +721,29 @@ async function startMusicForCurrentStage(){
     await playBookMusic();
     return;
   }
-  if(candlesOut){
-    await crossfadeToSongTwo();
+
+  if(candlesOut||songTwoStageReached){
+    songOne.volume=.7;
+    cancelFade(songOne);
+    cancelFade(songTwo);
+
+    const p1=songOne.play().catch(error=>console.warn("Song 1 resume issue:",error));
+    songTwo.volume=0;
+    const p2=songTwo.play().catch(error=>console.warn("Song 2 resume issue:",error));
+
+    await Promise.all([
+      p1,p2,
+      fadeAudio(songOne,.7,700),
+      fadeAudio(songTwo,1,700)
+    ]);
+    setButton("♫ Pause Music");
     return;
   }
-  if(songTwoStageReached){
-    await crossfadeToSongTwo();
-    return;
-  }
+
   await playSongOne();
 }
 
-let songTwoStageReached=false;
-
-/* Music button: one deliberate tap enables playback on iPhone and Android. */
+/* MUSIC BUTTON: PAUSE OR RESUME THE MUSIC FOR THE CURRENT SCENE. */
 musicButton.addEventListener("click",async function(){
   if(musicBusy)return;
   musicBusy=true;
@@ -725,13 +752,7 @@ musicButton.addEventListener("click",async function(){
       await pauseAllMusic();
     }else{
       musicEnabled=true;
-      if(document.body.classList.contains("book-open")){
-        await playBookMusic();
-      }else if(candlesOut||songTwoStageReached){
-        await crossfadeToSongTwo();
-      }else{
-        await playSongOne();
-      }
+      await startMusicForCurrentStage();
     }
   }finally{musicBusy=false;}
 });
@@ -852,7 +873,12 @@ $("open-envelope").addEventListener("click",function(){
   this.classList.add("opened");
   $("letter-message").classList.add("visible");
   $("letter-instruction").style.display="none";
-  if(musicEnabled)playSongOne();
+
+  /* The envelope-heart tap is the first music action. */
+  musicEnabled=true;
+  musicStage="song1";
+  setButton("♫ Pause Music");
+  playSongOne();
 });
 $("to-balloons").addEventListener("click",()=>showScene(1));
 $("opening-shortcut").addEventListener("click",()=>enterBook(true));
@@ -907,13 +933,20 @@ const cake=$("birthday-cake"),micStatus=$("mic-status"),breezeButton=$("tap-blow
 
 function extinguishCandles(){
   if(candlesOut)return;
+
   candlesOut=true;
   songTwoStageReached=true;
+  musicStage="birthday-duet";
+
   cake.classList.add("blown");
   $("cake-instructions").style.display="none";
   $("cake-message").classList.add("visible");
   stopMicrophone();
-  if(musicEnabled)crossfadeToSongTwo();
+
+  /* Start the two-song combination at the candle moment. */
+  if(musicEnabled){
+    crossfadeToSongTwo();
+  }
 }
 
 breezeButton.addEventListener("click",extinguishCandles);
