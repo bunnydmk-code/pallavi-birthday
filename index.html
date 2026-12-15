@@ -132,6 +132,103 @@ body:not(.book-open) .top-note{opacity:0}
 #letter-message.visible{display:block;animation:sceneFadeIn .7s ease both}
 #letter-instruction{transition:opacity .3s}
 
+/* MIDNIGHT COUNTDOWN */
+#scene-countdown{
+  position:relative;
+  z-index:2;
+  width:min(100%,520px);
+  text-align:center;
+}
+#scene-countdown[hidden]{display:none!important}
+.countdown-heading{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(13px,3.5vw,16px);
+  letter-spacing:4px;
+  font-weight:400;
+  color:#a4775a;
+  margin:0 0 19px;
+  text-transform:uppercase;
+}
+.countdown-heading .countdown-secret{
+  display:inline-block;
+  color:inherit;
+  cursor:default;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.countdown-title{
+  font-family:'Great Vibes',cursive;
+  color:#934d4d;
+  font-size:clamp(45px,10vw,62px);
+  line-height:1.1;
+  margin:8px 0 12px;
+}
+.countdown-copy{
+  max-width:380px;
+  margin:0 auto;
+  font-size:20px;
+  line-height:1.45;
+  color:#70483d;
+}
+.countdown-clock{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(8px,3vw,17px);
+  margin:30px auto 23px;
+}
+.countdown-unit{
+  min-width:clamp(75px,22vw,105px);
+  padding:15px 7px 12px;
+  background:rgba(255,250,242,.76);
+  border:1px solid rgba(174,133,91,.48);
+  box-shadow:0 5px 14px rgba(92,55,35,.07);
+  border-radius:4px;
+}
+.countdown-number{
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,9vw,48px);
+  line-height:1.1;
+  color:#7c3e3c;
+  font-variant-numeric:tabular-nums;
+}
+.countdown-label{
+  display:block;
+  margin-top:7px;
+  font-family:'Playfair Display',serif;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#a4775a;
+}
+.countdown-colon{
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  color:#a4775a;
+  margin-top:-12px;
+}
+.countdown-midnight{
+  font-family:'Playfair Display',serif;
+  font-size:13px;
+  letter-spacing:1.5px;
+  color:#986b57;
+  margin-top:14px;
+}
+.countdown-clocktime{
+  font-size:17px;
+  font-style:italic;
+  color:#80594b;
+  margin-top:8px;
+}
+.countdown-ornament{
+  color:#b17c62;
+  letter-spacing:9px;
+  margin:24px 0 0;
+  font-size:20px;
+}
+
 /* ANDROID-STYLE FULL-SCREEN INCOMING CALL */
 #scene-call{
   position:fixed!important;
@@ -154,9 +251,7 @@ body:not(.book-open) .top-note{opacity:0}
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  background:
-    radial-gradient(ellipse at 50% 35%,rgba(91,119,99,.35),transparent 55%),
-    linear-gradient(160deg,#263632 0%,#172320 48%,#101916 100%)!important;
+  background:radial-gradient(ellipse at 50% 35%,rgba(91,119,99,.35),transparent 55%),linear-gradient(160deg,#263632 0%,#172320 48%,#101916 100%)!important;
   color:#f7f2e9;
   -webkit-overflow-scrolling:auto;
   overscroll-behavior:none;
@@ -168,99 +263,49 @@ body:not(.book-open) .top-note{opacity:0}
 #scene-call.scene-exit{animation:callScreenExit .35s ease both}
 @keyframes callScreenEnter{from{opacity:0}to{opacity:1}}
 @keyframes callScreenExit{from{opacity:1}to{opacity:0}}
-
-.android-statusbar{
-  position:relative;
-  z-index:1;
-  width:100%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:rgba(255,255,255,.86);
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  letter-spacing:.3px;
-  padding:0 5px;
-}
+.android-statusbar{position:relative;z-index:1;width:100%;display:flex;justify-content:space-between;align-items:center;color:rgba(255,255,255,.86);font-family:Arial,sans-serif;font-size:12px;letter-spacing:.3px;padding:0 5px}
 .android-status-icons{display:flex;align-items:center;gap:7px;font-size:12px}
-.android-call-heading{
-  position:relative;
-  z-index:1;
-  margin-top:clamp(30px,7vh,65px);
-  color:#c4d2c7;
-  font-family:Arial,sans-serif;
-  font-size:13px;
-  letter-spacing:1.8px;
-  text-transform:uppercase;
-}
-.call-profile{
-  position:relative;
-  z-index:1;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  margin-top:clamp(35px,8vh,75px);
-}
+.android-call-heading{position:relative;z-index:1;margin-top:clamp(30px,7vh,65px);color:#c4d2c7;font-family:Arial,sans-serif;font-size:13px;letter-spacing:1.8px;text-transform:uppercase}
+.call-profile{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;margin-top:clamp(35px,8vh,75px)}
 .call-avatar{
   position:relative;
   width:clamp(116px,31vw,150px);
   height:clamp(116px,31vw,150px);
   margin:0 auto 25px;
   border-radius:50%;
-  display:grid;
-  place-items:center;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
   background:linear-gradient(145deg,#d9b9a1,#987c6d);
   border:3px solid rgba(255,255,255,.17);
   box-shadow:0 8px 30px rgba(0,0,0,.25),inset 0 2px 8px rgba(255,255,255,.22);
-  font-family:'Great Vibes',cursive;
-  font-size:72px;
   color:#fffaf2;
   animation:avatarPulse 2.3s ease-in-out infinite;
 }
-.call-avatar::before,.call-avatar::after{
-  content:"";
-  position:absolute;
-  inset:-9px;
-  border:1px solid rgba(211,225,211,.3);
-  border-radius:50%;
-  animation:avatarRing 2.3s ease-out infinite;
+.avatar-letter{
+  font-family:'Great Vibes',cursive;
+  font-size:76px;
+  line-height:1;
+  display:block;
+  transform:translateY(2px);
 }
+.avatar-heart{
+  font-family:Arial,sans-serif;
+  font-size:34px;
+  line-height:1;
+  display:block;
+  transform:translateY(-1px);
+}
+.call-avatar::before,.call-avatar::after{content:"";position:absolute;inset:-9px;border:1px solid rgba(211,225,211,.3);border-radius:50%;animation:avatarRing 2.3s ease-out infinite}
 .call-avatar::after{animation-delay:1.15s}
-@keyframes avatarPulse{
-  0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(0,0,0,.25)}
-  50%{transform:scale(1.035);box-shadow:0 10px 38px rgba(0,0,0,.38)}
-}
-@keyframes avatarRing{
-  0%{transform:scale(.92);opacity:.65}
-  100%{transform:scale(1.35);opacity:0}
-}
-.call-name{
-  font-family:Arial,sans-serif;
-  font-weight:400;
-  font-size:clamp(30px,8vw,39px);
-  color:#fffaf2;
-  margin:4px 0 8px;
-  letter-spacing:.2px;
-}
-.call-subtitle{
-  font-family:Arial,sans-serif;
-  font-size:15px;
-  color:#c4d2c7;
-  margin:0;
-}
-.call-incoming-label{
-  margin-top:17px;
-  font-family:Arial,sans-serif;
-  font-size:14px;
-  letter-spacing:1px;
-  color:#d4ded5;
-}
-.call-network-label{
-  margin-top:9px;
-  font-family:Arial,sans-serif;
-  font-size:12px;
-  color:rgba(230,239,230,.56);
-}
+@keyframes avatarPulse{0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(0,0,0,.25)}50%{transform:scale(1.035);box-shadow:0 10px 38px rgba(0,0,0,.38)}}
+@keyframes avatarRing{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.35);opacity:0}}
+.call-name{font-family:Arial,sans-serif;font-weight:400;font-size:clamp(30px,8vw,39px);color:#fffaf2;margin:4px 0 8px;letter-spacing:.2px}
+.call-subtitle{font-family:Arial,sans-serif;font-size:15px;color:#c4d2c7;margin:0}
+.call-incoming-label{margin-top:17px;font-family:Arial,sans-serif;font-size:14px;letter-spacing:1px;color:#d4ded5}
+.call-network-label{margin-top:9px;font-family:Arial,sans-serif;font-size:12px;color:rgba(230,239,230,.56)}
 
 /* MOBILE-SAFE FLOATING CALL CONTROLS */
 #call-controls-layer{
@@ -337,20 +382,7 @@ body:not(.book-open) .top-note{opacity:0}
   -webkit-appearance:none;
   appearance:none;
 }
-.call-icon{
-  width:70px;
-  height:70px;
-  flex:0 0 70px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-family:Arial,sans-serif;
-  font-size:29px;
-  box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.28);
-  border:1px solid rgba(255,255,255,.25);
-  transition:transform .2s,box-shadow .2s;
-}
+.call-icon{width:70px;height:70px;flex:0 0 70px;border-radius:50%;display:grid;place-items:center;color:white;font-family:Arial,sans-serif;font-size:29px;box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 1px rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
 .call-decline .call-icon{background:linear-gradient(145deg,#f06a67,#d9363e)}
 .call-answer .call-icon{background:linear-gradient(145deg,#5bc982,#249b59)}
 .call-action:active .call-icon{transform:scale(.91)}
@@ -469,6 +501,17 @@ body:not(.book-open) .top-note{opacity:0}
 .opening-button{max-width:100%}
 .android-call-heading{margin-top:clamp(25px,6vh,55px)}
 .call-profile{margin-top:clamp(32px,7vh,65px)}
+.countdown-clock{gap:7px;margin:24px auto 19px}
+.countdown-unit{min-width:0;width:28%;padding:13px 4px 10px}
+.countdown-number{font-size:clamp(30px,9vw,42px)}
+.countdown-label{font-size:8px;letter-spacing:1.5px}
+.countdown-colon{font-size:25px}
+.countdown-copy{font-size:18px}
+.countdown-title{font-size:46px}
+.countdown-heading{letter-spacing:3px}
+.call-avatar{gap:5px}
+.avatar-letter{font-size:68px}
+.avatar-heart{font-size:30px}
 }
 @media(max-height:700px){
 .opening-card{max-height:94dvh;padding-top:24px;padding-bottom:24px}
@@ -485,6 +528,9 @@ body:not(.book-open) .top-note{opacity:0}
 .call-avatar{width:105px;height:105px;font-size:57px;margin-bottom:15px}
 #call-controls-layer .call-tease{bottom:calc(125px + env(safe-area-inset-bottom))}
 #call-controls-layer .call-buttons{bottom:calc(17px + env(safe-area-inset-bottom))!important}
+.countdown-clock{margin-top:18px;margin-bottom:15px}
+.countdown-title{margin:4px 0 8px}
+.countdown-ornament{margin-top:14px}
 }
 @media(max-width:380px){
 .opening-card{padding-left:13px;padding-right:13px}
@@ -524,6 +570,47 @@ body:not(.book-open) .top-note{opacity:0}
 <button class="opening-button" id="to-balloons" type="button">Let's begin ♡</button>
 </div>
 <div id="letter-instruction" class="opening-copy"><p class="script" style="font-size:27px">Tap the little heart to open your letter.</p></div>
+</div>
+
+<!-- MIDNIGHT COUNTDOWN -->
+<div class="opening-card" id="scene-countdown" hidden>
+<div class="opening-eyebrow">A little moment before your day</div>
+
+<h2 class="countdown-heading">
+  COUNT<span class="countdown-secret" id="countdown-secret">DOWN</span>
+</h2>
+
+<h2 class="countdown-title">Almost your moment, Pumpkin...</h2>
+
+<p class="countdown-copy">
+The sweetest surprises are worth waiting for.
+A little more time, and your birthday magic begins. ♡
+</p>
+
+<div class="countdown-clock" aria-live="off">
+  <div class="countdown-unit">
+    <span class="countdown-number" id="count-hours">00</span>
+    <span class="countdown-label">HOURS</span>
+  </div>
+
+  <span class="countdown-colon">:</span>
+
+  <div class="countdown-unit">
+    <span class="countdown-number" id="count-minutes">00</span>
+    <span class="countdown-label">MINUTES</span>
+  </div>
+
+  <span class="countdown-colon">:</span>
+
+  <div class="countdown-unit">
+    <span class="countdown-number" id="count-seconds">00</span>
+    <span class="countdown-label">SECONDS</span>
+  </div>
+</div>
+
+<div class="countdown-midnight">UNTIL MIDNIGHT · 16 DECEMBER</div>
+<div class="countdown-clocktime" id="countdown-live-clock">12:00 AM</div>
+<div class="countdown-ornament">♡ ✿ ♡</div>
 </div>
 
 <div class="opening-card" id="scene-balloons" hidden>
@@ -585,7 +672,7 @@ body:not(.book-open) .top-note{opacity:0}
 <!-- ANDROID-STYLE INCOMING CALL SCREEN -->
 <div id="scene-call" hidden role="dialog" aria-modal="true" aria-label="Incoming birthday call">
   <div class="android-statusbar">
-    <span>9:41</span>
+    <span id="status-clock">11:59 PM</span>
     <span class="android-status-icons">
       <span>● ● ●</span>
       <span>▮▮</span>
@@ -594,7 +681,10 @@ body:not(.book-open) .top-note{opacity:0}
   </div>
   <div class="android-call-heading">Incoming call</div>
   <div class="call-profile">
-    <div class="call-avatar" aria-hidden="true">P ♡</div>
+    <div class="call-avatar" aria-hidden="true">
+      <span class="avatar-letter">P</span>
+      <span class="avatar-heart">♡</span>
+    </div>
     <h2 class="call-name">Pallavi</h2>
     <p class="call-subtitle">Pumpkin · Mobile</p>
     <div class="call-incoming-label">Calling...</div>
@@ -779,6 +869,7 @@ body:not(.book-open) .top-note{opacity:0}
 "use strict";
 
 const $=id=>document.getElementById(id);
+
 const bookElement=$("book");
 const pageCount=$("page-count");
 const opening=$("opening");
@@ -788,11 +879,7 @@ const bookMusic=$("background-music");
 const musicButton=$("music-toggle");
 const callControls=$("call-controls-layer");
 const callScreen=$("scene-call");
-
-function setCallControlsVisible(visible){
-  callControls.hidden=!visible;
-  callControls.setAttribute("aria-hidden",String(!visible));
-}
+const countdownScene=$("scene-countdown");
 
 const scenes=[
   $("scene-letter"),
@@ -804,6 +891,15 @@ const scenes=[
 
 const TOTAL_PAGES=24;
 const FINAL_PAGE_INDEX=23;
+
+/*
+  FIXED MIDNIGHT DEADLINE:
+  16 December 2026, 00:00:00 Asia/Kolkata.
+  This is deliberately NOT recalculated for the following day.
+*/
+const MIDNIGHT_DEADLINE=Date.parse("2026-12-16T00:00:00+05:30");
+
+const INDIA_TIME_ZONE="Asia/Kolkata";
 
 let pageFlip=null;
 let bookInitialised=false;
@@ -817,6 +913,12 @@ let birthdayStarted=false;
 let balloonTransitionTimer=null;
 let vibrationTimer=null;
 let callAnswered=false;
+let callStarted=false;
+let countdownInterval=null;
+let countdownActive=false;
+let countdownExpired=false;
+let lastSecretTap=0;
+let secretTapCount=0;
 
 let micStream=null;
 let micContext=null;
@@ -829,14 +931,135 @@ let micGeneration=0;
 let micStarting=false;
 let fadeTokens=new WeakMap();
 
-function setButton(text){
-  musicButton.textContent=text;
-  musicButton.setAttribute("aria-label",text.replace("♫ ",""));
+function setCallControlsVisible(visible){
+  callControls.hidden=!visible;
+  callControls.setAttribute("aria-hidden",String(!visible));
 }
+
+/* INDIA CLOCK */
+function getIndiaTime(){
+  return new Intl.DateTimeFormat("en-IN",{
+    timeZone:INDIA_TIME_ZONE,
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:true
+  }).format(new Date());
+}
+
+function updateStatusClock(){
+  $("status-clock").textContent=getIndiaTime();
+}
+
+/* COUNTDOWN */
+function updateCountdown(){
+  if(!countdownActive||countdownExpired)return;
+
+  const now=Date.now();
+  const remaining=MIDNIGHT_DEADLINE-now;
+
+  $("countdown-live-clock").textContent=getIndiaTime();
+
+  if(remaining<=0){
+    countdownExpired=true;
+    countdownActive=false;
+
+    if(countdownInterval!==null){
+      clearInterval(countdownInterval);
+      countdownInterval=null;
+    }
+
+    startIncomingCall();
+    return;
+  }
+
+  const totalSeconds=Math.floor(remaining/1000);
+
+  const hours=Math.floor(totalSeconds/3600);
+  const minutes=Math.floor((totalSeconds%3600)/60);
+  const seconds=totalSeconds%60;
+
+  $("count-hours").textContent=String(hours).padStart(2,"0");
+  $("count-minutes").textContent=String(minutes).padStart(2,"0");
+  $("count-seconds").textContent=String(seconds).padStart(2,"0");
+}
+
+function stopCountdown(){
+  countdownActive=false;
+
+  if(countdownInterval!==null){
+    clearInterval(countdownInterval);
+    countdownInterval=null;
+  }
+}
+
+function beginCountdown(){
+  if(callStarted||enteringBook)return;
+
+  if(Date.now()>=MIDNIGHT_DEADLINE){
+    countdownExpired=true;
+    startIncomingCall();
+    return;
+  }
+
+  countdownScene.hidden=false;
+  countdownScene.classList.remove("scene-enter","scene-exit");
+
+  void countdownScene.offsetWidth;
+  countdownScene.classList.add("scene-enter");
+
+  countdownActive=true;
+  countdownExpired=false;
+
+  updateCountdown();
+
+  if(countdownInterval!==null){
+    clearInterval(countdownInterval);
+  }
+
+  countdownInterval=setInterval(updateCountdown,250);
+}
+
+/*
+  SECRET DOUBLE TAP:
+  Only the DOWN span receives this listener.
+  Two taps within 3 seconds bypass the countdown.
+  The actual deadline is never changed.
+*/
+$("countdown-secret").addEventListener("click",function(){
+  if(!countdownActive||callStarted||Date.now()>=MIDNIGHT_DEADLINE)return;
+
+  const now=Date.now();
+
+  if(now-lastSecretTap<=3000){
+    secretTapCount++;
+  }else{
+    secretTapCount=1;
+  }
+
+  lastSecretTap=now;
+
+  if(secretTapCount>=2){
+    secretTapCount=0;
+    lastSecretTap=0;
+    stopCountdown();
+    startIncomingCall();
+  }
+});
+
+/* UPDATE CLOCK WHEN THE PAGE RETURNS TO THE FOREGROUND */
+document.addEventListener("visibilitychange",function(){
+  updateStatusClock();
+
+  if(!document.hidden&&countdownActive){
+    updateCountdown();
+  }
+});
 
 /* AUDIO FADE HELPERS */
 function cancelFade(audio){
   const job=fadeTokens.get(audio);
+
   if(job){
     cancelAnimationFrame(job.frame);
     fadeTokens.delete(audio);
@@ -846,6 +1069,7 @@ function cancelFade(audio){
 
 function fadeAudio(audio,target,duration){
   cancelFade(audio);
+
   const start=audio.volume;
   const end=Math.max(0,Math.min(1,target));
 
@@ -856,7 +1080,9 @@ function fadeAudio(audio,target,duration){
 
   return new Promise(resolve=>{
     const job={frame:null,resolve};
+
     fadeTokens.set(audio,job);
+
     const startTime=performance.now();
 
     function step(now){
@@ -867,6 +1093,7 @@ function fadeAudio(audio,target,duration){
 
       const p=Math.min(1,(now-startTime)/duration);
       const eased=p*p*(3-2*p);
+
       audio.volume=start+(end-start)*eased;
 
       if(p<1){
@@ -885,9 +1112,12 @@ function fadeAudio(audio,target,duration){
 /* RINGTONE AND VIBRATION */
 function startCallEffects(){
   callAnswered=false;
+
   ringtone.pause();
 
-  try{ringtone.currentTime=0;}catch(error){}
+  try{
+    ringtone.currentTime=0;
+  }catch(error){}
 
   ringtone.volume=1;
 
@@ -921,7 +1151,9 @@ function startCallVibration(){
 
     vibrationTimer=setInterval(()=>{
       if(!callAnswered){
-        try{navigator.vibrate(pattern);}catch(error){}
+        try{
+          navigator.vibrate(pattern);
+        }catch(error){}
       }
     },2400);
 
@@ -937,16 +1169,50 @@ function stopCallVibration(){
   }
 
   if(typeof navigator.vibrate==="function"){
-    try{navigator.vibrate(0);}catch(error){}
+    try{
+      navigator.vibrate(0);
+    }catch(error){}
   }
 }
 
 function stopCallEffects(){
   callAnswered=true;
+
   stopCallVibration();
+
   ringtone.pause();
 
-  try{ringtone.currentTime=0;}catch(error){}
+  try{
+    ringtone.currentTime=0;
+  }catch(error){}
+}
+
+/* START INCOMING CALL */
+function startIncomingCall(){
+  if(callStarted||enteringBook)return;
+
+  callStarted=true;
+  stopCountdown();
+
+  countdownScene.hidden=true;
+  countdownScene.classList.remove("scene-enter","scene-exit");
+
+  scenes[0].hidden=true;
+  scenes[0].classList.remove("scene-enter","scene-exit");
+
+  currentScene=1;
+  sceneChanging=false;
+
+  callScreen.hidden=false;
+  callScreen.classList.remove("scene-exit","scene-enter");
+
+  void callScreen.offsetWidth;
+
+  callScreen.classList.add("scene-enter");
+
+  setCallControlsVisible(true);
+
+  startCallEffects();
 }
 
 /* BIRTHDAY AUDIO */
@@ -1006,31 +1272,42 @@ async function crossfadeToBookMusic(){
     await Promise.all([birthdayFade,bookFade]);
 
     birthdayAudio.pause();
-    try{birthdayAudio.currentTime=0;}catch(error){}
+
+    try{
+      birthdayAudio.currentTime=0;
+    }catch(error){}
 
     setButton("♫ Pause Music");
 
   }catch(error){
     console.warn("Book music playback issue:",error);
+
     await birthdayFade;
     birthdayAudio.pause();
+
     setButton("♫ Play Music");
   }
 }
 
 async function stopBirthdayAudio(){
   cancelFade(birthdayAudio);
+
   await fadeAudio(birthdayAudio,0,750);
+
   birthdayAudio.pause();
 
-  try{birthdayAudio.currentTime=0;}catch(error){}
+  try{
+    birthdayAudio.currentTime=0;
+  }catch(error){}
 
   birthdayAudio.volume=1;
 }
 
 async function stopBookMusic(){
   cancelFade(bookMusic);
+
   await fadeAudio(bookMusic,0,750);
+
   bookMusic.pause();
   bookMusic.volume=1;
 }
@@ -1092,6 +1369,11 @@ async function resumeMusicForCurrentStage(){
 }
 
 /* MUSIC TOGGLE */
+function setButton(text){
+  musicButton.textContent=text;
+  musicButton.setAttribute("aria-label",text.replace("♫ ",""));
+}
+
 musicButton.addEventListener("click",async function(){
   if(musicEnabled){
     await pauseAllMusic();
@@ -1106,6 +1388,7 @@ function updateCounter(){
   if(!pageFlip)return;
 
   const current=pageFlip.getCurrentPageIndex();
+
   pageCount.textContent=(current+1)+" / "+pageFlip.getPageCount();
 
   if(current===FINAL_PAGE_INDEX){
@@ -1161,6 +1444,7 @@ function initialiseBook(){
     });
 
     pageFlip.loadFromHTML(pages);
+
     bookElement.classList.add("book-ready");
     bookInitialised=true;
 
@@ -1171,8 +1455,10 @@ function initialiseBook(){
 
   }catch(error){
     console.error("Book initialisation failed:",error);
+
     pageFlip=null;
     bookInitialised=false;
+
     pageCount.textContent="Please refresh the page";
   }
 }
@@ -1181,6 +1467,7 @@ function initialiseBook(){
 function waitForAnimation(element,fallbackTime){
   return new Promise(resolve=>{
     let finished=false;
+
     const timeout=setTimeout(done,fallbackTime);
 
     function done(event){
@@ -1188,8 +1475,10 @@ function waitForAnimation(element,fallbackTime){
       if(finished)return;
 
       finished=true;
+
       clearTimeout(timeout);
       element.removeEventListener("animationend",done);
+
       resolve();
     }
 
@@ -1220,7 +1509,12 @@ async function showScene(index,specialCakeTransition){
   oldScene.classList.add("scene-exit");
 
   newScene.hidden=false;
-  newScene.classList.remove("scene-exit","scene-enter","scene-cake-enter");
+
+  newScene.classList.remove(
+    "scene-exit",
+    "scene-enter",
+    "scene-cake-enter"
+  );
 
   void newScene.offsetWidth;
 
@@ -1248,6 +1542,7 @@ async function enterBook(goToSong){
 
   enteringBook=true;
 
+  stopCountdown();
   setCallControlsVisible(false);
 
   if(!bookInitialised)initialiseBook();
@@ -1267,6 +1562,7 @@ async function enterBook(goToSong){
   stopCallEffects();
 
   document.body.classList.add("book-open");
+
   opening.classList.add("hidden");
   callScreen.hidden=true;
 
@@ -1298,53 +1594,59 @@ async function enterBook(goToSong){
   },650);
 }
 
-/* HEART TAP: SHOW THE FULL-SCREEN CALL IMMEDIATELY */
+/* OPENING ENVELOPE: COUNTDOWN OR DIRECT CALL */
 $("open-envelope").addEventListener("click",function(){
   if(this.classList.contains("opened"))return;
 
   this.classList.add("opened");
+
   $("letter-instruction").style.opacity="0";
 
-  startCallEffects();
-
-  scenes[0].hidden=true;
-  scenes[0].classList.remove("scene-enter","scene-exit");
-
-  currentScene=1;
-  sceneChanging=false;
-
-  callScreen.hidden=false;
-  callScreen.classList.remove("scene-exit","scene-enter");
-
-  void callScreen.offsetWidth;
-  callScreen.classList.add("scene-enter");
-
-  setCallControlsVisible(true);
+  /*
+    Before the fixed deadline: show countdown.
+    At or after the deadline: go straight to incoming call.
+  */
+  if(Date.now()<MIDNIGHT_DEADLINE){
+    beginCountdown();
+  }else{
+    countdownExpired=true;
+    startIncomingCall();
+  }
 });
 
 /* DECLINE CALL */
 $("decline-call").addEventListener("click",function(){
-  if(callAnswered||currentScene!==1)return;
+  if(callAnswered||currentScene!==1||!callStarted)return;
 
-  $("call-tease").textContent="bodmoshi nahi pumpkin…call uthao 😏";
+  $("call-tease").textContent="Bodmoshi nahi Pumpkin… call uthao 😏";
 });
 
 /* ANSWER CALL */
 $("answer-call").addEventListener("click",function(){
-  if(callAnswered||enteringBook||currentScene!==1)return;
+  if(callAnswered||enteringBook||currentScene!==1||!callStarted)return;
 
   stopCallEffects();
+
   $("call-tease").textContent="";
+
   setCallControlsVisible(false);
 
   startBirthdayAudio();
+
   showScene(2);
 });
 
 /* SKIP TO FINAL SONG PAGE */
 $("opening-shortcut").addEventListener("click",()=>{
+  /*
+    The shortcut is only reachable from the opening scene.
+    During the countdown, that scene is hidden.
+  */
+  if(countdownActive||Date.now()<MIDNIGHT_DEADLINE&&!callStarted)return;
+
   stopCallEffects();
   setCallControlsVisible(false);
+
   enterBook(true);
 });
 
@@ -1386,11 +1688,13 @@ balloons.forEach((balloon,index)=>{
 
     this.classList.add("popped");
     this.disabled=true;
+
     poppedCount++;
 
     const memory=balloonMemories[index];
 
     balloonReveal.hidden=false;
+
     balloonPhoto.style.display="block";
     balloonPhoto.classList.remove("visible");
     balloonMemory.classList.remove("visible");
@@ -1412,7 +1716,9 @@ balloons.forEach((balloon,index)=>{
 
       startMicrophone();
 
-      if(balloonTransitionTimer)clearTimeout(balloonTransitionTimer);
+      if(balloonTransitionTimer){
+        clearTimeout(balloonTransitionTimer);
+      }
 
       balloonTransitionTimer=setTimeout(()=>{
         balloonTransitionTimer=null;
@@ -1441,6 +1747,7 @@ function extinguishCandles(){
   candlesOut=true;
 
   cake.classList.add("blown");
+
   $("cake-instructions").style.display="none";
   $("cake-message").classList.add("visible");
 
@@ -1461,16 +1768,19 @@ async function startMicrophone(){
   if(candlesOut||micStream||micStarting||enteringBook)return;
 
   micStarting=true;
+
   const attempt=++micGeneration;
 
   if(!window.isSecureContext){
     micStarting=false;
+
     showBreezeFallback("Microphone needs a secure connection. Tap to blow instead. ♡");
     return;
   }
 
   if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=="function"){
     micStarting=false;
+
     showBreezeFallback("Microphone isn't available here. Tap to blow instead. ♡");
     return;
   }
@@ -1499,6 +1809,7 @@ async function startMicrophone(){
       stream=await navigator.mediaDevices.getUserMedia(preferredConstraints);
     }catch(firstError){
       console.warn("Retrying microphone with simple audio constraints:",firstError);
+
       stream=await navigator.mediaDevices.getUserMedia({audio:true});
     }
 
@@ -1518,6 +1829,7 @@ async function startMicrophone(){
 
     if(!AudioContextClass){
       showBreezeFallback("Your browser can't listen for a blow. Tap to blow instead. ♡");
+
       stopMicrophone();
       return;
     }
@@ -1528,7 +1840,12 @@ async function startMicrophone(){
       await micContext.resume();
     }
 
-    if(candlesOut||enteringBook||attempt!==micGeneration||micContext.state==="closed"){
+    if(
+      candlesOut||
+      enteringBook||
+      attempt!==micGeneration||
+      micContext.state==="closed"
+    ){
       stopMicrophone();
       return;
     }
@@ -1548,7 +1865,9 @@ async function startMicrophone(){
 
     micStatus.textContent="Blow gently towards your microphone. ♡";
 
-    if(micTimeout!==null)clearTimeout(micTimeout);
+    if(micTimeout!==null){
+      clearTimeout(micTimeout);
+    }
 
     micTimeout=setTimeout(()=>{
       if(!candlesOut){
@@ -1557,7 +1876,14 @@ async function startMicrophone(){
     },12000);
 
     function listen(){
-      if(!micAnalyser||!micContext||micContext.state==="closed"||candlesOut||enteringBook||attempt!==micGeneration)return;
+      if(
+        !micAnalyser||
+        !micContext||
+        micContext.state==="closed"||
+        candlesOut||
+        enteringBook||
+        attempt!==micGeneration
+      )return;
 
       micAnalyser.getByteTimeDomainData(data);
 
@@ -1570,7 +1896,9 @@ async function startMicrophone(){
 
         sum+=sample*sample;
 
-        if(absolute>peak)peak=absolute;
+        if(absolute>peak){
+          peak=absolute;
+        }
       }
 
       const volume=Math.sqrt(sum/data.length);
@@ -1642,14 +1970,20 @@ function stopMicrophone(){
   }
 
   if(micSource){
-    try{micSource.disconnect();}catch(error){}
+    try{
+      micSource.disconnect();
+    }catch(error){}
+
     micSource=null;
   }
 
   if(micStream){
     micStream.getTracks().forEach(track=>{
-      try{track.stop();}catch(error){}
+      try{
+        track.stop();
+      }catch(error){}
     });
+
     micStream=null;
   }
 
@@ -1679,18 +2013,25 @@ $("gift-box").addEventListener("click",function(){
   this.classList.add("open");
 
   $("gift-instruction").textContent="A little something from my heart to yours...";
+
   $("gift-reveal").classList.add("visible");
 });
 
-$("enter-book").addEventListener("click",()=>enterBook(false));
+$("enter-book").addEventListener("click",()=>{
+  enterBook(false);
+});
 
 /* BOOK CONTROLS */
 $("prev").addEventListener("click",()=>{
-  if(pageFlip)pageFlip.flipPrev();
+  if(pageFlip){
+    pageFlip.flipPrev();
+  }
 });
 
 $("next").addEventListener("click",()=>{
-  if(pageFlip)pageFlip.flipNext();
+  if(pageFlip){
+    pageFlip.flipNext();
+  }
 });
 
 /* IMAGE FALLBACKS */
@@ -1704,6 +2045,7 @@ document.querySelectorAll("#book img").forEach(img=>{
     }
 
     const fallback=document.createElement("div");
+
     fallback.className="image-fallback";
     fallback.textContent="Photo not found: "+img.getAttribute("src");
 
@@ -1712,6 +2054,13 @@ document.querySelectorAll("#book img").forEach(img=>{
 });
 
 /* STARTUP */
+updateStatusClock();
+setInterval(updateStatusClock,1000);
+
+if(Date.now()>=MIDNIGHT_DEADLINE){
+  countdownExpired=true;
+}
+
 if(document.readyState==="complete"){
   initialiseBook();
 }else{
