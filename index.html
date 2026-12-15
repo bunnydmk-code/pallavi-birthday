@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -135,40 +134,35 @@ body:not(.book-open) .top-note{opacity:0}
 
 /* ANDROID-STYLE FULL-SCREEN INCOMING CALL */
 #scene-call{
-  position:fixed;
-  inset:0;
-  z-index:150;
-  width:100vw;
-  max-width:none;
-  height:100vh;
-  height:100dvh;
-  max-height:none;
-  min-height:0;
-  margin:0;
-  padding:calc(18px + env(safe-area-inset-top)) 22px calc(165px + env(safe-area-inset-bottom));
-  overflow:hidden;
+  position:fixed!important;
+  inset:0!important;
+  z-index:150!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:none!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:calc(18px + env(safe-area-inset-top)) 22px calc(165px + env(safe-area-inset-bottom))!important;
+  overflow:hidden!important;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:flex-start;
   text-align:center;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
   background:
     radial-gradient(ellipse at 50% 35%,rgba(91,119,99,.35),transparent 55%),
-    linear-gradient(160deg,#263632 0%,#172320 48%,#101916 100%);
+    linear-gradient(160deg,#263632 0%,#172320 48%,#101916 100%)!important;
   color:#f7f2e9;
   -webkit-overflow-scrolling:auto;
   overscroll-behavior:none;
+  transform:none;
 }
-#scene-call::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  border:0;
-  pointer-events:none;
-}
+#scene-call::before{content:none!important}
 #scene-call[hidden]{display:none!important}
 #scene-call.scene-enter{animation:callScreenEnter .45s ease both}
 #scene-call.scene-exit{animation:callScreenExit .35s ease both}
@@ -268,19 +262,23 @@ body:not(.book-open) .top-note{opacity:0}
   color:rgba(230,239,230,.56);
 }
 
-/* FIXED CALL BUTTONS: OUTSIDE THE CALL SCREEN AND ITS ANIMATION */
+/* MOBILE-SAFE FLOATING CALL CONTROLS */
 #call-controls-layer{
   position:fixed!important;
   inset:0!important;
-  width:100vw!important;
+  width:100%!important;
   height:100vh!important;
   height:100dvh!important;
   z-index:99999!important;
+  display:block;
   pointer-events:none;
   transform:none!important;
+  filter:none!important;
+  perspective:none!important;
   overflow:visible!important;
   margin:0!important;
   padding:0!important;
+  isolation:isolate;
 }
 #call-controls-layer[hidden]{display:none!important}
 #call-controls-layer .call-tease{
@@ -300,19 +298,21 @@ body:not(.book-open) .top-note{opacity:0}
 }
 #call-controls-layer .call-tease:empty{display:none}
 #call-controls-layer .call-buttons{
-  position:fixed!important;
+  position:absolute!important;
   left:50%!important;
   bottom:calc(27px + env(safe-area-inset-bottom))!important;
+  top:auto!important;
+  right:auto!important;
   transform:translateX(-50%)!important;
   width:min(310px,calc(100% - 42px));
   margin:0!important;
   padding:0!important;
-  display:flex;
+  display:flex!important;
   flex-direction:row;
   align-items:center;
   justify-content:space-between;
   gap:clamp(35px,12vw,70px);
-  pointer-events:auto;
+  pointer-events:none;
   z-index:100000!important;
 }
 #call-controls-layer .call-action{
@@ -351,12 +351,8 @@ body:not(.book-open) .top-note{opacity:0}
   border:1px solid rgba(255,255,255,.25);
   transition:transform .2s,box-shadow .2s;
 }
-.call-decline .call-icon{
-  background:linear-gradient(145deg,#f06a67,#d9363e);
-}
-.call-answer .call-icon{
-  background:linear-gradient(145deg,#5bc982,#249b59);
-}
+.call-decline .call-icon{background:linear-gradient(145deg,#f06a67,#d9363e)}
+.call-answer .call-icon{background:linear-gradient(145deg,#5bc982,#249b59)}
 .call-action:active .call-icon{transform:scale(.91)}
 .call-action:focus-visible .call-icon{outline:3px solid #fff;outline-offset:5px}
 
@@ -483,7 +479,7 @@ body:not(.book-open) .top-note{opacity:0}
 .balloon-photo{max-height:125px}
 .cake{margin:18px auto 8px}
 .gift-box{margin:18px auto 12px}
-#scene-call{padding-top:calc(14px + env(safe-area-inset-top))}
+#scene-call{padding-top:calc(14px + env(safe-area-inset-top))!important}
 .android-call-heading{margin-top:22px}
 .call-profile{margin-top:25px}
 .call-avatar{width:105px;height:105px;font-size:57px;margin-bottom:15px}
@@ -606,7 +602,7 @@ body:not(.book-open) .top-note{opacity:0}
   </div>
 </div>
 
-<!-- FLOATING CALL BUTTONS ARE OUTSIDE THE ANIMATED CALL SCREEN -->
+<!-- FLOATING CALL BUTTONS ARE INDEPENDENT OF THE CALL SCREEN -->
 <div id="call-controls-layer" hidden>
   <div class="call-buttons">
     <button class="call-action call-decline" id="decline-call" type="button" aria-label="Decline call">
@@ -795,6 +791,7 @@ const callScreen=$("scene-call");
 
 function setCallControlsVisible(visible){
   callControls.hidden=!visible;
+  callControls.setAttribute("aria-hidden",String(!visible));
 }
 
 const scenes=[
@@ -1301,7 +1298,7 @@ async function enterBook(goToSong){
   },650);
 }
 
-/* HEART TAP: START RINGTONE AND SHOW CALL SCREEN IMMEDIATELY */
+/* HEART TAP: SHOW THE FULL-SCREEN CALL IMMEDIATELY */
 $("open-envelope").addEventListener("click",function(){
   if(this.classList.contains("opened"))return;
 
@@ -1310,7 +1307,6 @@ $("open-envelope").addEventListener("click",function(){
 
   startCallEffects();
 
-  /* Direct scene switch avoids the transition lock delaying button taps. */
   scenes[0].hidden=true;
   scenes[0].classList.remove("scene-enter","scene-exit");
 
@@ -1350,6 +1346,12 @@ $("opening-shortcut").addEventListener("click",()=>{
   stopCallEffects();
   setCallControlsVisible(false);
   enterBook(true);
+});
+
+/* LETTER TO BALLOONS */
+$("to-balloons").addEventListener("click",()=>{
+  $("letter-message").classList.remove("visible");
+  showScene(2);
 });
 
 /* BALLOON MEMORIES */
