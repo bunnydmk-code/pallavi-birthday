@@ -152,7 +152,9 @@ body:not(.book-open) .top-note{opacity:0}
 .countdown-heading .countdown-secret{
   display:inline-block;
   color:inherit;
-  cursor:default;
+  cursor:pointer;
+  padding:5px 2px;
+  margin:-5px -2px;
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   -webkit-user-select:none;
@@ -228,6 +230,40 @@ body:not(.book-open) .top-note{opacity:0}
   margin:24px 0 0;
   font-size:20px;
 }
+
+/* FULL-SCREEN COUNTDOWN: overrides the small opening-card dimensions */
+#scene-countdown:not([hidden]){
+  position:fixed!important;
+  inset:0!important;
+  z-index:140!important;
+  width:100vw!important;
+  max-width:none!important;
+  height:100vh!important;
+  height:100dvh!important;
+  max-height:none!important;
+  min-height:100svh!important;
+  margin:0!important;
+  padding:calc(30px + env(safe-area-inset-top)) 22px calc(30px + env(safe-area-inset-bottom))!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(ellipse at 15% 15%,#fff9ef 0,transparent 35%),radial-gradient(ellipse at 85% 80%,#f4cdbb 0,transparent 40%),linear-gradient(135deg,#f9e9d9,#edcfb8 55%,#f8e9d9)!important;
+  -webkit-overflow-scrolling:touch;
+}
+#scene-countdown:not([hidden])::before{
+  content:"";
+  position:fixed;
+  inset:10px;
+  border:1px solid rgba(174,133,91,.28);
+  pointer-events:none;
+}
+#scene-countdown[hidden]{display:none!important}
 
 /* ANDROID-STYLE FULL-SCREEN INCOMING CALL */
 #scene-call{
@@ -548,7 +584,6 @@ body:not(.book-open) .top-note{opacity:0}
 }
 </style>
 </head>
-
 <body>
 
 <section id="opening" aria-label="Birthday surprise">
@@ -920,6 +955,10 @@ let countdownExpired=false;
 let lastSecretTap=0;
 let secretTapCount=0;
 
+let countdownAudioContext=null;
+let countdownMusicTimer=null;
+let countdownMusicStep=0;
+
 let micStream=null;
 let micContext=null;
 let micAnalyser=null;
@@ -940,15 +979,112 @@ function setCallControlsVisible(visible){
 function getIndiaTime(){
   return new Intl.DateTimeFormat("en-IN",{
     timeZone:INDIA_TIME_ZONE,
-    hour:"2-digit",
+    hour:"numeric",
     minute:"2-digit",
     second:"2-digit",
-    hour12:true
+    hourCycle:"h12"
   }).format(new Date());
 }
 
 function updateStatusClock(){
   $("status-clock").textContent=getIndiaTime();
+}
+
+/* GENTLE COUNTDOWN MUSIC — GENERATED IN THE BROWSER */
+function playCountdownNote(frequency,delay){
+  if(!countdownAudioContext||countdownAudioContext.state==="closed")return;
+
+  const context=countdownAudioContext;
+  const start=context.currentTime+delay;
+  const oscillator=context.createOscillator();
+  const gain=context.createGain();
+
+  oscillator.type="sine";
+  oscillator.frequency.setValueAtTime(frequency,start);
+
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(0.035,start+0.12);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+1.35);
+
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+
+  oscillator.start(start);
+  oscillator.stop(start+1.4);
+
+  oscillator.onended=function(){
+    try{
+      oscillator.disconnect();
+      gain.disconnect();
+    }catch(error){}
+  };
+}
+
+function playCountdownChord(){
+  if(!countdownAudioContext||countdownAudioContext.state==="closed")return;
+
+  const patterns=[
+    [261.63,329.63,392.00,523.25],
+    [220.00,261.63,329.63,440.00],
+    [174.61,220.00,261.63,349.23],
+    [196.00,246.94,293.66,392.00]
+  ];
+
+  const notes=patterns[countdownMusicStep%patterns.length];
+
+  notes.forEach((frequency,index)=>{
+    playCountdownNote(frequency,index*0.34);
+  });
+
+  countdownMusicStep++;
+}
+
+async function startCountdownMusic(){
+  stopCountdownMusic();
+
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+
+  if(!AudioContextClass)return;
+
+  try{
+    countdownAudioContext=new AudioContextClass();
+
+    if(countdownAudioContext.state==="suspended"){
+      await countdownAudioContext.resume();
+    }
+
+    if(!countdownActive||!countdownAudioContext)return;
+
+    playCountdownChord();
+
+    countdownMusicTimer=setInterval(()=>{
+      if(countdownActive){
+        playCountdownChord();
+      }
+    },1900);
+
+  }catch(error){
+    console.warn("Countdown music could not start:",error);
+    stopCountdownMusic();
+  }
+}
+
+function stopCountdownMusic(){
+  if(countdownMusicTimer!==null){
+    clearInterval(countdownMusicTimer);
+    countdownMusicTimer=null;
+  }
+
+  if(countdownAudioContext){
+    const context=countdownAudioContext;
+    countdownAudioContext=null;
+
+    try{
+      if(context.state!=="closed"){
+        context.close().catch(()=>{});
+      }
+    }catch(error){}
+  }
 }
 
 /* COUNTDOWN */
@@ -969,6 +1105,7 @@ function updateCountdown(){
       countdownInterval=null;
     }
 
+    stopCountdownMusic();
     startIncomingCall();
     return;
   }
@@ -991,6 +1128,8 @@ function stopCountdown(){
     clearInterval(countdownInterval);
     countdownInterval=null;
   }
+
+  stopCountdownMusic();
 }
 
 function beginCountdown(){
@@ -1002,6 +1141,10 @@ function beginCountdown(){
     return;
   }
 
+  /* Hide the letter so the countdown becomes the only opening scene. */
+  scenes[0].hidden=true;
+  scenes[0].classList.remove("scene-enter","scene-exit");
+
   countdownScene.hidden=false;
   countdownScene.classList.remove("scene-enter","scene-exit");
 
@@ -1012,6 +1155,7 @@ function beginCountdown(){
   countdownExpired=false;
 
   updateCountdown();
+  startCountdownMusic();
 
   if(countdownInterval!==null){
     clearInterval(countdownInterval);
@@ -1107,7 +1251,7 @@ function fadeAudio(audio,target,duration){
 
     job.frame=requestAnimationFrame(step);
   });
-}
+  }
 
 /* RINGTONE AND VIBRATION */
 function startCallEffects(){
@@ -1639,8 +1783,8 @@ $("answer-call").addEventListener("click",function(){
 /* SKIP TO FINAL SONG PAGE */
 $("opening-shortcut").addEventListener("click",()=>{
   /*
-    The shortcut is only reachable from the opening scene.
-    During the countdown, that scene is hidden.
+    The shortcut cannot bypass the countdown before midnight.
+    It remains available after the birthday call sequence has begun.
   */
   if(countdownActive||Date.now()<MIDNIGHT_DEADLINE&&!callStarted)return;
 
